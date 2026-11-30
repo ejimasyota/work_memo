@@ -1805,7 +1805,7 @@ test: 税額算出処理の単体テストを追加</code></pre></div></li><li><
     Id: "note-29",
     Title: "結局のところ一番良いエディタは何なのか",
     CategoryId: "development",
-    IntroHtml: `<p>答えはVisual Studio Codeです。</p><ul><li><p>そもそもエディタとは</p>
+    IntroHtml: `<p>答えはVisual Studio Codeです。</p><p>好きなエディタの話は、政治・宗教・野球に次いで慎重に触れるべき話題として挙げられています。</p><ul><li><p>そもそもエディタとは</p>
       <ul><li><p>テキストやソースコードなどを編集するためのソフトウェア</p></li><li><p>プログラミング向けのエディタには、開発を支援するための様々な機能が備わっている</p></li></ul></li><li><p>IDEとは</p>
       <ul><li><p>Integrated Development Environmentの略称</p></li><li><p>日本語では統合開発環境と呼ばれる</p></li><li><p>ソースコードの編集だけでなく、アプリケーションの開発に必要となる様々な機能をまとめたもの</p></li><li><p>主に以下のような機能を備えている</p>
       <ul><li><p>ソースコードの編集</p></li><li><p>コード補完</p></li><li><p>ビルド</p></li><li><p>デバッグ</p></li><li><p>テスト</p></li><li><p>リファクタリング</p></li><li><p>Gitによるバージョン管理</p></li><li><p>プロジェクト管理</p></li></ul></li></ul></li><li><p>エディタとIDEの違い</p>
