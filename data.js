@@ -5,6 +5,7 @@ const Categories = [
   { Id: "infra", Name: "ネットワーク・インフラ" },
   { Id: "development", Name: "開発・設計" },
   { Id: "computer", Name: "PC・OS" },
+  { Id: "trivia", Name: "雑学・小ネタ" },
 ];
 
 // 2. 学習ノートの表示データを定義
@@ -144,6 +145,259 @@ const LearningEntries = [
         Html: `<ul><li><p>一時的な不具合に対する対処方法としては正しい</p></li><li><p>再起動によって以下のような効果が得られる場合がある</p>
 <ul><li><p>メモリやリソースが解放される</p></li><li><p>異常な状態になったプロセスが終了する</p></li><li><p>ファイルなどに対するロックが解放される</p></li><li><p>プログラムの内部状態が初期化される</p></li><li><p>デバイスドライバが再初期化される</p></li><li><p>バックグラウンドサービスが再起動される</p></li><li><p>ネットワーク接続が再初期化される</p></li><li><p>更新されたOSや設定などが反映される</p></li></ul></li><li><p>ただし、問題の原因そのものが解決されたとは限らない</p></li><li><p>同じ不具合が繰り返し発生するのであれば、再起動だけで対応するのではなく原因を調査する必要がある</p></li><li><p>要は、再起動は有効な暫定対応の1つであり、万能な対応ではないということ</p></li><li><p>参考サイト</p>
 <ul><li><p><a href="https://learn.microsoft.com/ja-jp/windows/wsl/basic-commands" target="_blank" rel="noopener noreferrer">https://learn.microsoft.com/ja-jp/windows/wsl/basic-commands</a></p></li></ul></li></ul>`,
+      },
+    ],
+  },
+  {
+    Id: "note-42",
+    Title:
+      "「バックアップを作る前にデータ入れ替えをしちゃった！」➝ 退職代行で辞める前にやっておくこと",
+    CategoryId: "database",
+    IntroHtml: `<ul>
+<li><p>システムの運用・保守では、誤ってデータを削除したり、更新したりしてしまうことがある</p>
+</li>
+<li><p>自分も、本番ではないが検証環境・開発環境のデータを数千件消し飛ばしたことがある</p>
+</li>
+<li><p>バックアップを取得せずにデータを更新してしまったとしても、復旧できる可能性は残されている</p>
+<ul>
+<li><p>残っていない場合が多いが</p>
+</li></ul>
+</li>
+<li><p>焦って別のSQL文を実行したり、サーバーを再起動したりすると状況が悪化する可能性がある</p>
+</li>
+<li><p>現在の状況を確認し、被害を拡大させないことが重要</p>
+</li></ul>`,
+    Sections: [
+      {
+        Title: "1. トランザクションが終了していないか確認する",
+        Html: `<ul>
+<li><p>トランザクションを使用してデータの更新を行っている場合、まだCOMMITを行っていなければROLLBACKによって変更内容を取り消せる可能性がある</p>
+</li>
+<li><p>注意点</p>
+<ul>
+<li><p>誤操作を行った際と同じDB接続で確認する必要がある</p>
+</li>
+<li><p>既にCOMMITされている場合は、単純にROLLBACKを実行しても元に戻すことはできない</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "2. 余計な操作を行わない",
+        Html: `<ul>
+<li><p>誤ってデータを削除・更新してしまった場合、焦って元の状態に戻そうとしないこと</p>
+<ul>
+<li><p>自分はこれで検証環境のデータを数千件消し飛ばしたことがある</p>
+</li></ul>
+</li>
+<li><p>正確な更新前のデータが分からない状態でUPDATE文やINSERT文を実行すると、被害が拡大する可能性がある</p>
+</li>
+<li><p>特に避けるべき行為</p>
+<ul>
+<li><p>記憶を頼りにデータを復元する</p>
+</li>
+<li><p>原因が分からないまま同じSQL文を再度実行する</p>
+</li>
+<li><p>データベースを再起動する</p>
+</li>
+<li><p>トランザクションログなどを削除する</p>
+</li>
+<li><p>古いバックアップを本番DBに直接上書きする</p>
+</li>
+<li><p>エラーや操作履歴などを削除する</p>
+</li>
+<li><p>誰にも報告せずに復旧作業を進める</p>
+</li></ul>
+</li>
+<li><p>他の人による更新が続くことで復旧が難しくなる場合もある</p>
+</li>
+<li><p>必要に応じて、管理者と相談したうえで対象機能やバッチ処理などを一時的に停止する</p>
+</li></ul>`,
+      },
+      {
+        Title: "3. 実行したSQL文や状況を記録する",
+        Html: `<ul>
+<li><p>障害調査や復旧作業に必要となる情報を記録する</p>
+</li>
+<li><p>主な記録内容</p>
+<ul>
+<li><p>作業を行った日時</p>
+</li>
+<li><p>誤操作が発生した日時</p>
+</li>
+<li><p>接続先のサーバー</p>
+</li>
+<li><p>データベース名</p>
+</li>
+<li><p>テーブル名</p>
+</li>
+<li><p>実行したSQL文</p>
+</li>
+<li><p>SQL文に指定した条件</p>
+</li>
+<li><p>SQL文の実行結果</p>
+</li>
+<li><p>更新・削除されたデータ件数</p>
+</li>
+<li><p>COMMITの有無</p>
+</li>
+<li><p>誤操作後に実行した処理</p>
+</li>
+<li><p>表示されたエラーメッセージ</p>
+</li></ul>
+</li>
+<li><p>SSMSなどで実行したSQL文が残っている場合は、保存しておくこと</p>
+</li>
+<li><p>操作履歴やアプリケーションログなどについても、可能な範囲で保全する</p>
+</li></ul>`,
+      },
+      {
+        Title: "4. 定期バックアップが存在しないか確認する",
+        Html: `<ul>
+<li><p>自分自身がバックアップを取得していなかったとしても、システムの運用上、定期的にバックアップが取得されている可能性がある（SQL Serverなど）</p>
+</li>
+<li><p>確認対象</p>
+<ul>
+<li><p>データベースの定期バックアップ</p>
+</li>
+<li><p>トランザクションログのバックアップ</p>
+</li>
+<li><p>クラウドサービスの自動バックアップ</p>
+</li>
+<li><p>スナップショット</p>
+</li>
+<li><p>バッチ処理などで出力されたCSVファイル</p>
+</li>
+<li><p>他システムに連携されたデータ</p>
+</li>
+<li><p>過去に取得した検証用データ</p>
+</li>
+<li><p>データの変更履歴を管理するテーブル</p>
+</li></ul>
+</li>
+<li><p>SQL Serverでは、msdbデータベースにバックアップ履歴が保存されている</p>
+</li>
+<li><p>注意点</p>
+<ul>
+<li><p>バックアップ履歴が存在していても、バックアップファイル自体が残っているとは限らない</p>
+</li>
+<li><p>バックアップファイルが正常に復元できるかについても確認する必要がある</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "5. トランザクションログから復旧できないか確認する",
+        Html: `<ul>
+<li><p>トランザクションログとは</p>
+<ul>
+<li><p>データベースに対して行われた変更などを記録するための仕組み</p>
+</li>
+<li><p>トランザクションのロールバックや、障害発生時の復旧などに使用される</p>
+</li></ul>
+</li>
+<li><p>SQL Serverでは復旧モデルやバックアップの取得状況などによって、トランザクションログのバックアップを使用した復元ができる場合がある</p>
+</li>
+<li><p>SQL Serverの主な復旧モデル</p>
+<div class="table-scroll"><table><thead><tr><th>復旧モデル</th><th>概要</th></tr></thead><tbody><tr><td>SIMPLE</td><td>ログバックアップによる任意時点への復元は基本的にできない</td></tr><tr><td>FULL</td><td>必要なバックアップが揃っていれば、特定の時点への復元が可能</td></tr><tr><td>BULK_LOGGED</td><td>一括処理などのログ記録を抑える方式。特定時点への復元には制約がある</td></tr></tbody></table></div>
+</li>
+<li><p>FULLになっているからといって、必ず復元できるわけではない</p>
+</li>
+<li><p>復元に必要となるデータバックアップや、一連のログバックアップなどが存在している必要がある</p>
+</li>
+<li><p>誤操作が発生した後に復旧モデルをFULLへ変更しても、過去の変更内容を復元できるようになるわけではない</p>
+</li></ul>`,
+      },
+      {
+        Title: "6. ポイントインタイムリカバリとは",
+        Html: `<ul>
+<li><p>Point-in-Time Recoveryと記述し、PITRと略されることもある</p>
+</li>
+<li><p>データベースを特定の時点の状態へ復元するための仕組み</p>
+</li>
+<li><p>例えば以下のような状況</p>
+<div class="table-scroll"><table><thead><tr><th>時刻</th><th>発生した内容</th></tr></thead><tbody><tr><td>00:00</td><td>完全バックアップを取得</td></tr><tr><td>09:00</td><td>通常の業務を開始</td></tr><tr><td>10:00</td><td>正常なデータ更新</td></tr><tr><td>11:00</td><td>正常なデータ更新</td></tr><tr><td>11:30</td><td>誤ってデータを削除</td></tr><tr><td>11:35</td><td>誤操作に気付く</td></tr></tbody></table></div>
+</li>
+<li><p>必要なバックアップやログが存在する場合、誤操作が発生する直前の状態まで復元できる可能性がある</p>
+</li>
+<li><p>深夜0時のバックアップしか利用できない場合と比較して、失われるデータを減らせる可能性がある</p>
+</li>
+<li><p>ただし、本番DB全体を誤操作前の状態に戻してしまうと、誤操作後に他のユーザーが行った正常な更新まで失われる可能性がある</p>
+</li>
+<li><p>そのため、以下のような復旧方法を検討する</p>
+<ul>
+<li><p>誤操作前の状態を別のDBとして復元する</p>
+</li>
+<li><p>復元したDBと現在の本番DBを比較する</p>
+</li>
+<li><p>誤って削除・更新したデータを特定する</p>
+</li>
+<li><p>必要なデータのみを本番DBへ戻す</p>
+</li></ul>
+</li>
+<li><p>実際の復旧方法は、対象データやシステムの構成によって異なる</p>
+</li>
+<li><p>DB管理者などと相談し、復旧方法を決定すること</p>
+</li></ul>`,
+      },
+      {
+        Title: "8. バックアップが一切存在しない場合",
+        Html: `<ul>
+<li><p>以下のような情報から復元できないか検討する</p>
+<ul>
+<li><p>他システムに連携されたデータ</p>
+</li>
+<li><p>過去に出力したCSVファイル</p>
+</li>
+<li><p>Excel帳票</p>
+</li>
+<li><p>外部から取り込んだ元データ</p>
+</li>
+<li><p>データの変更履歴</p>
+</li>
+<li><p>検証環境などに存在する過去のデータ</p>
+</li>
+<li><p>顧客などが保持している元データ</p>
+</li></ul>
+</li>
+<li><p>ただし、これらの情報が最新のデータであるとは限らない</p>
+</li>
+<li><p>古いデータを使用する場合には、正常に行われた更新内容まで失われないよう注意する必要がある</p>
+</li>
+<li><p>最悪の場合退職代行で逃げる手も視野に入れる</p>
+</li></ul>`,
+      },
+      {
+        Title: "9. 復旧作業を行う際の注意点",
+        Html: `<ul>
+<li><p>可能な限り、別のDBや検証環境で復旧作業を試す</p>
+</li>
+<li><p>復旧作業を行う前に、現在のDBの状態についても必要に応じて保存する</p>
+</li>
+<li><p>正常なデータまで上書きしてしまわないよう注意する</p>
+</li>
+<li><p>復旧対象となるデータを明確にする</p>
+</li>
+<li><p>復旧用のSQL文についてもレビューを行う</p>
+</li>
+<li><p>復旧作業後に、データ件数や内容、関連するテーブルとの整合性などを確認する</p>
+</li>
+<li><p>復旧作業によってアプリケーションが正常に動作するか確認する</p>
+</li></ul>`,
+      },
+      {
+        Title: "まとめ",
+        Html: `<ul>
+<li><p>バックアップを取得していなかったからといって、必ず復旧不可能になるわけではない</p>
+</li>
+<li><p>COMMIT前であればROLLBACKによって元に戻せる可能性がある</p>
+</li>
+<li><p>COMMIT後であっても、定期バックアップやトランザクションログ、変更履歴などから復旧できる可能性がある</p>
+</li>
+<li><p>焦って余計な操作を行わないこと</p>
+</li>
+<li><p>復旧できるかどうかは、誤操作が発生する前のバックアップやシステムの設定状況などに依存する</p>
+</li>
+<li><p>次からはバックアップを取得してから作業すること</p>
+</li></ul>`,
       },
     ],
   },
@@ -3256,6 +3510,2860 @@ app.Use(async (context, next) =&gt;
 <ul><li><p>WebサーバーやDBMSなど、アプリケーションの実行に必要な共通機能を提供するソフトウェアを指すことが多い</p></li></ul></li><li><p>ASP.NET CoreやLaravelなどについて話している場合</p>
 <ul><li><p>HTTPリクエストやレスポンスの途中で実行される共通処理などを指す</p></li></ul></li><li><p>ミドルウェアという用語自体が比較的広い意味を持っているため、どのような場面で使用されているのかを考慮する必要がある</p></li><li><p>参考サイト</p>
 <ul><li><p><a href="https://aws.amazon.com/jp/what-is/middleware/" target="_blank" rel="noopener noreferrer">https://aws.amazon.com/jp/what-is/middleware/</a></p></li><li><p><a href="https://learn.microsoft.com/ja-jp/aspnet/core/fundamentals/middleware/" target="_blank" rel="noopener noreferrer">https://learn.microsoft.com/ja-jp/aspnet/core/fundamentals/middleware/</a></p></li><li><p><a href="https://laravel.com/docs/middleware" target="_blank" rel="noopener noreferrer">https://laravel.com/docs/middleware</a></p></li></ul></li></ul>`,
+      },
+    ],
+  },
+  {
+    Id: "note-43",
+    Title: "ポートとは",
+    CategoryId: "infra",
+    IntroHtml: `<ul>
+<li><p>ポートとは</p>
+<ul>
+<li><p>Portと記述する</p>
+</li>
+<li><p>ネットワーク通信において、通信先のサービスやプログラムなどを識別するための論理的な出入口のこと</p>
+</li>
+<li><p>ポート番号という数値を使用して識別する</p>
+</li>
+<li><p>TCPやUDPなどの通信プロトコルで使用される</p>
+</li>
+<li><p>USBポートやLANポートのような物理的な接続口ではない</p>
+</li>
+<li><p>要は、コンピューターに届いた通信を、どのプログラムに渡せば良いのかを判断するために使用されるもの</p>
+</li></ul>
+</li></ul>`,
+    Sections: [
+      {
+        Title: "そもそもIPアドレスだけでは駄目なの？",
+        Html: `<ul>
+<li><p>例えば、1台のサーバー上で以下のサービスが動作しているとする</p>
+<ul>
+<li><p>Nginx</p>
+</li>
+<li><p>MySQL</p>
+</li>
+<li><p>OpenSSH</p>
+</li>
+<li><p>Redis</p>
+</li>
+<li><p>Node.jsで開発したWebアプリケーション</p>
+</li></ul>
+</li>
+<li><p>これらのサービスは、同じサーバー上で動作しているため、同じIPアドレスを使用することができる</p>
+</li>
+<li><p>しかし、IPアドレスだけでは、どのサービスに対する通信なのかを判断できない</p>
+</li>
+<li><p>そこで、ポート番号を使用して通信先を識別する</p>
+</li>
+<li><p>IPアドレスとポート番号の違い</p>
+<ul>
+<li><p>IPアドレス</p>
+<ul>
+<li><p>どのコンピューターやネットワークインターフェースに通信するのかを識別する</p>
+</li></ul>
+</li>
+<li><p>ポート番号</p>
+<ul>
+<li><p>そのコンピューター上のどのサービスなどに通信するのかを識別する</p>
+</li></ul>
+</li></ul>
+</li>
+<li><p>例えば、マンションに例えると以下のようなイメージ</p>
+<ul>
+<li><p>IPアドレス = マンションの住所</p>
+</li>
+<li><p>ポート番号 = マンションの部屋番号</p>
+</li>
+<li><p>通信データ = 配達する荷物</p>
+</li></ul>
+</li>
+<li><p>マンションの住所だけでは、どの部屋に荷物を届ければ良いのか分からない</p>
+</li>
+<li><p>同様に、ネットワーク通信でもIPアドレスとポート番号などを使用して通信先を識別している</p>
+</li></ul>`,
+      },
+      {
+        Title: "ポート番号はいくつ存在するの？",
+        Html: `<ul>
+<li><p>TCPやUDPでは、ポート番号を16bitの数値で管理している</p>
+</li>
+<li><p>そのため、0～65535までの65536通りの番号を表現できる</p>
+</li>
+<li><p>ただし、0番ポートは予約されており、通常のサービスの待ち受けには使用しない</p>
+</li>
+<li><p>IANAによって、ポート番号は以下のように分類されている</p>
+<div class="table-scroll"><table><thead><tr><th>分類</th><th>ポート番号の範囲</th><th>主な用途</th></tr></thead><tbody><tr><td>システムポート</td><td>0～1023</td><td>HTTPやSSHなどの標準的なサービス</td></tr><tr><td>ユーザーポート</td><td>1024～49151</td><td>各種アプリケーションやサービス</td></tr><tr><td>ダイナミックポート</td><td>49152～65535</td><td>一時的な通信など</td></tr></tbody></table></div>
+</li>
+<li><p>システムポートはウェルノウンポート（Well-Known Port）とも呼ばれる</p>
+</li>
+<li><p>ユーザーポートは登録済みポート（Registered Port）とも呼ばれる</p>
+</li>
+<li><p>ダイナミックポートはプライベートポートなどとも呼ばれる</p>
+</li>
+<li><p>ただし、上記はIANAによるポート番号の分類</p>
+</li>
+<li><p>OSが一時的な通信に使用するポート番号の範囲は、OSや設定によって異なる</p>
+</li></ul>`,
+      },
+      {
+        Title: "IANAとは",
+        Html: `<ul>
+<li><p>Internet Assigned Numbers Authorityの略称</p>
+</li>
+<li><p>インターネットで使用される様々な番号や識別情報などを管理している組織・機能</p>
+</li>
+<li><p>ポート番号とサービス名の対応関係なども管理している</p>
+</li>
+<li><p>例えば、HTTPでは80番ポート、HTTPSでは443番ポートが標準的に使用されている</p>
+</li>
+<li><p>このような取り決めが存在することで、異なるコンピューターやソフトウェア同士でも通信を行いやすくなっている</p>
+</li></ul>`,
+      },
+      {
+        Title: "代表的なポート番号",
+        Html: `<div class="table-scroll"><table><thead><tr><th>ポート番号</th><th>プロトコル</th><th>主な用途</th></tr></thead><tbody><tr><td>20・21</td><td>TCP</td><td>FTP</td></tr><tr><td>22</td><td>TCP</td><td>SSH・SFTP</td></tr><tr><td>23</td><td>TCP</td><td>Telnet</td></tr><tr><td>25</td><td>TCP</td><td>SMTP（メールの転送など）</td></tr><tr><td>53</td><td>TCP・UDP</td><td>DNS</td></tr><tr><td>67・68</td><td>UDP</td><td>DHCP</td></tr><tr><td>80</td><td>TCP</td><td>HTTP</td></tr><tr><td>110</td><td>TCP</td><td>POP3</td></tr><tr><td>123</td><td>UDP</td><td>NTP（時刻同期）</td></tr><tr><td>143</td><td>TCP</td><td>IMAP</td></tr><tr><td>389</td><td>TCP・UDP</td><td>LDAP</td></tr><tr><td>443</td><td>TCP</td><td>HTTPS</td></tr><tr><td>443</td><td>UDP</td><td>HTTP/3など</td></tr><tr><td>445</td><td>TCP</td><td>SMB（ファイル共有など）</td></tr><tr><td>465</td><td>TCP</td><td>暗号化されたSMTPメール送信</td></tr><tr><td>587</td><td>TCP</td><td>SMTP Submission（メール送信）</td></tr><tr><td>636</td><td>TCP</td><td>LDAPS</td></tr><tr><td>993</td><td>TCP</td><td>IMAPS</td></tr><tr><td>995</td><td>TCP</td><td>POP3S</td></tr><tr><td>1433</td><td>TCP</td><td>SQL Server</td></tr><tr><td>1521</td><td>TCP</td><td>Oracle Database</td></tr><tr><td>2049</td><td>TCP・UDP</td><td>NFS</td></tr><tr><td>3306</td><td>TCP</td><td>MySQL・MariaDB</td></tr><tr><td>3389</td><td>TCP・UDP</td><td>リモートデスクトップ</td></tr><tr><td>5432</td><td>TCP</td><td>PostgreSQL</td></tr><tr><td>5672</td><td>TCP</td><td>AMQP</td></tr><tr><td>6379</td><td>TCP</td><td>Redis</td></tr><tr><td>27017</td><td>TCP</td><td>MongoDB</td></tr></tbody></table></div>
+<ul>
+<li><p>上記は標準的または一般的に使用されているポート番号</p>
+</li>
+<li><p>ソフトウェアの設定によって変更することもできる</p>
+</li>
+<li><p>例えば、MySQLは必ず3306番ポートで動作しなければならないというわけではない</p>
+</li>
+<li><p>また、使用しているポート番号だけで実際の通信内容やサービスを完全に判断できるわけでもない</p>
+</li></ul>`,
+      },
+      {
+        Title: "開発時によく見かけるポート番号",
+        Html: `<div class="table-scroll"><table><thead><tr><th>ポート番号</th><th>主な使用例</th></tr></thead><tbody><tr><td>3000</td><td>Node.js・Nuxt・Next.jsなど</td></tr><tr><td>4200</td><td>Angularの開発サーバーなど</td></tr><tr><td>5000</td><td>ASP.NET Core・Flaskなど</td></tr><tr><td>5173</td><td>Viteの開発サーバーなど</td></tr><tr><td>8000</td><td>Laravel・Djangoなど</td></tr><tr><td>8080</td><td>Tomcat・各種Webサーバーなど</td></tr></tbody></table></div>
+<ul>
+<li><p>上記は開発環境などでよく使用される番号</p>
+</li>
+<li><p>フレームワークのバージョンや設定によって異なる</p>
+</li>
+<li><p>これらのポート番号が各フレームワーク専用として確保されているわけではない</p>
+</li></ul>`,
+      },
+      {
+        Title: "なぜURLにポート番号を記述しなくてもアクセスできるの？",
+        Html: `<ul>
+<li><p>例えば、ブラウザから以下のURLにアクセスするとする</p>
+<p><a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a></p>
+</li>
+<li><p>URLにはポート番号が記述されていない</p>
+</li>
+<li><p>しかし、HTTPSのデフォルトポート番号は443であるため、ブラウザは通常443番ポートに対して通信を行う</p>
+</li>
+<li><p>以下の2つは基本的に同じ接続先を意味する</p>
+<ul>
+<li><p><a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a></p>
+</li>
+<li><p><a href="https://example.com:443" target="_blank" rel="noopener noreferrer">https://example.com:443</a></p>
+</li></ul>
+</li>
+<li><p>HTTPの場合も同様</p>
+<ul>
+<li><p><a href="http://example.com" target="_blank" rel="noopener noreferrer">http://example.com</a></p>
+</li>
+<li><p><a href="http://example.com:80" target="_blank" rel="noopener noreferrer">http://example.com:80</a></p>
+</li></ul>
+</li>
+<li><p>デフォルト以外のポート番号を使用する場合は、明示的にポート番号を指定する必要がある</p>
+<p><a href="http://example.com:8080" target="_blank" rel="noopener noreferrer">http://example.com:8080</a></p>
+</li>
+<li><p>要は、ポート番号が省略されている場合、URLのスキームなどに応じたデフォルトのポート番号が使用されている</p>
+</li></ul>`,
+      },
+      {
+        Title: "ポート番号を変更することはできるの？",
+        Html: `<ul>
+<li><p>できる</p>
+</li>
+<li><p>ポート番号はソフトウェアの設定などによって変更できる場合が多い</p>
+</li>
+<li><p>例えば、Nginxを8080番ポートで動作させる場合</p>
+<div class="code-block"><div class="code-language">nginx</div><pre><code class="language-nginx">server {
+    listen 8080;
+    server_name localhost;
+
+    root /var/www/html;
+    index index.html;
+}</code></pre></div>
+</li>
+<li><p>上記の設定を行うことで、8080番ポートでHTTPリクエストを受け付けることができる</p>
+<p><a href="http://localhost:8080" target="_blank" rel="noopener noreferrer">http://localhost:8080</a></p>
+</li>
+<li><p>Node.jsの場合も、HTTPサーバーの待ち受けポートを指定できる</p>
+<div class="code-block"><div class="code-language">javascript</div><pre><code class="language-javascript">server.listen(3000);</code></pre></div>
+</li>
+<li><p>ポート番号を変更する際には、以下のような設定についても確認する必要がある</p>
+<ul>
+<li><p>ファイアウォール</p>
+</li>
+<li><p>リバースプロキシ</p>
+</li>
+<li><p>クライアント側の接続先</p>
+</li>
+<li><p>Dockerのポート設定</p>
+</li>
+<li><p>他のサービスとのポート番号の競合</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "送信元ポートと宛先ポートとは",
+        Html: `<ul>
+<li><p>ネットワーク通信では、通信先だけでなく通信元についてもポート番号が使用される</p>
+</li>
+<li><p>送信元ポート（Source Port）</p>
+<ul>
+<li><p>通信を行う側のポート番号</p>
+</li></ul>
+</li>
+<li><p>宛先ポート（Destination Port）</p>
+<ul>
+<li><p>通信先となるポート番号</p>
+</li></ul>
+</li>
+<li><p>例えば、自分のPCからWebサーバーへHTTPS通信を行うとする</p>
+<div class="table-scroll"><table><thead><tr><th>項目</th><th>設定例</th></tr></thead><tbody><tr><td>送信元IPアドレス</td><td>192.168.1.10</td></tr><tr><td>送信元ポート</td><td>52001</td></tr><tr><td>宛先IPアドレス</td><td>203.0.113.10</td></tr><tr><td>宛先ポート</td><td>443</td></tr><tr><td>通信プロトコル</td><td>TCP</td></tr></tbody></table></div>
+</li>
+<li><p>Webサーバー側では443番ポートで通信を受け付ける</p>
+</li>
+<li><p>PC側では52001番などの一時的なポート番号を使用して通信を行う</p>
+</li>
+<li><p>Webサーバーからの応答は、PC側の対応するポート番号へ返される</p>
+</li>
+<li><p>上記のIPアドレスや送信元ポートは説明用の例</p>
+</li></ul>`,
+      },
+      {
+        Title: "エフェメラルポートとは",
+        Html: `<ul>
+<li><p>Ephemeral Portと記述する</p>
+</li>
+<li><p>クライアントなどが通信を開始する際に、一時的に割り当てられるポート番号のこと</p>
+</li>
+<li><p>OSによって自動的に割り当てられることが多い</p>
+</li>
+<li><p>例えばブラウザで複数のWebサイトへ通信する場合</p>
+<div class="table-scroll"><table><thead><tr><th>通信元</th><th>通信先</th></tr></thead><tbody><tr><td>PCの52001番ポート</td><td>WebサーバーAの443番ポート</td></tr><tr><td>PCの52002番ポート</td><td>WebサーバーBの443番ポート</td></tr><tr><td>PCの52003番ポート</td><td>WebサーバーCの443番ポート</td></tr></tbody></table></div>
+</li>
+<li><p>このように通信ごとに一時的なポート番号などを利用することで、複数の通信を管理できる</p>
+</li>
+<li><p>実際には通信先のIPアドレスやポート番号なども組み合わせて通信を識別するため、すべての通信で異なる送信元ポートが必要というわけではない</p>
+</li>
+<li><p>HTTP/2などでは、1つの接続で複数のリクエストを扱うこともできる</p>
+</li>
+<li><p>Linuxで一時的なポート番号の割り当て範囲を確認する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">cat /proc/sys/net/ipv4/ip_local_port_range</code></pre></div>
+</li>
+<li><p>WindowsでTCPの動的ポート範囲を確認する</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">netsh int ipv4 show dynamicport tcp</code></pre></div>
+</li>
+<li><p>ポート番号の割り当て範囲はOSや設定によって異なる</p>
+</li></ul>`,
+      },
+      {
+        Title: "1つのポート番号で複数のユーザーと通信できるの？",
+        Html: `<ul>
+<li><p>できる</p>
+</li>
+<li><p>例えば、Webサーバーが443番ポートで待ち受けているとする</p>
+</li>
+<li><p>複数のユーザーが同時にアクセスしてきたとしても、それぞれに異なるサーバー側のポート番号を用意する必要はない</p>
+</li>
+<li><p>TCP通信では、主に以下の情報を組み合わせて接続を識別する</p>
+<ul>
+<li><p>送信元IPアドレス</p>
+</li>
+<li><p>送信元ポート番号</p>
+</li>
+<li><p>宛先IPアドレス</p>
+</li>
+<li><p>宛先ポート番号</p>
+</li></ul>
+</li>
+<li><p>通信プロトコルも含めた5つの情報の組み合わせを5タプル（5-tuple）と呼ぶことがある</p>
+</li>
+<li><p>例えば以下のような接続</p>
+<div class="table-scroll"><table><thead><tr><th>送信元IP</th><th>送信元ポート</th><th>宛先IP</th><th>宛先ポート</th></tr></thead><tbody><tr><td>192.168.1.10</td><td>52001</td><td>192.168.1.100</td><td>443</td></tr><tr><td>192.168.1.11</td><td>52001</td><td>192.168.1.100</td><td>443</td></tr><tr><td>192.168.1.12</td><td>53002</td><td>192.168.1.100</td><td>443</td></tr></tbody></table></div>
+</li>
+<li><p>宛先ポートはすべて443だが、それぞれ別の接続として管理できる</p>
+</li>
+<li><p>ポート番号が65536通りしかないからといって、サーバーに接続できるユーザー数も65536人までというわけではない</p>
+</li></ul>`,
+      },
+      {
+        Title: "TCPとUDPで同じポート番号を使用できるの？",
+        Html: `<ul>
+<li><p>できる</p>
+</li>
+<li><p>TCPとUDPでは、それぞれ別のポート番号の空間を持っている</p>
+</li>
+<li><p>例えば以下のような構成</p>
+<ul>
+<li><p>TCPの53番ポート</p>
+</li>
+<li><p>UDPの53番ポート</p>
+</li></ul>
+</li>
+<li><p>DNSではTCPとUDPの両方で53番ポートが使用される</p>
+</li>
+<li><p>TCPの53番ポートを使用しているからといって、UDPの53番ポートが使用できなくなるわけではない</p>
+</li>
+<li><p>TCPとは</p>
+<ul>
+<li><p>Transmission Control Protocolの略称</p>
+</li>
+<li><p>接続を確立し、データの到達や順序などを管理する通信プロトコル</p>
+</li></ul>
+</li>
+<li><p>UDPとは</p>
+<ul>
+<li><p>User Datagram Protocolの略称</p>
+</li>
+<li><p>TCPのような接続の確立や到達保証などを行わない通信プロトコル</p>
+</li>
+<li><p>比較的シンプルな仕組みとなっている</p>
+</li></ul>
+</li>
+<li><p>TCPとUDPのどちらを使用するかは、通信を行うアプリケーションなどによって異なる</p>
+</li>
+<li><p>UDPを使用するアプリケーション側で、信頼性を確保する仕組みを実装する場合もある</p>
+<ul>
+<li><p>HTTP/3で使用されるQUICなど</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "ソケットとは",
+        Html: `<ul>
+<li><p>Socketと記述する</p>
+</li>
+<li><p>プログラムがネットワーク通信などを行うために使用する通信の端点や、そのための仕組み</p>
+</li>
+<li><p>アプリケーションはソケットを使用してOSのネットワーク機能を利用することができる</p>
+</li>
+<li><p>ネットワーク通信におけるソケットには、IPアドレスやポート番号などが関連付けられる</p>
+</li>
+<li><p>例えば、Webサーバーが以下の設定で動作しているとする</p>
+<p>127.0.0.1:3000</p>
+</li>
+<li><p>IPアドレスは127.0.0.1</p>
+</li>
+<li><p>ポート番号は3000</p>
+</li>
+<li><p>アプリケーションは、このようなアドレスとポートの組み合わせにソケットを関連付けて通信を行う</p>
+</li>
+<li><p>ソケットとポートは同じものではない</p>
+<ul>
+<li><p>ポートは通信先などを識別するための番号</p>
+</li>
+<li><p>ソケットはプログラムが通信を行うための端点や仕組み</p>
+</li></ul>
+</li>
+<li><p>ちなみに、ネットワークを経由しないプロセス間通信に使用されるUnixドメインソケットなども存在する</p>
+</li>
+<li><p>すべてのソケットがIPアドレスやポート番号を使用するわけではない</p>
+</li></ul>`,
+      },
+      {
+        Title: "Bind・Listen・Acceptとは",
+        Html: `<ul>
+<li><p>WebサーバーなどがTCP通信を受け付ける際には、以下のような処理が行われる</p>
+</li>
+<li><p>Bind（バインド）</p>
+<ul>
+<li><p>ソケットを特定のIPアドレスやポート番号などに関連付ける処理</p>
+</li></ul>
+</li>
+<li><p>Listen（リッスン）</p>
+<ul>
+<li><p>クライアントからの接続要求を受け付けられる状態にする処理</p>
+</li></ul>
+</li>
+<li><p>Accept（アクセプト）</p>
+<ul>
+<li><p>クライアントからの接続を受け付け、通信を行うための接続済みソケットを取得する処理</p>
+</li></ul>
+</li>
+<li><p>例えば、Node.jsのWebサーバーで以下の処理を記述する</p>
+<div class="code-block"><div class="code-language">javascript</div><pre><code class="language-javascript">server.listen(3000, &quot;127.0.0.1&quot;);</code></pre></div>
+</li>
+<li><p>127.0.0.1の3000番ポートで接続を待ち受けるようになる</p>
+</li>
+<li><p>Node.jsなどの実行環境が内部的に必要なソケット操作を行っている</p>
+</li>
+<li><p>なお、UDPではTCPと同じ形式のListenやAcceptは使用しない</p>
+</li></ul>`,
+      },
+      {
+        Title: "localhostとは",
+        Html: `<ul>
+<li><p>localhostとは</p>
+<ul>
+<li><p>自分自身のコンピューターなどを指すために使用される特別なホスト名</p>
+</li>
+<li><p>一般的には以下のIPアドレスに名前解決される</p>
+<ul>
+<li><p>127.0.0.1（IPv4）</p>
+</li>
+<li><p>::1（IPv6）</p>
+</li></ul>
+</li></ul>
+</li>
+<li><p>127.0.0.1などはループバックアドレスと呼ばれる</p>
+</li>
+<li><p>ループバックアドレスへの通信は、通常、外部のネットワークを経由せずに自分自身のコンピューター内で処理される</p>
+</li>
+<li><p>例えば、開発用のWebサーバーを3000番ポートで起動する</p>
+<p><a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a></p>
+</li>
+<li><p>自分のPC上で動作しているWebサーバーにアクセスすることができる</p>
+</li>
+<li><p>インターネットに接続していなくても、ローカル環境のWebサーバーにアクセスできる場合があるのはこのため</p>
+</li>
+<li><p>localhostは、アクセスしている端末自身を指す</p>
+</li>
+<li><p>別のPCからlocalhostにアクセスしても、自分の開発用PCに接続されるわけではない</p>
+</li>
+<li><p>Dockerなどではネットワークの名前空間が分離されているため、コンテナ内のlocalhostは通常、そのコンテナ自身を指す</p>
+</li></ul>`,
+      },
+      {
+        Title: "127.0.0.1と0.0.0.0の違い",
+        Html: `<ul>
+<li><p>Webサーバーなどの待ち受け設定で、以下のようなIPアドレスを見かけることがある</p>
+<ul>
+<li><p>127.0.0.1</p>
+</li>
+<li><p>0.0.0.0</p>
+</li></ul>
+</li>
+<li><p>127.0.0.1</p>
+<ul>
+<li><p>IPv4のループバックアドレス</p>
+</li>
+<li><p>このアドレスにバインドしたサービスは、基本的に同じネットワーク環境内からのみアクセスできる</p>
+</li>
+<li><p>開発用サーバーや内部向けのサービスなどに使用される</p>
+</li></ul>
+</li>
+<li><p>0.0.0.0</p>
+<ul>
+<li><p>待ち受け設定において、利用可能なすべてのローカルIPv4アドレスを対象とする指定</p>
+</li>
+<li><p>外部のPCなどから接続できるようになる場合がある</p>
+</li>
+<li><p>実際に外部から接続できるかどうかはファイアウォールやネットワーク構成などにも依存する</p>
+</li></ul>
+</li>
+<li><p>例えばNode.jsの場合</p>
+<div class="code-block"><div class="code-language">javascript</div><pre><code class="language-javascript">server.listen(3000, &quot;127.0.0.1&quot;);</code></pre></div>
+<ul>
+<li><p>基本的に自分自身の環境からのみアクセスできる</p>
+</li></ul>
+<div class="code-block"><div class="code-language">javascript</div><pre><code class="language-javascript">server.listen(3000, &quot;0.0.0.0&quot;);</code></pre></div>
+<ul>
+<li><p>利用可能なすべてのIPv4インターフェースで通信を待ち受ける</p>
+</li></ul>
+</li>
+<li><p>Laravelの場合</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">php artisan serve --host=0.0.0.0 --port=8000</code></pre></div>
+</li>
+<li><p>上記のように指定することで、ネットワーク上の別のPCなどからアクセスできる場合がある</p>
+</li>
+<li><p>artisan serveは開発用のサーバーであり、不用意にインターネットへ公開しないこと</p>
+</li>
+<li><p>注意点</p>
+<ul>
+<li><p>0.0.0.0は主に待ち受け対象を指定するために使用している</p>
+</li>
+<li><p>別のPCからアクセスする場合は、実際のサーバーのIPアドレスなどを指定する</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "ポート番号が競合するとは",
+        Html: `<ul>
+<li><p>例えば、既に3000番ポートでWebサーバーが動作している状態で、別のWebサーバーを同じIPアドレスの3000番ポートで起動しようとする</p>
+</li>
+<li><p>この場合、通常はポート番号の競合が発生する</p>
+</li>
+<li><p>同じIPアドレス・ポート番号・通信プロトコルの組み合わせに対して、複数の独立したサービスが無条件に待ち受けを行うことはできないため</p>
+</li>
+<li><p>Node.jsなどでは以下のようなエラーが発生することがある</p>
+<div class="code-block"><div class="code-language">text</div><pre><code class="language-text">Error: listen EADDRINUSE: address already in use</code></pre></div>
+</li>
+<li><p>EADDRINUSEとは</p>
+<ul>
+<li><p>使用しようとしているアドレスが既に使用されていることを示すエラー</p>
+</li>
+<li><p>既に別のプログラムが同じポート番号などを使用している場合に発生する</p>
+</li></ul>
+</li>
+<li><p>対応方法</p>
+<ul>
+<li><p>既にポート番号を使用しているプロセスを確認する</p>
+</li>
+<li><p>不要なプロセスであれば正常に停止する</p>
+</li>
+<li><p>起動しようとしているアプリケーションのポート番号を変更する</p>
+</li></ul>
+</li>
+<li><p>注意点</p>
+<ul>
+<li><p>同じポート番号でも、異なるIPアドレスで待ち受ける構成などは可能</p>
+</li>
+<li><p>TCPとUDPでも同じポート番号を使用できる</p>
+</li>
+<li><p>OSやソケットのオプションによっては、複数のソケットで同じ待ち受け先を共有できる場合もある</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "使用中のポート番号を確認する方法",
+        Html: `<h4>Linuxの場合</h4>
+<ul>
+<li><p>待ち受け中のポート番号やプロセスを確認する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ss -tulpn</code></pre></div>
+</li>
+<li><p>各オプションの意味</p>
+<div class="table-scroll"><table><thead><tr><th>オプション</th><th>意味</th></tr></thead><tbody><tr><td>-t</td><td>TCPの情報を表示する</td></tr><tr><td>-u</td><td>UDPの情報を表示する</td></tr><tr><td>-l</td><td>待ち受け中のソケットを表示する</td></tr><tr><td>-p</td><td>関連するプロセスの情報を表示する</td></tr><tr><td>-n</td><td>IPアドレスやポート番号を数値で表示する</td></tr></tbody></table></div>
+</li>
+<li><p>特定のポート番号を使用しているプロセスを確認する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo lsof -i :3000</code></pre></div>
+</li>
+<li><p>3000番ポートでTCP通信を待ち受けているプロセスの確認に絞る場合</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo lsof -iTCP:3000 -sTCP:LISTEN</code></pre></div>
+</li>
+<li><p>lsofがインストールされていない場合</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo apt install lsof</code></pre></div>
+</li></ul>
+<h4>Windowsの場合</h4>
+<ul>
+<li><p>ネットワーク接続や待ち受け中のポート番号を確認する</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">netstat -ano</code></pre></div>
+</li>
+<li><p>3000番ポートに関連する情報を確認する</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">netstat -ano | findstr :3000</code></pre></div>
+</li>
+<li><p>PowerShellでは以下のようなコマンドも使用できる</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">Get-NetTCPConnection -LocalPort 3000</code></pre></div>
+</li>
+<li><p>TCPの待ち受けに絞って確認する</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">Get-NetTCPConnection -LocalPort 3000 -State Listen</code></pre></div>
+</li>
+<li><p>ポート番号を使用しているプロセスのPIDを確認し、以下のコマンドなどでプロセスを確認する</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">Get-Process -Id 1234</code></pre></div>
+</li>
+<li><p>1234は説明用のPID</p>
+</li>
+<li><p>PIDとはProcess IDの略称で、実行中のプロセスを識別するための番号</p>
+</li>
+<li><p>不要なプロセスであることを確認したうえで、適切な方法で停止する</p>
+</li>
+<li><p>使用しているサービスが分からない状態で強制終了しないこと</p>
+</li></ul>`,
+      },
+      {
+        Title: "ポートを開放するとは",
+        Html: `<ul>
+<li><p>特定のポート番号に対する通信を許可すること</p>
+</li>
+<li><p>ファイアウォールなどで通信を許可することを指す場合が多い</p>
+</li>
+<li><p>例えばUbuntuでUFWを使用している場合</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ufw allow 443/tcp</code></pre></div>
+</li>
+<li><p>TCPの443番ポートに対する通信を許可する</p>
+</li>
+<li><p>ただし、ポートを開放したからといって、対応するサービスが自動的に起動するわけではない</p>
+</li>
+<li><p>Webサーバーにアクセスするためには、以下のような条件を満たす必要がある</p>
+<ul>
+<li><p>Webサーバーが起動している</p>
+</li>
+<li><p>対象のポート番号で待ち受けている</p>
+</li>
+<li><p>ファイアウォールなどで通信が許可されている</p>
+</li>
+<li><p>クライアントからサーバーまで通信経路が存在する</p>
+</li></ul>
+</li>
+<li><p>要は、ポートを開放することと、ポートで通信を待ち受けることは別の話</p>
+</li></ul>`,
+      },
+      {
+        Title: "ポートフォワーディングとは",
+        Html: `<ul>
+<li><p>特定のIPアドレスやポート番号に対する通信を、別のIPアドレスやポート番号へ転送する仕組み</p>
+</li>
+<li><p>例えば、自宅のネットワーク内にWebサーバーが存在するとする</p>
+<ul>
+<li><p>ルーターのグローバルIPアドレス : 203.0.113.10</p>
+</li>
+<li><p>WebサーバーのプライベートIPアドレス : 192.168.1.100</p>
+</li>
+<li><p>Webサーバーの待ち受けポート : 8080</p>
+</li></ul>
+</li>
+<li><p>ルーターに対して、外部からの80番ポートへの通信を192.168.1.100の8080番ポートへ転送する設定を行う</p>
+</li>
+<li><p>外部からルーターの80番ポートへ通信することで、内部のWebサーバーに通信が転送される</p>
+</li>
+<li><p>自宅のルーターなどでポート開放と呼ばれている設定は、このポートフォワーディングを指す場合がある</p>
+</li>
+<li><p>ファイアウォール</p>
+<ul>
+<li><p>通信を許可・拒否する</p>
+</li></ul>
+</li>
+<li><p>ポートフォワーディング</p>
+<ul>
+<li><p>通信を別の接続先へ転送する</p>
+</li></ul>
+</li>
+<li><p>厳密には異なる仕組み</p>
+</li>
+<li><p>インターネット回線の契約やNATの構成によっては、自宅のルーターだけで設定しても外部からアクセスできない場合がある</p>
+</li></ul>`,
+      },
+      {
+        Title: "Dockerにおけるポート番号について",
+        Html: `<ul>
+<li><p>Dockerでは、ホスト側とコンテナ側で異なるポート番号を使用することができる</p>
+</li>
+<li><p>例えば以下のコマンドを実行する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">docker run -p 8080:80 nginx</code></pre></div>
+</li>
+<li><p>各ポート番号の意味</p>
+<ul>
+<li><p>8080</p>
+<ul>
+<li><p>ホスト側のポート番号</p>
+</li></ul>
+</li>
+<li><p>80</p>
+<ul>
+<li><p>コンテナ側のポート番号</p>
+</li></ul>
+</li></ul>
+</li>
+<li><p>ホスト側の8080番ポートへの通信が、コンテナ側の80番ポートに転送される</p>
+<p><a href="http://localhost:8080" target="_blank" rel="noopener noreferrer">http://localhost:8080</a></p>
+</li>
+<li><p>上記のURLへアクセスすることで、コンテナ内で動作しているNginxにアクセスできる</p>
+</li>
+<li><p>Docker Composeの場合</p>
+<div class="code-block"><div class="code-language">yaml</div><pre><code class="language-yaml">services:
+  web:
+    image: nginx
+    ports:
+      - &quot;8080:80&quot;</code></pre></div>
+</li>
+<li><p>コンテナ側のポート番号とホスト側のポート番号は、必ずしも一致させる必要はない</p>
+</li>
+<li><p>ホスト自身からのみアクセスさせたい場合</p>
+<div class="code-block"><div class="code-language">yaml</div><pre><code class="language-yaml">services:
+  web:
+    image: nginx
+    ports:
+      - &quot;127.0.0.1:8080:80&quot;</code></pre></div>
+</li>
+<li><p>Dockerfileに記述されるEXPOSEについても注意</p>
+<ul>
+<li><p>EXPOSEはコンテナが使用する予定のポート番号などを示すための命令</p>
+</li>
+<li><p>EXPOSEを記述しただけで、ホスト側にポートが公開されるわけではない</p>
+</li>
+<li><p>外部からのアクセスについては、portsや-pオプション、ネットワーク構成などを考慮する必要がある</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "リバースプロキシとポート番号の関係",
+        Html: `<ul>
+<li><p>例えば、以下のアプリケーションが同じサーバー上で動作しているとする</p>
+<div class="table-scroll"><table><thead><tr><th>アプリケーション</th><th>待ち受けポート</th></tr></thead><tbody><tr><td>Nginx</td><td>80・443</td></tr><tr><td>Nuxt</td><td>3000</td></tr><tr><td>ASP.NET Core</td><td>5000</td></tr><tr><td>MySQL</td><td>3306</td></tr><tr><td>Redis</td><td>6379</td></tr></tbody></table></div>
+</li>
+<li><p>すべてのポート番号をインターネットへ公開する必要はない</p>
+</li>
+<li><p>Nginxをリバースプロキシとして使用することで、外部からの通信をNginxに集約することができる</p>
+</li>
+<li><p>例えば以下のように通信を振り分ける</p>
+<div class="table-scroll"><table><thead><tr><th>リクエスト</th><th>内部の転送先</th></tr></thead><tbody><tr><td><a href="https://example.com/" target="_blank" rel="noopener noreferrer">https://example.com/</a></td><td>127.0.0.1:3000</td></tr><tr><td><a href="https://example.com/api/" target="_blank" rel="noopener noreferrer">https://example.com/api/</a></td><td>127.0.0.1:5000</td></tr></tbody></table></div>
+</li>
+<li><p>ユーザーは内部で使用されているポート番号を意識する必要がない</p>
+</li>
+<li><p>外部に公開するポート番号を減らすことにもつながる</p>
+</li>
+<li><p>MySQLやRedisなどについては、必要な内部サービスからのみアクセスできる構成にする</p>
+</li></ul>`,
+      },
+      {
+        Title: "ポート番号とCORSの関係",
+        Html: `<ul>
+<li><p>以前説明したCORSにもポート番号が関係している</p>
+</li>
+<li><p>Webブラウザにおけるオリジンは、主に以下の3つの組み合わせで決まる</p>
+<ul>
+<li><p>スキーム</p>
+</li>
+<li><p>ホスト</p>
+</li>
+<li><p>ポート番号</p>
+</li></ul>
+</li>
+<li><p>例えば以下の2つのURL</p>
+<p><a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a></p>
+<p><a href="http://localhost:8000" target="_blank" rel="noopener noreferrer">http://localhost:8000</a></p>
+</li>
+<li><p>どちらもlocalhostを使用しているが、ポート番号が異なる</p>
+</li>
+<li><p>そのため、ブラウザ上では異なるオリジンとして扱われる</p>
+</li>
+<li><p>例えばNuxtを3000番ポート、Laravelを8000番ポートで起動している場合</p>
+<ul>
+<li><p>フロントエンドからバックエンドのAPIへ通信する際に、CORSの設定が必要となる場合がある</p>
+</li></ul>
+</li>
+<li><p>リバースプロキシなどを使用して、フロントエンドとバックエンドを同一オリジンから利用できる構成にすることもできる</p>
+</li></ul>`,
+      },
+      {
+        Title: "80番ポートでWebサーバーを起動すると権限エラーになるのはなぜ？",
+        Html: `<ul>
+<li><p>Linuxでは、従来、1024番未満のポート番号を使用して待ち受けるために特別な権限が必要となる</p>
+</li>
+<li><p>このようなポート番号を特権ポートと呼ぶことがある</p>
+</li>
+<li><p>一般ユーザーで80番ポートなどを使用しようとすると、権限エラーが発生する場合がある</p>
+</li>
+<li><p>対応方法の例</p>
+<ul>
+<li><p>1024番以上のポート番号でアプリケーションを起動する</p>
+</li>
+<li><p>Nginxなどをリバースプロキシとして使用する</p>
+</li>
+<li><p>必要に応じてCAP_NET_BIND_SERVICEという権限を使用する</p>
+</li></ul>
+</li>
+<li><p>LinuxのCapabilitiesとは</p>
+<ul>
+<li><p>従来rootユーザーが持っていた強い権限を、機能単位に分割して管理する仕組み</p>
+</li></ul>
+</li>
+<li><p>CAP_NET_BIND_SERVICE</p>
+<ul>
+<li><p>特権ポートへのバインドなどを許可するための権限</p>
+</li></ul>
+</li>
+<li><p>Linuxの設定やコンテナ環境などによっては、一般ユーザーでも1024番未満のポート番号を使用できる場合がある</p>
+</li>
+<li><p>権限エラーを解消するためだけに、アプリケーション全体をrootユーザーで動作させることは避ける</p>
+</li></ul>`,
+      },
+      {
+        Title: "ポート番号を変更すればセキュリティ対策になるの？",
+        Html: `<ul>
+<li><p>例えば、SSHのポート番号を22番から2222番に変更することがある</p>
+</li>
+<li><p>標準的なポート番号を対象とした機械的な攻撃や、不要な接続試行を減らせる場合がある</p>
+</li>
+<li><p>ただし、ポート番号を変更しただけで安全になるわけではない</p>
+</li>
+<li><p>外部に公開されているサービスについては、ポートスキャンなどによって発見される可能性がある</p>
+</li>
+<li><p>ポートスキャンとは</p>
+<ul>
+<li><p>対象のコンピューターに対して、どのポート番号で通信が受け付けられているのかなどを調査する行為</p>
+</li>
+<li><p>サーバーのセキュリティ診断などに使用されることもある</p>
+</li>
+<li><p>自分が管理している環境や、明示的に許可された環境に対して行うこと</p>
+</li></ul>
+</li>
+<li><p>SSHのセキュリティ対策としては、以下のようなものの方が重要</p>
+<ul>
+<li><p>公開鍵認証の使用</p>
+</li>
+<li><p>接続元IPアドレスの制限</p>
+</li>
+<li><p>不要なユーザーのログイン制限</p>
+</li>
+<li><p>セキュリティ更新の適用</p>
+</li>
+<li><p>多要素認証の利用</p>
+</li>
+<li><p>ログの監視</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "ポートに接続できない場合の確認事項",
+        Html: `<ul>
+<li><p>1. 接続先のIPアドレスやホスト名が正しいか</p>
+</li>
+<li><p>2. ポート番号が正しいか</p>
+</li>
+<li><p>3. 接続先のサービスが起動しているか</p>
+</li>
+<li><p>4. 対象のポート番号で待ち受けているか</p>
+</li>
+<li><p>5. 待ち受け対象のIPアドレスが適切に設定されているか</p>
+</li>
+<li><p>6. ファイアウォールで通信が拒否されていないか</p>
+</li>
+<li><p>7. AWSなどのセキュリティグループで通信が許可されているか</p>
+</li>
+<li><p>8. ネットワーク経路に問題がないか</p>
+</li>
+<li><p>9. Dockerなどのポート公開設定に誤りがないか</p>
+</li>
+<li><p>10. リバースプロキシなどの設定に誤りがないか</p>
+</li>
+<li><p>Linuxで特定のTCPポートへの接続を確認する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">nc -vz example.com 443</code></pre></div>
+</li>
+<li><p>Windowsで特定のTCPポートへの接続を確認する</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">Test-NetConnection example.com -Port 443</code></pre></div>
+</li>
+<li><p>HTTP通信そのものを確認したい場合</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">curl -v https://example.com</code></pre></div>
+</li>
+<li><p>TCPポートへの接続に成功したからといって、アプリケーションが正常に動作しているとは限らない</p>
+</li>
+<li><p>TCP接続の成功と、HTTPリクエストなどに対する正常な応答は別々に確認する必要がある</p>
+</li></ul>`,
+      },
+      {
+        Title: "Connection refusedとConnection timed outの違い",
+        Html: `<ul>
+<li><p>Connection refused</p>
+<ul>
+<li><p>接続が拒否されたことを示す</p>
+</li>
+<li><p>対象のポートでサービスが待ち受けていない場合などに発生する</p>
+</li>
+<li><p>ファイアウォールなどが明示的に接続を拒否した場合にも発生することがある</p>
+</li></ul>
+</li>
+<li><p>Connection timed out</p>
+<ul>
+<li><p>一定時間内に必要な応答を受け取れなかったことを示す</p>
+</li>
+<li><p>ファイアウォールなどによって通信が破棄されている場合や、通信経路に問題がある場合などに発生することがある</p>
+</li></ul>
+</li>
+<li><p>エラーメッセージによってある程度原因を絞り込むことができる</p>
+</li>
+<li><p>ただし、エラーメッセージだけで原因を完全に特定できるとは限らない</p>
+</li></ul>`,
+      },
+      {
+        Title: "ポート枯渇とは",
+        Html: `<ul>
+<li><p>一時的な通信に使用できるポート番号などが不足し、新しい通信を開始できなくなる問題</p>
+</li>
+<li><p>大量の外部API通信やDB接続などを行うシステムで発生する可能性がある</p>
+</li>
+<li><p>主な原因</p>
+<ul>
+<li><p>短時間に大量の接続を確立している</p>
+</li>
+<li><p>接続を適切に再利用していない</p>
+</li>
+<li><p>使用済みの接続やリソースの管理に問題がある</p>
+</li>
+<li><p>NATなどが利用できるポート番号の上限に達している</p>
+</li></ul>
+</li>
+<li><p>例えばC#で外部APIを何度も呼び出す際に、毎回HttpClientを生成・破棄するような実装を行うと、接続の再利用が適切に行われず、問題につながる可能性がある</p>
+</li>
+<li><p>対策として以下のような方法が存在する</p>
+<ul>
+<li><p>HTTP接続の再利用</p>
+</li>
+<li><p>HttpClientの適切なライフタイム管理</p>
+</li>
+<li><p>IHttpClientFactoryの使用</p>
+</li>
+<li><p>コネクションプーリング</p>
+</li>
+<li><p>不要な通信の削減</p>
+</li>
+<li><p>ネットワーク構成やOSの設定の見直し</p>
+</li></ul>
+</li>
+<li><p>ポート番号が不足しているからといって、単純に利用可能なポート番号の範囲を増やせば根本的に解決するとは限らない</p>
+</li>
+<li><p>まずは通信を行っているアプリケーションの実装や接続状況を確認すること</p>
+</li></ul>`,
+      },
+      {
+        Title: "まとめ",
+        Html: `<ul>
+<li><p>ポートはネットワーク通信における論理的な出入口</p>
+</li>
+<li><p>IPアドレスは通信先のコンピューターなどを識別する</p>
+</li>
+<li><p>ポート番号は通信先のサービスや通信の端点などを識別する</p>
+</li>
+<li><p>TCPとUDPではそれぞれ別のポート番号を管理している</p>
+</li>
+<li><p>HTTPやHTTPSなどには標準的なポート番号が定められている</p>
+</li>
+<li><p>クライアント側では一時的なポート番号が使用されることがある</p>
+</li>
+<li><p>ポート番号が同じでも複数の通信を区別して管理することができる</p>
+</li>
+<li><p>ポートで待ち受けることと、ファイアウォールでポートを開放することは別</p>
+</li>
+<li><p>リバースプロキシを使用することで、外部からの通信を特定のポート番号などに集約できる</p>
+</li>
+<li><p>ポート番号の違いはCORSなどにも関係する</p>
+</li>
+<li><p>不要なポート番号をインターネットへ公開しないこと</p>
+</li></ul>`,
+      },
+    ],
+  },
+  {
+    Id: "note-44",
+    Title: "「パスワードは別途送らせていただきます」➝ 悪習",
+    CategoryId: "web",
+    IntroHtml: ``,
+    Sections: [
+      {
+        Title: "そもそもPPAPとは（古坂大魔王）",
+        Html: `<ul>
+<li><p>PPAPとは</p>
+<ul>
+<li><p>パスワード付きのZIPファイルをメールで送信し、その後、別のメールでパスワードを送信する方法のこと</p>
+</li>
+<li><p>日本の企業や行政機関などで広く使用されてきたファイル送信方法</p>
+</li>
+<li><p>情報漏洩対策やメールの誤送信対策などを目的として使用されてきた</p>
+</li>
+<li><p>現在ではセキュリティ上の問題や業務効率の観点から、廃止する動きがあるらしい</p>
+</li></ul>
+</li>
+<li><p>PPAPという名称の由来</p>
+<ul>
+<li><p>P : Password付きZIPファイルを送ります</p>
+</li>
+<li><p>P : Passwordを送ります</p>
+</li>
+<li><p>A : Angoka（暗号化）</p>
+</li>
+<li><p>P : Protocol（プロトコル）</p>
+</li>
+<li><p>上記の頭文字を取った俗称</p>
+</li>
+<li><p>正式に標準化された通信プロトコルというわけではない</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "PPAPによるファイル送信の流れ",
+        Html: `<ul>
+<li><p>1. 相手に送信するファイルをZIP形式に圧縮する</p>
+</li>
+<li><p>2. ZIPファイルにパスワードを設定する</p>
+</li>
+<li><p>3. パスワード付きZIPファイルをメールで送信する</p>
+</li>
+<li><p>4. 別のメールでZIPファイルのパスワードを送信する</p>
+</li>
+<li><p>5. 受信者がZIPファイルをダウンロードする</p>
+</li>
+<li><p>6. 別のメールに記載されているパスワードを入力して展開する</p>
+</li>
+<li><p>メール送信システムによっては、添付ファイルの暗号化からパスワードの別送までを自動的に行うものも存在する</p>
+</li></ul>`,
+      },
+      {
+        Title: "なぜこの方法が使用されてきたのか",
+        Html: `<ul>
+<li><p>メールの誤送信対策</p>
+<ul>
+<li><p>誤って別の相手にファイルを送信してしまっても、パスワードが分からなければファイルの内容を確認できない</p>
+</li>
+<li><p>パスワードの送信前に誤送信に気付くことができれば、情報漏洩を防げる可能性がある</p>
+</li></ul>
+</li>
+<li><p>通信経路上での情報漏洩対策</p>
+<ul>
+<li><p>メールの添付ファイルが第三者に取得された場合でも、パスワードが分からなければ内容を確認できないようにする</p>
+</li></ul>
+</li>
+<li><p>特別なシステムを必要としない</p>
+<ul>
+<li><p>ZIPファイルの作成・展開ができる環境とメールがあれば利用できる</p>
+</li>
+<li><p>送信者と受信者が同じファイル共有サービスなどを利用している必要がない</p>
+</li></ul>
+</li>
+<li><p>セキュリティに関する社内規定などへの対応</p>
+<ul>
+<li><p>機密情報を含むファイルを暗号化して送信するというルールに対応するために使用される場合がある</p>
+</li></ul>
+</li>
+<li><p>これらの目的や導入の容易さなどから普及したと考えられる</p>
+</li>
+<li><p>ただし、すべての企業が同じ理由で導入したというわけではない</p>
+</li></ul>`,
+      },
+      {
+        Title: "PPAPの何が問題なのか",
+        Html: `<h4>1. ファイルとパスワードを同じ通信経路で送信している</h4>
+<ul>
+<li><p>PPAPでは、暗号化されたファイルと、その暗号化を解除するためのパスワードを同じメールアドレスに送信する</p>
+</li>
+<li><p>メールアカウントが第三者に乗っ取られた場合、ZIPファイルとパスワードの両方を取得される可能性がある</p>
+</li>
+<li><p>通信経路上で両方のメールが盗み見られた場合も同様</p>
+</li>
+<li><p>メールを2通に分けているだけで、通信経路や受信先が分離されているわけではない</p>
+</li>
+<li><p>例えば、鍵のかかった箱と、その箱を開けるための鍵を同じ人物に別々に渡しているようなもの</p>
+</li>
+<li><p>箱だけを取得された場合には意味があるが、箱と鍵の両方を取得されてしまえば意味がない</p>
+</li>
+<li><p>特に、ファイル送信直後にパスワードを自動送信する仕組みでは、情報漏洩対策としての効果は限定的となる</p>
+</li></ul>
+<h4>2. メールの誤送信対策としても不十分</h4>
+<ul>
+<li><p>誤ったメールアドレスにZIPファイルを送信したとする</p>
+</li>
+<li><p>パスワードについても同じメールアドレスへ送信してしまえば、誤送信先の相手がファイルを展開できてしまう</p>
+</li>
+<li><p>パスワードが自動送信される場合</p>
+<ul>
+<li><p>誤送信に気付く前にパスワードも送信される可能性がある</p>
+</li>
+<li><p>誤送信対策として期待していた効果が得られない</p>
+</li></ul>
+</li>
+<li><p>また、一度送信した添付ファイルを受信者の端末から確実に削除することは基本的にできない</p>
+</li></ul>
+<h4>3. ウイルスチェックが困難になる</h4>
+<ul>
+<li><p>企業のメールシステムなどでは、メールに添付されたファイルにマルウェアが含まれていないかを確認することがある</p>
+</li>
+<li><p>しかし、パスワード付きZIPファイルの場合、パスワードが分からなければ内部のファイルを確認することができない</p>
+</li>
+<li><p>メールゲートウェイなどによる添付ファイルの検査を回避される可能性がある</p>
+</li>
+<li><p>セキュリティ対策のためにファイルを暗号化した結果、別のセキュリティ対策が機能しづらくなるという問題が発生する</p>
+</li>
+<li><p>ただし、すべてのセキュリティソフトが検査できなくなるというわけではない</p>
+<ul>
+<li><p>ファイルの展開後に検査するものも存在する</p>
+</li>
+<li><p>暗号化されたファイル自体を受信拒否するメールシステムも存在する</p>
+</li></ul>
+</li></ul>
+<h4>4. マルウェアの感染経路として悪用される</h4>
+<ul>
+<li><p>パスワード付きZIPファイルは、マルウェアを送信する際にも悪用されている</p>
+</li>
+<li><p>代表的な事例としてEmotet（エモテット）が存在する</p>
+</li>
+<li><p>Emotetとは</p>
+<ul>
+<li><p>メールなどを経由して感染を拡大するマルウェア</p>
+</li>
+<li><p>メール情報や認証情報などの窃取、別のマルウェアの感染などにつながる可能性がある</p>
+</li>
+<li><p>過去のメールのやり取りを悪用し、実在する取引先などから送信されたメールに見せかけることもある</p>
+</li></ul>
+</li>
+<li><p>日常的にパスワード付きZIPファイルを受信することが当たり前になっていると、不審な添付ファイルに対する警戒心が薄れる可能性もある</p>
+</li></ul>
+<h4>5. 業務効率が悪い</h4>
+<ul>
+<li><p>送信者側で必要となる作業</p>
+<ul>
+<li><p>ファイルの圧縮</p>
+</li>
+<li><p>パスワードの設定</p>
+</li>
+<li><p>ファイルの送信</p>
+</li>
+<li><p>パスワードの送信</p>
+</li></ul>
+</li>
+<li><p>受信者側で必要となる作業</p>
+<ul>
+<li><p>添付ファイルのダウンロード</p>
+</li>
+<li><p>パスワードが記載されたメールの確認</p>
+</li>
+<li><p>パスワードのコピー</p>
+</li>
+<li><p>ZIPファイルの展開</p>
+</li></ul>
+</li>
+<li><p>添付ファイルを1つ確認するだけでも、複数の操作が必要となる</p>
+</li>
+<li><p>大量のファイルを日常的にやり取りする業務では、こうした作業も積み重なることで無視できない負担となる</p>
+</li></ul>
+<h4>6. ZIPファイルの暗号化方式によっては安全性が低い</h4>
+<ul>
+<li><p>ZIPファイルの暗号化には複数の方式が存在する</p>
+<ul>
+<li><p>ZipCrypto</p>
+<ul>
+<li><p>従来から使用されている暗号化方式</p>
+</li>
+<li><p>互換性は比較的高いが、現在のセキュリティ対策としては安全性に問題がある</p>
+</li></ul>
+</li>
+<li><p>AESによる暗号化</p>
+<ul>
+<li><p>適切な方式やパスワードを使用することで、より強固な暗号化を行うことができる</p>
+</li></ul>
+</li></ul>
+</li>
+<li><p>ZIPファイルにパスワードが設定されているからといって、必ず強固な暗号化が行われているとは限らない</p>
+</li>
+<li><p>短いパスワードや推測しやすいパスワードを使用している場合も、安全性が低下する</p>
+</li>
+<li><p>なお、強固な暗号化方式を使用していたとしても、パスワードを同じ通信経路で送信するというPPAP自体の問題は解消されない</p>
+</li></ul>`,
+      },
+      {
+        Title: "じゃあどうやってファイルを送信すれば良いのか",
+        Html: `<h4>1. ファイル共有サービスを使用する</h4>
+<ul>
+<li><p>ファイルをメールに直接添付するのではなく、ファイル共有サービスなどにアップロードする</p>
+</li>
+<li><p>相手に対してファイルを参照・ダウンロードするための権限を付与する</p>
+</li>
+<li><p>代表的なサービス</p>
+<ul>
+<li><p>Microsoft OneDrive</p>
+</li>
+<li><p>Microsoft SharePoint</p>
+</li>
+<li><p>Google Drive</p>
+</li>
+<li><p>Box</p>
+</li>
+<li><p>Dropbox</p>
+</li></ul>
+</li>
+<li><p>ファイル共有サービスを利用するメリット</p>
+<ul>
+<li><p>特定のユーザーのみにアクセスを許可できる</p>
+</li>
+<li><p>共有後にアクセス権限を取り消せる場合がある</p>
+</li>
+<li><p>共有リンクに有効期限を設定できる場合がある</p>
+</li>
+<li><p>アクセス履歴などを確認できる場合がある</p>
+</li>
+<li><p>大容量のファイルも共有しやすい</p>
+</li></ul>
+</li>
+<li><p>注意点</p>
+<ul>
+<li><p>URLを知っている人なら誰でもアクセスできる設定では、URLが漏洩した際に第三者からアクセスされる可能性がある</p>
+</li>
+<li><p>可能であれば特定のユーザーのみアクセスできるように設定する</p>
+</li>
+<li><p>一度ダウンロードされたファイルまで削除できるとは限らない</p>
+</li>
+<li><p>使用するサービスによって利用できる機能が異なる</p>
+</li>
+<li><p>会社が許可しているサービスを利用すること</p>
+</li></ul>
+</li></ul>
+<h4>2. パスワードを別の通信経路で伝える</h4>
+<ul>
+<li><p>ファイルを暗号化してメールで送信する必要がある場合は、パスワードを別の通信経路で伝える方法がある</p>
+</li>
+<li><p>例えば以下のような方法</p>
+<ul>
+<li><p>電話でパスワードを伝える</p>
+</li>
+<li><p>別の認証済みの通信サービスで伝える</p>
+</li>
+<li><p>あらかじめ安全な方法で共有しておく</p>
+</li></ul>
+</li>
+<li><p>ファイルとパスワードの両方が同時に漏洩するリスクを軽減できる場合がある</p>
+</li>
+<li><p>ただし、同じ認証情報で両方の通信サービスにアクセスできるなど、実質的に独立していない場合は注意が必要</p>
+</li>
+<li><p>ウイルスチェックが困難になるという問題についても、別途考慮する必要がある</p>
+</li></ul>
+<h4>3. メール自体を暗号化する</h4>
+<ul>
+<li><p>S/MIMEやOpenPGPなどを使用してメールの内容を暗号化する方法も存在する</p>
+</li>
+<li><p>S/MIME</p>
+<ul>
+<li><p>電子証明書などを使用してメールの暗号化や電子署名を行うための規格</p>
+</li></ul>
+</li>
+<li><p>OpenPGP</p>
+<ul>
+<li><p>公開鍵暗号などを使用してデータの暗号化や電子署名を行うための規格</p>
+</li></ul>
+</li>
+<li><p>メール本文や添付ファイルなどを保護することができる</p>
+</li>
+<li><p>ただし、送信者と受信者の双方で対応する環境や鍵の管理などが必要となる</p>
+</li>
+<li><p>暗号化された内容の検査方法についても考慮する必要がある</p>
+</li></ul>
+<h4>4. 専用のファイル転送システムを使用する</h4>
+<ul>
+<li><p>企業向けのファイル転送システムなどを使用する方法</p>
+</li>
+<li><p>以下のような機能を提供しているものが存在する</p>
+<ul>
+<li><p>ユーザー認証</p>
+</li>
+<li><p>ダウンロード回数の制限</p>
+</li>
+<li><p>有効期限の設定</p>
+</li>
+<li><p>ウイルスチェック</p>
+</li>
+<li><p>アクセス履歴の記録</p>
+</li>
+<li><p>ファイル送信時の承認処理</p>
+</li></ul>
+</li>
+<li><p>企業間で機密性の高いデータをやり取りする場合などに利用できる</p>
+</li></ul>`,
+      },
+      {
+        Title: "メールはそもそも暗号化されていないのか",
+        Html: `<ul>
+<li><p>メールの送受信においてもTLSによる通信の暗号化が使用される場合がある</p>
+</li>
+<li><p>ただし、メールの通信経路を暗号化することと、メールの内容そのものを暗号化することは別</p>
+</li>
+<li><p>通信経路の暗号化</p>
+<ul>
+<li><p>メールサーバー間などの通信内容を保護する</p>
+</li>
+<li><p>メールサーバーや受信者の端末などに保存されたメールまで保護するわけではない</p>
+</li>
+<li><p>すべての中継経路で暗号化されることが常に保証されるわけでもない</p>
+</li></ul>
+</li>
+<li><p>メール内容の暗号化</p>
+<ul>
+<li><p>メール本文や添付ファイルなどの情報そのものを暗号化する</p>
+</li>
+<li><p>適切な鍵を持つ相手のみが内容を確認できるようにする</p>
+</li></ul>
+</li>
+<li><p>HTTPSによる通信の暗号化と、DBに保存するデータの暗号化が別物であることと似ている</p>
+</li></ul>`,
+      },
+      {
+        Title: "なぜ問題があると分かっていても使用され続けるのか",
+        Html: `<ul>
+<li><p>以下のような理由が考えられる</p>
+<ul>
+<li><p>既存の社内規定にPPAPの使用が記載されている</p>
+</li>
+<li><p>既存のメール送信システムがPPAPを前提としている</p>
+</li>
+<li><p>取引先との間でファイル送信方法が決められている</p>
+</li>
+<li><p>ファイル共有サービスの導入や管理に費用がかかる</p>
+</li>
+<li><p>外部のクラウドサービスの利用が制限されている</p>
+</li>
+<li><p>従来の運用方法を変更するための調整が必要となる</p>
+</li></ul>
+</li>
+<li><p>セキュリティ対策の見直しは、技術的な問題だけでなく、組織のルールや運用方法にも関係する</p>
+</li></ul>`,
+      },
+      {
+        Title: "結論：PPAPは悪習なのか",
+        Html: `<ul>
+<li><p>ファイルを暗号化するという考え方自体は間違っていない</p>
+</li>
+<li><p>ファイルとパスワードを分けて管理するという考え方も間違っていない</p>
+</li>
+<li><p>問題なのは、暗号化されたファイルとパスワードを同じ通信経路・同じ宛先へ送信すること</p>
+</li>
+<li><p>特に、ファイル送信直後にパスワードを自動送信する方式では、セキュリティ対策としての効果が限定的</p>
+</li>
+<li><p>また、以下のような問題も存在する</p>
+<ul>
+<li><p>ウイルスチェックが困難になる</p>
+</li>
+<li><p>メールの誤送信対策として不十分</p>
+</li>
+<li><p>送信者・受信者双方の作業負担が増加する</p>
+</li></ul>
+</li>
+<li><p>ファイルの機密性などに応じて、認証付きのファイル共有サービスや安全なファイル転送システムなどの利用を検討すること</p>
+</li>
+<li><p>要は、セキュリティ対策を行っているという事実ではなく、その対策によって実際にどのようなリスクを軽減できているのかを考えることが重要</p>
+</li></ul>`,
+      },
+    ],
+  },
+  {
+    Id: "note-45",
+    Title: "Linuxのジョークコマンド",
+    CategoryId: "trivia",
+    IntroHtml: `<ul>
+<li><p>Linuxには実務で一切役に立たないようなジョークコマンドが存在する</p>
+</li>
+<li><p>注意点</p>
+<ul>
+<li><p>本番サーバーにはインストールしないようにすること</p>
+</li>
+<li><p>業務で使用するサーバーには、原則として必要なソフトウェアのみをインストールする</p>
+</li>
+<li><p>不要なパッケージをインストールすると、管理対象やセキュリティ上のリスクが増える可能性がある</p>
+</li>
+<li><p>自分のPC上に構築したWSLや仮想マシンなどで試すこと</p>
+</li></ul>
+</li></ul>`,
+    Sections: [
+      {
+        Title: "1. sl",
+        Html: `<ul>
+<li><p>ターミナル上に蒸気機関車を走らせるコマンド</p>
+</li>
+<li><p>lsコマンドの入力ミスをネタにしたもの</p>
+</li>
+<li><p>インストール</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo apt install sl</code></pre></div>
+</li>
+<li><p>実行</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sl</code></pre></div>
+</li>
+<li><p>オプション</p>
+<div class="table-scroll"><table><thead><tr><th>コマンド</th><th>内容</th></tr></thead><tbody><tr><td>sl</td><td>通常の機関車を表示する</td></tr><tr><td>sl -l</td><td>小さな機関車を表示する</td></tr><tr><td>sl -F</td><td>空を飛ぶ機関車を表示する</td></tr><tr><td>sl -a</td><td>アクシデントが発生する</td></tr><tr><td>sl -e</td><td>Ctrl+Cで途中終了できるようにする</td></tr></tbody></table></div>
+</li>
+<li><p>小ネタ</p>
+<ul>
+<li><p>実行ファイルが/usr/games配下に配置される場合がある</p>
+</li>
+<li><p>PATHに/usr/gamesが含まれていない場合は、以下のように実行する</p>
+</li></ul>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">/usr/games/sl</code></pre></div>
+</li></ul>`,
+      },
+      {
+        Title: "2. fortune",
+        Html: `<ul>
+<li><p>ランダムなメッセージや格言などを表示するコマンド</p>
+</li>
+<li><p>実行するたびに異なる文章が表示されることがある</p>
+</li>
+<li><p>インストール</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo apt install fortune-mod fortunes-min</code></pre></div>
+</li>
+<li><p>実行</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">fortune</code></pre></div>
+</li></ul>`,
+      },
+      {
+        Title: "3. cowsay",
+        Html: `<ul>
+<li><p>牛のアスキーアートに任意の文字列を喋らせるコマンド</p>
+</li>
+<li><p>インストール</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo apt install cowsay</code></pre></div>
+</li>
+<li><p>実行</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">cowsay &quot;Hello Linux!&quot;</code></pre></div>
+</li>
+<li><p>牛以外のキャラクターを表示することもできる</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">cowsay -f tux &quot;Hello Linux!&quot;</code></pre></div>
+</li>
+<li><p>tuxとは</p>
+<ul>
+<li><p>Linuxのマスコットキャラクターであるペンギンのこと</p>
+</li></ul>
+</li>
+<li><p>使用できるキャラクターの一覧を確認する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">cowsay -l</code></pre></div>
+</li></ul>`,
+      },
+      {
+        Title: "4. cmatrix",
+        Html: `<ul>
+<li><p>ターミナルをそれっぽい画面にすることができるコマンド</p>
+</li>
+<li><p>めちゃめちゃカッコイイ</p>
+</li>
+<li><p>インストール</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo apt install cmatrix</code></pre></div>
+</li>
+<li><p>実行</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">cmatrix</code></pre></div>
+</li>
+<li><p>Ctrl+Cで終了できる</p>
+</li></ul>`,
+      },
+      {
+        Title: "5. rig",
+        Html: `<ul>
+<li><p>架空の人物プロフィールを生成するコマンド</p>
+</li>
+<li><p>名前や住所などの情報が生成される</p>
+</li>
+<li><p>インストール</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo apt install rig</code></pre></div>
+</li>
+<li><p>実行</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">rig</code></pre></div>
+</li>
+<li><p>テストデータなどを考える際の参考になるかもしれない</p>
+</li>
+<li><p>ただし、生成される情報が実在する人物の情報と絶対に一致しないという保証はない</p>
+</li></ul>`,
+      },
+      {
+        Title: "9. yes",
+        Html: `<ul>
+<li><p>指定した文字列を繰り返し出力するコマンド</p>
+</li>
+<li><p>ジョークコマンドではなく、実際に用途が存在するコマンド</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">yes &quot;Ejima The World&quot;</code></pre></div>
+</li>
+<li><p>Ctrl+Cで終了するまで文字列が出力され続ける</p>
+</li>
+<li><p>本来の用途</p>
+<ul>
+<li><p>標準入力から確認メッセージへの回答を求めるプログラムなどに対して、繰り返し回答を渡すために使用できる</p>
+</li></ul>
+</li>
+<li><p>注意点</p>
+<ul>
+<li><p>内容を確認せずにyesを使用して、確認処理をすべて自動承認することは危険</p>
+</li>
+<li><p>大量のデータが出力され続けるため、ファイルへの出力や長時間の実行にも注意すること</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "コマンドを組み合わせてみる",
+        Html: `<ul>
+<li><p>Linuxでは、パイプ（|）を使用することで、あるコマンドの標準出力を別のコマンドの標準入力に渡すことができる</p>
+</li>
+<li><p>fortuneとcowsayを組み合わせる</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">fortune | cowsay</code></pre></div>
+</li>
+<li><p>fortuneが生成した文章をcowsayに渡す</p>
+</li>
+<li><p>牛がランダムな文章を喋るようになる</p>
+</li>
+<li><p>echoとfigletを組み合わせる</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">echo &quot;Linux&quot; | figlet</code></pre></div>
+</li>
+<li><p>echoによって出力された文字列がfigletに渡される</p>
+</li>
+<li><p>このように、それぞれのコマンドを組み合わせて処理を行えることもLinuxの特徴の1つ</p>
+</li></ul>`,
+      },
+      {
+        Title: "標準入力・標準出力・標準エラー出力とは",
+        Html: `<ul>
+<li><p>Linuxのプログラムでは、以下のような入出力の仕組みが使用される</p>
+<div class="table-scroll"><table><thead><tr><th>名称</th><th>ファイルディスクリプタ</th><th>意味</th></tr></thead><tbody><tr><td>標準入力（stdin）</td><td>0</td><td>プログラムへの入力</td></tr><tr><td>標準出力（stdout）</td><td>1</td><td>通常の処理結果の出力</td></tr><tr><td>標準エラー出力（stderr）</td><td>2</td><td>エラー情報などの出力</td></tr></tbody></table></div>
+</li>
+<li><p>パイプを使用すると、基本的に左側のコマンドの標準出力を右側のコマンドの標準入力に渡すことができる</p>
+</li>
+<li><p>ジョークコマンドに限らず、ログの検索やファイル操作などでも頻繁に使用される</p>
+</li></ul>`,
+      },
+      {
+        Title: "参考サイト",
+        Html: `<ul>
+<li><p><a href="https://qiita.com/ryuichi1208/items/598cb0571a2576ecd0e1" target="_blank" rel="noopener noreferrer">https://qiita.com/ryuichi1208/items/598cb0571a2576ecd0e1</a></p>
+</li></ul>`,
+      },
+    ],
+  },
+  {
+    Id: "note-46",
+    Title: "Node.jsとは",
+    CategoryId: "development",
+    IntroHtml: `<ul>
+<li><p>Node.jsとは</p>
+<ul>
+<li><p>ノードジェイエスと読む</p>
+</li>
+<li><p>JavaScriptをブラウザの外部で実行するためのランタイム（実行環境）</p>
+</li>
+<li><p>Windows、Linux、macOSなどで動作する</p>
+</li>
+<li><p>Google Chromeなどでも使用されているV8というJavaScriptエンジンを採用している</p>
+</li>
+<li><p>JavaScriptを使用して、サーバーサイドの処理やコマンドラインツールなどを開発することができる</p>
+</li>
+<li><p>Node.js自体はプログラミング言語でもフレームワークでもない</p>
+</li></ul>
+</li></ul>`,
+    Sections: [
+      {
+        Title: "そもそもJavaScriptってブラウザで動くものじゃないの？",
+        Html: `<ul>
+<li><p>JavaScriptはもともとWebブラウザ上で動作するプログラミング言語として開発された</p>
+</li>
+<li><p>ブラウザ上では主に以下のような処理に使用される</p>
+<ul>
+<li><p>DOMの操作</p>
+</li>
+<li><p>ボタンのクリックイベント</p>
+</li>
+<li><p>フォームの入力チェック</p>
+</li>
+<li><p>APIとの通信</p>
+</li>
+<li><p>動的な画面表示</p>
+</li></ul>
+</li>
+<li><p>Node.jsを使用することで、ブラウザ以外の環境でもJavaScriptを実行できる</p>
+</li>
+<li><p>例えばNode.jsでは以下のような処理を行うことができる</p>
+<ul>
+<li><p>ファイルの読み書き</p>
+</li>
+<li><p>ディレクトリの作成</p>
+</li>
+<li><p>HTTPサーバーの構築</p>
+</li>
+<li><p>データベースへの接続</p>
+</li>
+<li><p>外部APIとの通信</p>
+</li>
+<li><p>バッチ処理</p>
+</li>
+<li><p>OSの情報取得</p>
+</li></ul>
+</li>
+<li><p>要は、JavaScriptをサーバーサイドのプログラミング言語としても使用できるようにするための実行環境</p>
+</li></ul>`,
+      },
+      {
+        Title: "V8とは",
+        Html: `<ul>
+<li><p>V8とは</p>
+<ul>
+<li><p>Googleが開発しているJavaScriptエンジン</p>
+</li>
+<li><p>JavaScriptのコードを解析し、実行するためのソフトウェア</p>
+</li>
+<li><p>Google ChromeやMicrosoft Edge、Node.jsなどで使用されている</p>
+</li></ul>
+</li>
+<li><p>JavaScriptエンジンの代表例</p>
+<div class="table-scroll"><table><thead><tr><th>エンジン</th><th>主な採用先</th></tr></thead><tbody><tr><td>V8</td><td>Google Chrome、Microsoft Edge、Node.js</td></tr><tr><td>SpiderMonkey</td><td>Firefox</td></tr><tr><td>JavaScriptCore</td><td>Safari、Bun</td></tr></tbody></table></div>
+</li>
+<li><p>Node.jsはV8だけで構成されているわけではない</p>
+</li>
+<li><p>ファイル操作やネットワーク通信などを行うための機能も用意されている</p>
+</li></ul>`,
+      },
+      {
+        Title: "Node.jsでJavaScriptを実行してみる",
+        Html: `<ul>
+<li><p>sample.jsというファイルを作成する</p>
+<div class="code-block"><div class="code-language">javascript</div><pre><code class="language-javascript">console.log(&quot;Hello Node.js!&quot;);</code></pre></div>
+</li>
+<li><p>ターミナル上で以下のコマンドを実行する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">node sample.js</code></pre></div>
+</li>
+<li><p>ブラウザを起動することなくJavaScriptを実行できる</p>
+</li></ul>`,
+      },
+      {
+        Title: "ブラウザ上のJavaScriptとNode.jsの違い",
+        Html: `<div class="table-scroll"><table><thead><tr><th>比較項目</th><th>ブラウザ</th><th>Node.js</th></tr></thead><tbody><tr><td>主な用途</td><td>画面操作など</td><td>サーバーサイド処理など</td></tr><tr><td>DOM操作</td><td>可能</td><td>標準では不可</td></tr><tr><td>windowオブジェクト</td><td>使用可能</td><td>標準では存在しない</td></tr><tr><td>documentオブジェクト</td><td>使用可能</td><td>標準では存在しない</td></tr><tr><td>OS上のファイル操作</td><td>セキュリティ上の制限がある</td><td>実行ユーザーの権限に応じて可能</td></tr><tr><td>HTTPサーバーの構築</td><td>基本的に不可</td><td>可能</td></tr><tr><td>DBとの直接通信</td><td>基本的にバックエンドを経由する</td><td>DB接続用ライブラリなどで可能</td></tr><tr><td>実行環境</td><td>Webブラウザ</td><td>Node.js</td></tr></tbody></table></div>
+<ul>
+<li><p>同じJavaScriptであっても、実行環境によって使用できる機能が異なる</p>
+</li>
+<li><p>SSRなどを使用した開発では、ブラウザ上でしか使用できないwindowやdocumentなどをサーバー側で参照しないように注意すること</p>
+</li></ul>`,
+      },
+      {
+        Title: "Node.jsでファイルを操作してみる",
+        Html: `<ul>
+<li><p>Node.jsにはファイル操作を行うためのfsモジュールなどが用意されている</p>
+<div class="code-block"><div class="code-language">javascript</div><pre><code class="language-javascript">const fs = require(&quot;node:fs&quot;);
+
+fs.writeFileSync(&quot;sample.txt&quot;, &quot;Hello Node.js!&quot;);
+
+const content = fs.readFileSync(&quot;sample.txt&quot;, &quot;utf8&quot;);
+
+console.log(content);</code></pre></div>
+</li>
+<li><p>writeFileSync</p>
+<ul>
+<li><p>ファイルにデータを書き込む</p>
+</li></ul>
+</li>
+<li><p>readFileSync</p>
+<ul>
+<li><p>ファイルの内容を読み込む</p>
+</li></ul>
+</li>
+<li><p>上記はCommonJS形式の記述例</p>
+</li>
+<li><p>使用するモジュール形式によってはimportを使用して記述する</p>
+</li></ul>`,
+      },
+      {
+        Title: "Node.jsでWebサーバーを構築してみる",
+        Html: `<ul>
+<li><p>Node.jsにはHTTP通信を行うためのhttpモジュールが用意されている</p>
+<div class="code-block"><div class="code-language">javascript</div><pre><code class="language-javascript">const http = require(&quot;node:http&quot;);
+
+const server = http.createServer((request, response) =&gt; {
+    response.writeHead(200, {
+        &quot;Content-Type&quot;: &quot;text/plain; charset=utf-8&quot;
+    });
+
+    response.end(&quot;Hello Node.js!&quot;);
+});
+
+server.listen(3000, &quot;127.0.0.1&quot;, () =&gt; {
+    console.log(&quot;Server started.&quot;);
+});</code></pre></div>
+</li>
+<li><p>上記をserver.jsとして保存する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">node server.js</code></pre></div>
+</li>
+<li><p>ブラウザから以下のURLにアクセスする</p>
+<p><a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a></p>
+</li>
+<li><p>Hello Node.js!という文字列が表示される</p>
+</li>
+<li><p>Ctrl+Cでサーバーを停止できる</p>
+</li>
+<li><p>Node.jsでは外部のWebサーバーソフトウェアを使用しなくても、HTTPリクエストを受け付けるプログラムを実装することができる</p>
+</li>
+<li><p>本番環境ではNginxなどをリバースプロキシとして配置する構成もよく使用される</p>
+</li></ul>`,
+      },
+      {
+        Title: "Node.jsの特徴",
+        Html: `<ul>
+<li><p>1. イベント駆動型</p>
+<ul>
+<li><p>特定のイベントが発生した際に、それに対応する処理を実行する方式</p>
+</li>
+<li><p>HTTPリクエストの受信やファイル読み込みの完了などをきっかけとして処理を行う</p>
+</li></ul>
+</li>
+<li><p>2. ノンブロッキングI/O</p>
+<ul>
+<li><p>ファイルの読み込みやネットワーク通信などの完了を待っている間にも、別の処理を進めることができる仕組み</p>
+</li>
+<li><p>I/OはInput / Outputの略称</p>
+</li>
+<li><p>入出力処理のことを指す</p>
+</li></ul>
+</li>
+<li><p>3. イベントループ</p>
+<ul>
+<li><p>イベントや非同期処理の完了などに応じて、実行する処理を管理する仕組み</p>
+</li>
+<li><p>Node.jsが多数のリクエストなどを効率的に処理するために重要な役割を持つ</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "Node.jsはシングルスレッドなの？",
+        Html: `<ul>
+<li><p>Node.jsでは、通常のJavaScriptコードは基本的にメインスレッド上で実行される</p>
+</li>
+<li><p>ただし、Node.js全体が1つのスレッドだけで動作しているわけではない</p>
+</li>
+<li><p>OSの機能や内部のスレッドプールなどを利用して非同期処理を行っている</p>
+</li>
+<li><p>Worker Threadsという仕組みを使用して、JavaScriptを別のスレッドで実行することもできる</p>
+</li>
+<li><p>Node.jsが得意とする処理</p>
+<ul>
+<li><p>Web API</p>
+</li>
+<li><p>チャットシステム</p>
+</li>
+<li><p>多数のネットワーク通信を伴う処理</p>
+</li>
+<li><p>リアルタイム通信</p>
+</li>
+<li><p>I/O処理が中心となるアプリケーション</p>
+</li></ul>
+</li>
+<li><p>注意が必要な処理</p>
+<ul>
+<li><p>大量の画像処理</p>
+</li>
+<li><p>複雑な数値計算</p>
+</li>
+<li><p>CPUを長時間占有する処理</p>
+</li>
+<li><p>大規模な同期処理</p>
+</li></ul>
+</li>
+<li><p>メインスレッドを長時間占有すると、他のリクエストの処理も遅延する可能性がある</p>
+</li>
+<li><p>CPU負荷の高い処理については、Worker Threadsや別プロセスなどの利用を検討する</p>
+</li></ul>`,
+      },
+      {
+        Title: "npmとは",
+        Html: `<ul>
+<li><p>npmとは</p>
+<ul>
+<li><p>JavaScriptなどの開発で使用されるパッケージ管理ツール</p>
+</li>
+<li><p>外部ライブラリの取得・追加・更新・削除などを行うことができる</p>
+</li>
+<li><p>C#におけるNuGetやPHPにおけるComposerに近いもの</p>
+</li>
+<li><p>一般的なNode.jsの配布物にはnpmも含まれている</p>
+</li></ul>
+</li>
+<li><p>例えば、Expressというパッケージをインストールする</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">npm install express</code></pre></div>
+</li>
+<li><p>npm以外にも以下のようなパッケージ管理ツールが存在する</p>
+<ul>
+<li><p>Yarn</p>
+</li>
+<li><p>pnpm</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "package.jsonとは",
+        Html: `<ul>
+<li><p>JavaScriptやNode.jsのプロジェクトに関する情報を管理するJSON形式のファイル</p>
+</li>
+<li><p>主に以下のような情報を記述する</p>
+<ul>
+<li><p>プロジェクト名</p>
+</li>
+<li><p>バージョン</p>
+</li>
+<li><p>使用するパッケージ</p>
+</li>
+<li><p>パッケージのバージョン条件</p>
+</li>
+<li><p>実行するコマンド</p>
+</li></ul>
+</li>
+<li><p>package.jsonの記述例</p>
+<div class="code-block"><div class="code-language">json</div><pre><code class="language-json">{
+    &quot;name&quot;: &quot;sample-project&quot;,
+    &quot;version&quot;: &quot;1.0.0&quot;,
+    &quot;scripts&quot;: {
+        &quot;start&quot;: &quot;node server.js&quot;
+    },
+    &quot;dependencies&quot;: {
+        &quot;express&quot;: &quot;^5.0.0&quot;
+    }
+}</code></pre></div>
+</li>
+<li><p>scripts</p>
+<ul>
+<li><p>プロジェクトで実行するコマンドなどを定義する</p>
+</li></ul>
+</li>
+<li><p>dependencies</p>
+<ul>
+<li><p>アプリケーションの実行などに必要となるパッケージを定義する</p>
+</li></ul>
+</li>
+<li><p>devDependencies</p>
+<ul>
+<li><p>テストツールやコードフォーマッターなど、主に開発時に必要となるパッケージを定義する</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "node_modulesとは",
+        Html: `<ul>
+<li><p>npmなどを使用して取得したパッケージが保存されるディレクトリ</p>
+</li>
+<li><p>多数のパッケージや、それらが依存しているパッケージが格納される</p>
+</li>
+<li><p>プロジェクトによっては非常に大きな容量になることがある</p>
+</li>
+<li><p>基本的にはGitで管理する必要はない</p>
+<div class="code-block"><div class="code-language">gitignore</div><pre><code class="language-gitignore">node_modules/</code></pre></div>
+</li>
+<li><p>package.jsonやpackage-lock.jsonなどをGitで管理し、必要なパッケージを各環境で復元する</p>
+</li></ul>`,
+      },
+      {
+        Title: "package-lock.jsonとは",
+        Html: `<ul>
+<li><p>npmによって解決されたパッケージの具体的なバージョンや依存関係などを記録するファイル</p>
+</li>
+<li><p>開発者ごとに異なるバージョンのパッケージがインストールされることを防ぎやすくする</p>
+</li>
+<li><p>一般的なアプリケーション開発ではGitで管理することが望ましい</p>
+</li>
+<li><p>CI/CDなどではnpm ciを使用することで、ロックファイルに基づいたインストールを行うことができる</p>
+</li></ul>`,
+      },
+      {
+        Title: "主なNode.js・npmコマンド",
+        Html: `<div class="table-scroll"><table><thead><tr><th>コマンド</th><th>意味</th></tr></thead><tbody><tr><td>node -v</td><td>Node.jsのバージョンを確認する</td></tr><tr><td>npm -v</td><td>npmのバージョンを確認する</td></tr><tr><td>node ファイル名</td><td>JavaScriptを実行する</td></tr><tr><td>npm init</td><td>package.jsonを作成する</td></tr><tr><td>npm init -y</td><td>初期値を使用してpackage.jsonを作成する</td></tr><tr><td>npm install</td><td>必要なパッケージをインストールする</td></tr><tr><td>npm install パッケージ名</td><td>パッケージを追加する</td></tr><tr><td>npm uninstall パッケージ名</td><td>パッケージを削除する</td></tr><tr><td>npm ci</td><td>ロックファイルに基づいて依存パッケージをインストールする</td></tr><tr><td>npm run コマンド名</td><td>package.jsonに定義されたコマンドを実行する</td></tr><tr><td>npm audit</td><td>依存パッケージの既知の脆弱性などを確認する</td></tr><tr><td>npm outdated</td><td>更新可能なパッケージなどを確認する</td></tr></tbody></table></div>
+<ul>
+<li><p>npm run devやnpm run buildの具体的な処理内容は、package.jsonのscriptsに記述された内容によって異なる</p>
+</li>
+<li><p>npm run devというコマンド自体に、決まった開発サーバーの起動処理が存在するわけではない</p>
+</li></ul>`,
+      },
+      {
+        Title: "なぜフロントエンドの開発でもNode.jsが必要なの？",
+        Html: `<ul>
+<li><p>Vue.jsやReactなどを使用して開発する際には、以下のような処理が必要になる場合がある</p>
+<ul>
+<li><p>TypeScriptの変換</p>
+</li>
+<li><p>JavaScriptファイルのまとめ上げ</p>
+</li>
+<li><p>CSSの加工</p>
+</li>
+<li><p>開発用Webサーバーの起動</p>
+</li>
+<li><p>コードの圧縮</p>
+</li>
+<li><p>テスト</p>
+</li>
+<li><p>静的解析</p>
+</li></ul>
+</li>
+<li><p>これらの開発用ツールの多くがNode.js上で動作する</p>
+</li>
+<li><p>そのため、サーバーサイドの処理をJavaScriptで実装していない場合でも、Node.jsが必要となることがある</p>
+</li>
+<li><p>例えば以下のような構成</p>
+<ul>
+<li><p>フロントエンド</p>
+<ul>
+<li><p>Vue.js</p>
+</li>
+<li><p>TypeScript</p>
+</li>
+<li><p>Vite</p>
+</li></ul>
+</li>
+<li><p>バックエンド</p>
+<ul>
+<li><p>C#</p>
+</li>
+<li><p>ASP.NET Core</p>
+</li></ul>
+</li></ul>
+</li>
+<li><p>バックエンドは.NET上で動作するが、フロントエンドの開発やビルド時にはNode.jsが使用される</p>
+</li>
+<li><p>ただし、ビルド済みの静的ファイルを配信するだけであれば、本番サーバーにNode.jsをインストールする必要がない場合もある</p>
+</li></ul>`,
+      },
+      {
+        Title: "Node.jsに関連する代表的な技術",
+        Html: `<div class="table-scroll"><table><thead><tr><th>技術</th><th>分類・用途</th></tr></thead><tbody><tr><td>Node.js</td><td>JavaScriptの実行環境</td></tr><tr><td>npm</td><td>パッケージ管理ツール</td></tr><tr><td>Express</td><td>Webアプリケーション・API開発用フレームワーク</td></tr><tr><td>Fastify</td><td>Webアプリケーション・API開発用フレームワーク</td></tr><tr><td>NestJS</td><td>サーバーサイドアプリケーション開発用フレームワーク</td></tr><tr><td>Vue.js</td><td>UI開発用フレームワーク</td></tr><tr><td>React</td><td>UI開発用ライブラリ</td></tr><tr><td>Nuxt</td><td>Vue.jsをベースとしたWebフレームワーク</td></tr><tr><td>Next.js</td><td>ReactをベースとしたWebフレームワーク</td></tr><tr><td>Vite</td><td>フロントエンドの開発・ビルドツール</td></tr><tr><td>TypeScript</td><td>JavaScriptに型システムなどを追加した言語</td></tr></tbody></table></div>`,
+      },
+      {
+        Title: "Node.js以外のJavaScriptランタイム",
+        Html: `<ul>
+<li><p>Deno</p>
+<ul>
+<li><p>JavaScriptやTypeScriptなどを実行するためのランタイム</p>
+</li>
+<li><p>ファイルやネットワークへのアクセス権限を制御する仕組みなどを備えている</p>
+</li></ul>
+</li>
+<li><p>Bun</p>
+<ul>
+<li><p>JavaScriptやTypeScriptなどを実行するためのランタイム</p>
+</li>
+<li><p>パッケージ管理やビルド、テストなどの機能も備えている</p>
+</li></ul>
+</li>
+<li><p>JavaScriptをブラウザ外で実行するための環境はNode.jsだけではない</p>
+</li>
+<li><p>ただし、対応するライブラリやツール、実行環境などを考慮する必要がある</p>
+</li></ul>`,
+      },
+      {
+        Title: "Node.jsのバージョン管理について",
+        Html: `<ul>
+<li><p>Node.jsにも長期サポートを意味するLTSという区分が存在する</p>
+</li>
+<li><p>業務システムなどでは、サポートされているLTSバージョンを使用することが多い</p>
+</li>
+<li><p>プロジェクトによって対応するNode.jsのバージョンが異なる場合がある</p>
+</li>
+<li><p>nvmとは</p>
+<ul>
+<li><p>Node Version Managerの略称</p>
+</li>
+<li><p>複数のNode.jsのバージョンをインストールし、切り替えるためのツール</p>
+</li></ul>
+</li>
+<li><p>主なコマンド</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">nvm install --lts
+nvm use --lts
+nvm ls</code></pre></div>
+</li>
+<li><p>上記はLinuxやmacOSなどで使用されるnvmを前提としている</p>
+</li>
+<li><p>Windows向けのnvm-windowsは別のソフトウェアなので注意</p>
+</li>
+<li><p>プロジェクトで指定されているバージョンがある場合は、その指定に従うこと</p>
+</li></ul>`,
+      },
+      {
+        Title: "まとめ",
+        Html: `<ul>
+<li><p>Node.jsはJavaScriptをブラウザ外で実行するための環境</p>
+</li>
+<li><p>JavaScriptという言語そのものとは異なる</p>
+</li>
+<li><p>npmはパッケージ管理ツール</p>
+</li>
+<li><p>WebサーバーやAPI、バッチ処理などの開発にも使用できる</p>
+</li>
+<li><p>フロントエンドの開発ツールを動かすためにも使用される</p>
+</li>
+<li><p>非同期I/Oを効率的に処理できるという特徴がある</p>
+</li>
+<li><p>本番環境ではバージョン管理やセキュリティ対策なども必要</p>
+</li>
+<li><p>参考サイト</p>
+<ul>
+<li><p><a href="https://nodejs.org/ja" target="_blank" rel="noopener noreferrer">https://nodejs.org/ja</a></p>
+</li>
+<li><p><a href="https://nodejs.org/learn/getting-started/introduction-to-nodejs" target="_blank" rel="noopener noreferrer">https://nodejs.org/learn/getting-started/introduction-to-nodejs</a></p>
+</li>
+<li><p><a href="https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick" target="_blank" rel="noopener noreferrer">https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick</a></p>
+</li>
+<li><p><a href="https://docs.npmjs.com/" target="_blank" rel="noopener noreferrer">https://docs.npmjs.com/</a></p>
+</li>
+<li><p><a href="https://github.com/nvm-sh/nvm" target="_blank" rel="noopener noreferrer">https://github.com/nvm-sh/nvm</a></p>
+</li></ul>
+</li></ul>`,
+      },
+    ],
+  },
+  {
+    Id: "note-47",
+    Title: "WSLとは",
+    CategoryId: "computer",
+    IntroHtml: `<ul>
+<li><p>WSLとは</p>
+<ul>
+<li><p>Windows Subsystem for Linuxの略称</p>
+</li>
+<li><p>Windows上でLinux環境を使用するための仕組み</p>
+</li>
+<li><p>Microsoftが提供しているWindowsの機能</p>
+</li>
+<li><p>Windowsを使用しながらUbuntuなどのLinuxディストリビューションを動かすことができる</p>
+</li>
+<li><p>WindowsとLinuxを使用するたびにPCを再起動してOSを切り替える必要がない</p>
+</li></ul>
+</li>
+<li><p>WSLで行えること</p>
+<ul>
+<li><p>Linuxコマンドの実行</p>
+</li>
+<li><p>Linux向けのソフトウェアのインストール</p>
+</li>
+<li><p>Webアプリケーションの開発</p>
+</li>
+<li><p>Webサーバーの構築</p>
+</li>
+<li><p>データベースの構築</p>
+</li>
+<li><p>Dockerを利用した開発</p>
+</li>
+<li><p>Linux環境の学習</p>
+</li>
+<li><p>シェルスクリプトの実行</p>
+</li>
+<li><p>対応するLinux向けGUIアプリケーションの実行</p>
+</li></ul>
+</li></ul>`,
+    Sections: [
+      {
+        Title: "なぜWSLを使用するの？",
+        Html: `<ul>
+<li><p>Webアプリケーションの本番環境ではLinuxが使用されることが多い</p>
+</li>
+<li><p>しかし、開発者が使用しているPCはWindowsである場合も多い</p>
+</li>
+<li><p>WindowsとLinuxでは以下のような違いが存在する</p>
+<ul>
+<li><p>ファイルシステム</p>
+</li>
+<li><p>ファイルパスの記述方法</p>
+</li>
+<li><p>ファイルのアクセス権限</p>
+</li>
+<li><p>コマンド</p>
+</li>
+<li><p>パッケージ管理方法</p>
+</li>
+<li><p>一部のソフトウェアの動作</p>
+</li></ul>
+</li>
+<li><p>WSLを使用することで、Windowsを使用しながらLinuxに近い開発環境を構築できる</p>
+</li>
+<li><p>本番環境と開発環境の差異を減らすことにもつながる</p>
+</li>
+<li><p>Linuxを学習するためだけに別のPCを購入する必要もない</p>
+</li>
+<li><p>ただし、WSLと本番のLinuxサーバーで完全に同じ動作が保証されるわけではない</p>
+</li></ul>`,
+      },
+      {
+        Title: "WSLとUbuntuは同じものなの？",
+        Html: `<ul>
+<li><p>別物</p>
+</li>
+<li><p>WSL</p>
+<ul>
+<li><p>Windows上でLinux環境を動作させるための仕組み</p>
+</li></ul>
+</li>
+<li><p>Ubuntu</p>
+<ul>
+<li><p>Linuxディストリビューションの1つ</p>
+</li></ul>
+</li>
+<li><p>WSLではUbuntu以外にも、以下のようなLinuxディストリビューションを使用できる</p>
+<ul>
+<li><p>Debian</p>
+</li>
+<li><p>Kali Linux</p>
+</li>
+<li><p>openSUSE</p>
+</li>
+<li><p>その他の対応ディストリビューション</p>
+</li></ul>
+</li>
+<li><p>要は、WSLという仕組みを使用してUbuntuなどをWindows上で動かしているということ</p>
+</li></ul>`,
+      },
+      {
+        Title: "WSL1とWSL2の違い",
+        Html: `<ul>
+<li><p>WSLには主にWSL1とWSL2という2種類の方式が存在する</p>
+</li>
+<li><p>WSL1</p>
+<ul>
+<li><p>LinuxのシステムコールをWindows側で処理する方式</p>
+</li>
+<li><p>実際のLinuxカーネルを使用しているわけではない</p>
+</li>
+<li><p>Linux向けソフトウェアの互換性に制約が存在する</p>
+</li></ul>
+</li>
+<li><p>WSL2</p>
+<ul>
+<li><p>軽量な仮想マシン上で実際のLinuxカーネルを動作させる方式</p>
+</li>
+<li><p>WSL1と比較してLinuxとの互換性が高い</p>
+</li>
+<li><p>Dockerなどの開発環境とも組み合わせやすい</p>
+</li></ul>
+</li></ul>
+<div class="table-scroll"><table><thead><tr><th>比較項目</th><th>WSL1</th><th>WSL2</th></tr></thead><tbody><tr><td>Linuxカーネル</td><td>使用しない</td><td>使用する</td></tr><tr><td>仮想マシン</td><td>使用しない</td><td>軽量な仮想マシンを使用する</td></tr><tr><td>Linuxとの互換性</td><td>制約がある</td><td>高い</td></tr><tr><td>Linux側のファイル操作</td><td>用途による</td><td>高速になりやすい</td></tr><tr><td>Windows側ファイルへのアクセス</td><td>比較的高速な場合がある</td><td>性能が低下する場合がある</td></tr><tr><td>Dockerとの連携</td><td>制約がある</td><td>利用しやすい</td></tr></tbody></table></div>
+<ul>
+<li><p>一般的なWebアプリケーション開発などではWSL2が利用されることが多い</p>
+</li></ul>`,
+      },
+      {
+        Title: "WSLと一般的な仮想マシンの違い",
+        Html: `<ul>
+<li><p>一般的な仮想マシン</p>
+<ul>
+<li><p>VirtualBoxやVMwareなどを使用して、仮想的なコンピューターを構築する</p>
+</li>
+<li><p>仮想マシンごとにOSなどをインストールして使用する</p>
+</li>
+<li><p>CPUやメモリ、仮想ディスク、ネットワークなどを細かく設定できる</p>
+</li></ul>
+</li>
+<li><p>WSL2</p>
+<ul>
+<li><p>WindowsとLinuxを連携させて使用することを重視した仕組み</p>
+</li>
+<li><p>仮想マシンの管理などが簡略化されている</p>
+</li>
+<li><p>Windows側のファイルやプログラムにもアクセスできる</p>
+</li></ul>
+</li>
+<li><p>WSL2も内部的には仮想化技術を使用している</p>
+</li>
+<li><p>WSL2は仮想マシンではないという説明は正確ではない</p>
+</li></ul>`,
+      },
+      {
+        Title: "WSLのインストール方法",
+        Html: `<ul>
+<li><p>対応するWindows環境で、管理者権限のPowerShellなどを起動する</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">wsl --install</code></pre></div>
+</li>
+<li><p>必要に応じてWindowsを再起動する</p>
+</li>
+<li><p>初回起動時にLinux側で使用するユーザー名とパスワードなどを設定する</p>
+</li>
+<li><p>インストール可能なディストリビューションを確認する</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">wsl --list --online</code></pre></div>
+</li>
+<li><p>Ubuntuを指定してインストールする</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">wsl --install -d Ubuntu</code></pre></div>
+</li>
+<li><p>インストール済みのディストリビューションを確認する</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">wsl --list --verbose</code></pre></div>
+</li>
+<li><p>上記のコマンドでは、各ディストリビューションがWSL1とWSL2のどちらで動作しているのかも確認できる</p>
+</li></ul>`,
+      },
+      {
+        Title: "WSLの基本的なコマンド",
+        Html: `<div class="table-scroll"><table><thead><tr><th>コマンド</th><th>意味</th></tr></thead><tbody><tr><td>wsl</td><td>デフォルトのディストリビューションを起動する</td></tr><tr><td>wsl -d Ubuntu</td><td>Ubuntuを指定して起動する</td></tr><tr><td>wsl -l -v</td><td>インストール済みのディストリビューションを確認する</td></tr><tr><td>wsl -l -o</td><td>インストール可能なディストリビューションを確認する</td></tr><tr><td>wsl --status</td><td>WSLの状態を確認する</td></tr><tr><td>wsl --version</td><td>WSLのバージョン情報を確認する</td></tr><tr><td>wsl --update</td><td>WSLを更新する</td></tr><tr><td>wsl --shutdown</td><td>実行中のWSL環境などを停止する</td></tr><tr><td>wsl --terminate Ubuntu</td><td>指定したディストリビューションを停止する</td></tr><tr><td>wsl --set-default Ubuntu</td><td>デフォルトのディストリビューションを設定する</td></tr><tr><td>wsl --set-version Ubuntu 2</td><td>UbuntuをWSL2へ変更する</td></tr><tr><td>wsl --unregister Ubuntu</td><td>Ubuntuの登録とデータを削除する</td></tr></tbody></table></div>
+<ul>
+<li><p>wsl --unregisterについては特に注意すること</p>
+</li>
+<li><p>ディストリビューション内のファイルや設定などが削除される</p>
+</li>
+<li><p>必要なデータをバックアップしてから実行すること</p>
+</li></ul>`,
+      },
+      {
+        Title: "WindowsとLinuxのファイルを相互に操作する",
+        Html: `<ul>
+<li><p>WSLからWindows側のファイルにアクセスする場合</p>
+<ul>
+<li><p>Windowsのドライブは通常/mnt配下からアクセスできる</p>
+</li></ul>
+<div class="table-scroll"><table><thead><tr><th>Windows側</th><th>WSL側</th></tr></thead><tbody><tr><td>C:\\</td><td>/mnt/c/</td></tr><tr><td>D:\\</td><td>/mnt/d/</td></tr><tr><td>C:\\Projects</td><td>/mnt/c/Projects</td></tr></tbody></table></div>
+</li>
+<li><p>例えば、WindowsのC:\\Projectsへ移動する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">cd /mnt/c/Projects</code></pre></div>
+</li>
+<li><p>WindowsからWSL側のファイルにアクセスする場合</p>
+<ul>
+<li><p>エクスプローラーのアドレスバーに以下を入力する</p>
+</li></ul>
+<div class="code-block"><div class="code-language">text</div><pre><code class="language-text">\\\\wsl$\\</code></pre></div>
+</li>
+<li><p>WSL上の現在のディレクトリをエクスプローラーで開く</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">explorer.exe .</code></pre></div>
+</li>
+<li><p>WSLからWindows側のプログラムを実行することもできる</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">notepad.exe</code></pre></div>
+</li></ul>`,
+      },
+      {
+        Title: "WSLで開発する場合、ソースコードはどこに配置するべきなの？",
+        Html: `<ul>
+<li><p>WSL2上のLinux向け開発ツールを使用する場合は、Linux側のファイルシステムにソースコードを配置することが望ましい</p>
+</li>
+<li><p>例えば以下のようなディレクトリ</p>
+<ul>
+<li><p>/home/ユーザー名/projects/</p>
+</li>
+<li><p>/var/www/project/</p>
+</li></ul>
+</li>
+<li><p>Windows側のファイルシステムにソースコードを配置し、WSL側から操作すると、ファイル操作の速度が低下する場合がある</p>
+</li>
+<li><p>特に影響を受けやすい処理</p>
+<ul>
+<li><p>npm install</p>
+</li>
+<li><p>composer install</p>
+</li>
+<li><p>Gitの操作</p>
+</li>
+<li><p>大量のファイルを読み込むビルド処理</p>
+</li>
+<li><p>ファイルの変更監視</p>
+</li>
+<li><p>node_modulesなどへのアクセス</p>
+</li></ul>
+</li>
+<li><p>Linuxのツールで開発するのであれば、Linux側にソースコードを配置する</p>
+</li>
+<li><p>Windowsのツールで開発するのであれば、Windows側に配置する</p>
+</li>
+<li><p>要は、使用する開発ツールとファイルの配置先を可能な範囲で同じ環境にするということ</p>
+</li></ul>`,
+      },
+      {
+        Title: "VS CodeとWSLを連携する",
+        Html: `<ul>
+<li><p>Visual Studio CodeにはWSL用の拡張機能が存在する</p>
+</li>
+<li><p>Windows上のVS Codeを使用しながら、WSL側で開発ツールやターミナルなどを動作させることができる</p>
+</li>
+<li><p>WSL上でプロジェクトのディレクトリに移動する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">cd ~/projects/sample</code></pre></div>
+</li>
+<li><p>VS Codeで現在のディレクトリを開く</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">code .</code></pre></div>
+</li>
+<li><p>VS Code本体やWSL拡張機能などが適切に導入されている必要がある</p>
+</li>
+<li><p>WSL側のNode.jsやPHPなどを使用して開発を行うことができる</p>
+</li></ul>`,
+      },
+      {
+        Title: "WSLのバックアップについて",
+        Html: `<ul>
+<li><p>WSLではディストリビューションをファイルとしてエクスポートすることができる</p>
+</li>
+<li><p>構築した開発環境を別のPCへ移行する際などに利用できる</p>
+</li>
+<li><p>例えば、Ubuntuの環境を停止する</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">wsl --terminate Ubuntu</code></pre></div>
+</li>
+<li><p>Ubuntuをtarファイルとしてエクスポートする</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">wsl --export Ubuntu D:\\Backup\\ubuntu.tar</code></pre></div>
+</li>
+<li><p>上記の保存先ディレクトリが存在することを確認しておくこと</p>
+</li>
+<li><p>稼働中のDBなどを含む場合は、事前にサービスの正常終了やDB専用のバックアップも検討する</p>
+</li></ul>`,
+      },
+      {
+        Title: "WSLのバックアップを復元する",
+        Html: `<ul>
+<li><p>wsl --importを使用することで、エクスポートしたディストリビューションをインポートできる</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">New-Item -ItemType Directory -Force C:\\WSL\\Ubuntu-Backup</code></pre></div>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">wsl --import Ubuntu-Backup C:\\WSL\\Ubuntu-Backup D:\\Backup\\ubuntu.tar --version 2</code></pre></div>
+</li>
+<li><p>各引数の意味</p>
+<ul>
+<li><p>Ubuntu-Backup</p>
+<ul>
+<li><p>新しく登録するディストリビューションの名称</p>
+</li></ul>
+</li>
+<li><p>C:\\WSL\\Ubuntu-Backup</p>
+<ul>
+<li><p>ディストリビューションの配置先</p>
+</li></ul>
+</li>
+<li><p>D:\\Backup\\ubuntu.tar</p>
+<ul>
+<li><p>バックアップファイルのパス</p>
+</li></ul>
+</li>
+<li><p>--version 2</p>
+<ul>
+<li><p>WSL2として登録する</p>
+</li></ul>
+</li></ul>
+</li>
+<li><p>インポートしたディストリビューションを起動する</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">wsl -d Ubuntu-Backup</code></pre></div>
+</li>
+<li><p>インポートした環境では、デフォルトユーザーがrootになっている場合がある</p>
+</li>
+<li><p>/etc/wsl.confなどを使用してデフォルトユーザーを設定できる</p>
+<div class="code-block"><div class="code-language">ini</div><pre><code class="language-ini">[user]
+default=developer</code></pre></div>
+</li>
+<li><p>developerというユーザーが既に存在していることを前提とする</p>
+</li>
+<li><p>注意点</p>
+<ul>
+<li><p>/mnt/cなどを経由して参照しているWindows側のファイルまでバックアップされるわけではない</p>
+</li>
+<li><p>SSHの秘密鍵や.envファイルなどがバックアップに含まれる可能性がある</p>
+</li>
+<li><p>バックアップファイル自体も適切に管理すること</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "systemdについて",
+        Html: `<ul>
+<li><p>systemdとは</p>
+<ul>
+<li><p>Linuxの起動処理やサービスなどを管理するための仕組み</p>
+</li>
+<li><p>systemctlコマンドなどを使用してサービスを管理できる</p>
+</li></ul>
+</li>
+<li><p>対応するWSL環境ではsystemdを使用することができる</p>
+</li>
+<li><p>環境によっては最初から有効となっている</p>
+</li>
+<li><p>必要に応じて/etc/wsl.confに以下の設定を記述する</p>
+<div class="code-block"><div class="code-language">ini</div><pre><code class="language-ini">[boot]
+systemd=true</code></pre></div>
+</li>
+<li><p>Windows側からWSLを停止する</p>
+<div class="code-block"><div class="code-language">powershell</div><pre><code class="language-powershell">wsl --shutdown</code></pre></div>
+</li>
+<li><p>WSLを再度起動した後、systemdの動作を確認する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">systemctl status</code></pre></div>
+</li>
+<li><p>例えばNginxのサービスを起動する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo systemctl start nginx</code></pre></div>
+</li></ul>`,
+      },
+      {
+        Title: "WSLとネットワークについて",
+        Html: `<ul>
+<li><p>WSL上でWebサーバーなどを起動した場合、通常はWindows側のブラウザからlocalhostなどを使用してアクセスできる</p>
+</li>
+<li><p>ただし、利用しているWSLのバージョンやネットワーク設定などによって動作が異なる場合がある</p>
+</li>
+<li><p>外部のPCからWSL上のサービスへアクセスする場合は、追加のネットワーク設定やファイアウォールの設定が必要になることもある</p>
+</li>
+<li><p>開発用サーバーを不用意に外部へ公開しないこと</p>
+</li></ul>`,
+      },
+      {
+        Title: "WSLのメリット",
+        Html: `<ul>
+<li><p>WindowsとLinuxを同時に使用できる</p>
+</li>
+<li><p>Linux向けの開発環境を構築しやすい</p>
+</li>
+<li><p>Linuxコマンドなどの学習に利用できる</p>
+</li>
+<li><p>VS CodeなどのWindows向けソフトウェアと連携できる</p>
+</li>
+<li><p>ディストリビューション単位でバックアップや移行が行える</p>
+</li>
+<li><p>Linux用のPCを別途用意する必要がない</p>
+</li></ul>`,
+      },
+      {
+        Title: "WSLのデメリット",
+        Html: `<ul>
+<li><p>WindowsとLinux間でファイル操作を行うと性能が低下する場合がある</p>
+</li>
+<li><p>メモリやストレージなどのリソースを消費する</p>
+</li>
+<li><p>Windows側の設定や更新の影響を受ける場合がある</p>
+</li>
+<li><p>ネットワークの構成が通常のLinuxサーバーと異なる場合がある</p>
+</li>
+<li><p>すべてのハードウェアやLinux向け機能が利用できるとは限らない</p>
+</li></ul>`,
+      },
+      {
+        Title: "WSLを本番サーバーとして使用しても良いの？",
+        Html: `<ul>
+<li><p>技術的にはWSL上でWebサーバーなどを動かすことはできる</p>
+</li>
+<li><p>ただし、一般的な業務システムの本番環境として採用する場合は慎重に検討する必要がある</p>
+</li>
+<li><p>理由</p>
+<ul>
+<li><p>Windows側の再起動や更新による影響を受ける</p>
+</li>
+<li><p>サービスの自動起動や稼働状態の管理が必要になる</p>
+</li>
+<li><p>ネットワーク構成が通常のLinuxサーバーとは異なる場合がある</p>
+</li>
+<li><p>障害時の復旧方法やサポート体制などを考慮する必要がある</p>
+</li></ul>
+</li>
+<li><p>基本的には開発や学習に使用し、本番環境には用途に応じたLinuxサーバーやクラウドサービスなどを使用する方が管理しやすい場合が多い</p>
+</li>
+<li><p>参考サイト</p>
+<ul>
+<li><p><a href="https://learn.microsoft.com/ja-jp/windows/wsl/" target="_blank" rel="noopener noreferrer">https://learn.microsoft.com/ja-jp/windows/wsl/</a></p>
+</li>
+<li><p><a href="https://learn.microsoft.com/ja-jp/windows/wsl/install" target="_blank" rel="noopener noreferrer">https://learn.microsoft.com/ja-jp/windows/wsl/install</a></p>
+</li>
+<li><p><a href="https://learn.microsoft.com/ja-jp/windows/wsl/basic-commands" target="_blank" rel="noopener noreferrer">https://learn.microsoft.com/ja-jp/windows/wsl/basic-commands</a></p>
+</li>
+<li><p><a href="https://learn.microsoft.com/ja-jp/windows/wsl/compare-versions" target="_blank" rel="noopener noreferrer">https://learn.microsoft.com/ja-jp/windows/wsl/compare-versions</a></p>
+</li>
+<li><p><a href="https://learn.microsoft.com/ja-jp/windows/wsl/systemd" target="_blank" rel="noopener noreferrer">https://learn.microsoft.com/ja-jp/windows/wsl/systemd</a></p>
+</li></ul>
+</li></ul>`,
+      },
+    ],
+  },
+  {
+    Id: "note-48",
+    Title: "ファイアウォールとは",
+    CategoryId: "infra",
+    IntroHtml: `<ul>
+<li><p>ファイアウォールとは</p>
+<ul>
+<li><p>Firewallと記述する</p>
+</li>
+<li><p>ネットワーク通信を監視し、設定されたルールに基づいて通信を許可・拒否するための仕組み</p>
+</li>
+<li><p>日本語にすると防火壁という意味</p>
+</li>
+<li><p>外部ネットワークなどからの不要な通信を制限するために使用される</p>
+</li>
+<li><p>インターネットからの不正アクセスなどを防ぐためのセキュリティ対策の1つ</p>
+</li>
+<li><p>要は、どの通信を通して良いのかを判断する門番のようなもの</p>
+</li></ul>
+</li></ul>`,
+    Sections: [
+      {
+        Title: "なぜファイアウォールが必要なの？",
+        Html: `<ul>
+<li><p>例えば、インターネット上にWebサーバーを公開するとする</p>
+</li>
+<li><p>Webサイトを公開するためには、HTTPやHTTPSによる通信を受け付ける必要がある</p>
+</li>
+<li><p>しかし、Webサイトの公開とは関係のない通信まで受け付ける必要はない</p>
+</li>
+<li><p>例えば以下のような通信</p>
+<ul>
+<li><p>DBサーバーへの接続</p>
+</li>
+<li><p>SSHによるサーバー操作</p>
+</li>
+<li><p>リモートデスクトップ接続</p>
+</li>
+<li><p>その他の内部システム向け通信</p>
+</li></ul>
+</li>
+<li><p>これらの通信を無条件に受け付けていると、不正アクセスなどのリスクが高くなる</p>
+</li>
+<li><p>そこでファイアウォールを使用し、必要な通信のみを許可する</p>
+</li></ul>`,
+      },
+      {
+        Title: "そもそもポート番号とは",
+        Html: `<ul>
+<li><p>ネットワーク通信において、どのサービスやプログラムなどに対する通信なのかを識別するために使用される番号</p>
+</li>
+<li><p>IPアドレスが通信先のコンピューターなどを識別するための情報であるのに対し、ポート番号は通信先のサービスなどを識別するための情報</p>
+</li>
+<li><p>例えば以下のようなポート番号が使用される</p>
+<div class="table-scroll"><table><thead><tr><th>ポート番号</th><th>プロトコル</th><th>主な用途</th></tr></thead><tbody><tr><td>22</td><td>TCP</td><td>SSH</td></tr><tr><td>25</td><td>TCP</td><td>SMTP</td></tr><tr><td>53</td><td>TCP・UDP</td><td>DNS</td></tr><tr><td>80</td><td>TCP</td><td>HTTP</td></tr><tr><td>443</td><td>TCP</td><td>HTTPS</td></tr><tr><td>443</td><td>UDP</td><td>HTTP/3など</td></tr><tr><td>1433</td><td>TCP</td><td>SQL Server</td></tr><tr><td>3306</td><td>TCP</td><td>MySQL・MariaDB</td></tr><tr><td>3389</td><td>TCP・UDP</td><td>リモートデスクトップ</td></tr><tr><td>5432</td><td>TCP</td><td>PostgreSQL</td></tr><tr><td>6379</td><td>TCP</td><td>Redis</td></tr></tbody></table></div>
+</li>
+<li><p>上記は一般的に使用されるポート番号</p>
+</li>
+<li><p>ソフトウェアの設定によって変更することもできる</p>
+</li></ul>`,
+      },
+      {
+        Title: "ポートを開放するとは",
+        Html: `<ul>
+<li><p>特定のポート番号に対する通信をファイアウォールなどで許可することを、一般的にポート開放と呼ぶ</p>
+</li>
+<li><p>ただし、ポートを開放しただけでサービスが利用できるようになるわけではない</p>
+</li>
+<li><p>例えば、80番ポートでWebサイトを公開する場合</p>
+<ul>
+<li><p>Webサーバーが起動していること</p>
+</li>
+<li><p>Webサーバーが80番ポートで通信を待ち受けていること</p>
+</li>
+<li><p>ファイアウォールなどで通信が許可されていること</p>
+</li>
+<li><p>クライアントからサーバーまで通信できること</p>
+</li></ul>
+</li>
+<li><p>などの条件を満たす必要がある</p>
+</li>
+<li><p>自宅のルーターなどで使用されるポート開放という言葉は、ポートフォワーディングを指す場合もある</p>
+</li>
+<li><p>ファイアウォールの許可設定と、通信を別の機器へ転送するポートフォワーディングは厳密には異なる</p>
+</li></ul>`,
+      },
+      {
+        Title: "インバウンド・アウトバウンドとは",
+        Html: `<ul>
+<li><p>インバウンド（Inbound）</p>
+<ul>
+<li><p>外部から対象のPCやサーバーへ向かう通信</p>
+</li></ul>
+</li>
+<li><p>アウトバウンド（Outbound）</p>
+<ul>
+<li><p>対象のPCやサーバーから外部へ向かう通信</p>
+</li></ul>
+</li>
+<li><p>例えばWebサーバーの場合</p>
+<ul>
+<li><p>クライアントからWebサーバーへのアクセスはインバウンド通信</p>
+</li>
+<li><p>Webサーバーから外部APIへのアクセスはアウトバウンド通信</p>
+</li></ul>
+</li>
+<li><p>ファイアウォールでは、インバウンドとアウトバウンドでそれぞれ異なるルールを設定できる場合がある</p>
+</li></ul>`,
+      },
+      {
+        Title: "ファイアウォールで設定できる主な条件",
+        Html: `<ul>
+<li><p>送信元IPアドレス</p>
+</li>
+<li><p>宛先IPアドレス</p>
+</li>
+<li><p>送信元ポート番号</p>
+</li>
+<li><p>宛先ポート番号</p>
+</li>
+<li><p>TCPやUDPなどの通信プロトコル</p>
+</li>
+<li><p>通信の方向</p>
+</li>
+<li><p>ネットワークインターフェース</p>
+</li>
+<li><p>接続の状態</p>
+</li>
+<li><p>使用するアプリケーション</p>
+</li>
+<li><p>利用できる条件はファイアウォールの種類や製品によって異なる</p>
+</li></ul>`,
+      },
+      {
+        Title: "ファイアウォールのルールの例",
+        Html: `<div class="table-scroll"><table><thead><tr><th>通信内容</th><th>許可・拒否</th></tr></thead><tbody><tr><td>インターネットからHTTPSへのアクセス</td><td>許可</td></tr><tr><td>管理者ネットワークからSSHへのアクセス</td><td>許可</td></tr><tr><td>一般ユーザーからSSHへのアクセス</td><td>拒否</td></tr><tr><td>APサーバーからDBサーバーへのアクセス</td><td>許可</td></tr><tr><td>インターネットからDBサーバーへの直接アクセス</td><td>拒否</td></tr></tbody></table></div>
+<ul>
+<li><p>必要な通信のみを許可することで、不正アクセスなどのリスクを軽減する</p>
+</li></ul>`,
+      },
+      {
+        Title: "ファイアウォールの主な種類",
+        Html: `<ul>
+<li><p>1. パケットフィルタリング型</p>
+<ul>
+<li><p>IPアドレスやポート番号、通信プロトコルなどを確認して通信を許可・拒否する</p>
+</li></ul>
+</li>
+<li><p>2. ステートフルインスペクション型</p>
+<ul>
+<li><p>通信の接続状態などを管理したうえで、通信を許可・拒否する</p>
+</li>
+<li><p>例えば、内部から開始した通信に対する正常な応答などを識別できる</p>
+</li></ul>
+</li>
+<li><p>3. アプリケーションレベルのファイアウォール</p>
+<ul>
+<li><p>HTTPなどのアプリケーション層の通信内容を確認して制御する</p>
+</li>
+<li><p>プロキシなどの仕組みを利用する場合もある</p>
+</li></ul>
+</li>
+<li><p>4. 次世代ファイアウォール（NGFW）</p>
+<ul>
+<li><p>Next Generation Firewallの略称</p>
+</li>
+<li><p>従来のファイアウォールの機能に加えて、アプリケーションの識別や侵入防止などの機能を備えている</p>
+</li>
+<li><p>具体的な機能は製品によって異なる</p>
+</li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "ネットワーク型とホスト型の違い",
+        Html: `<ul>
+<li><p>ネットワーク型ファイアウォール</p>
+<ul>
+<li><p>ネットワークの境界などに配置される</p>
+</li>
+<li><p>複数のPCやサーバーなどの通信をまとめて制御する</p>
+</li></ul>
+</li>
+<li><p>ホスト型ファイアウォール</p>
+<ul>
+<li><p>個々のPCやサーバー上で動作する</p>
+</li>
+<li><p>対象のPCやサーバーに対する通信を制御する</p>
+</li></ul>
+</li>
+<li><p>Windows Defender FirewallやLinuxのNetfilterなどはホスト側で通信を制御する仕組みとして利用できる</p>
+</li>
+<li><p>ネットワーク型とホスト型を組み合わせて利用することもある</p>
+</li></ul>`,
+      },
+      {
+        Title: "ファイアウォールとWAFの違い",
+        Html: `<ul>
+<li><p>WAFとは</p>
+<ul>
+<li><p>Web Application Firewallの略称</p>
+</li>
+<li><p>Webアプリケーションに対する攻撃などを検知・防止するための仕組み</p>
+</li>
+<li><p>HTTPリクエストの内容などを確認し、不正な通信を検知する</p>
+</li></ul>
+</li>
+<li><p>WAFが対策する攻撃の例</p>
+<ul>
+<li><p>SQLインジェクション</p>
+</li>
+<li><p>XSS</p>
+</li>
+<li><p>その他のWebアプリケーションに対する攻撃</p>
+</li></ul>
+</li></ul>
+<div class="table-scroll"><table><thead><tr><th>比較項目</th><th>一般的なネットワークファイアウォール</th><th>WAF</th></tr></thead><tbody><tr><td>主な確認対象</td><td>IPアドレス・ポート番号など</td><td>HTTPリクエストの内容など</td></tr><tr><td>主な目的</td><td>不要なネットワーク通信の制限</td><td>Webアプリケーションに対する攻撃の対策</td></tr><tr><td>主な利用場所</td><td>ネットワーク境界・各サーバー</td><td>Webサーバーの手前など</td></tr></tbody></table></div>
+<ul>
+<li><p>例えばHTTPSの443番ポートをファイアウォールで許可していた場合</p>
+<ul>
+<li><p>正常なHTTPS通信も、不正なHTTPリクエストを含むHTTPS通信も通過する可能性がある</p>
+</li></ul>
+</li>
+<li><p>WAFはHTTPリクエストの内容などを確認することで、こうした攻撃の検知・防止を行う</p>
+</li>
+<li><p>HTTPS通信の内容を検査する場合は、WAFが復号後のHTTP通信を確認できる構成などが必要となる</p>
+</li>
+<li><p>WAFを導入すればアプリケーション側のセキュリティ対策が不要になるというわけではない</p>
+</li></ul>`,
+      },
+      {
+        Title: "IDS・IPSとは",
+        Html: `<ul>
+<li><p>IDS</p>
+<ul>
+<li><p>Intrusion Detection Systemの略称</p>
+</li>
+<li><p>不正侵入や不審な通信などを検知するための仕組み</p>
+</li></ul>
+</li>
+<li><p>IPS</p>
+<ul>
+<li><p>Intrusion Prevention Systemの略称</p>
+</li>
+<li><p>不正侵入や不審な通信などを検知し、必要に応じて遮断するための仕組み</p>
+</li></ul>
+</li>
+<li><p>ファイアウォール、WAF、IDS、IPSはそれぞれ役割が異なる</p>
+</li>
+<li><p>製品によっては、複数の機能を1つの製品で提供している場合もある</p>
+</li></ul>`,
+      },
+      {
+        Title: "Linuxにおけるファイアウォール",
+        Html: `<ul>
+<li><p>LinuxカーネルにはNetfilterというネットワーク通信を制御するための仕組みが存在する</p>
+</li>
+<li><p>以下のようなツールを使用してルールの管理などを行うことができる</p>
+<div class="table-scroll"><table><thead><tr><th>ソフトウェア</th><th>役割</th></tr></thead><tbody><tr><td>iptables</td><td>Netfilterのルールなどを管理するツール</td></tr><tr><td>nftables</td><td>パケットフィルタリングなどを管理する仕組み・ツール</td></tr><tr><td>UFW</td><td>ファイアウォールを比較的簡単に設定するためのツール</td></tr><tr><td>firewalld</td><td>ファイアウォールを動的に管理するためのサービス</td></tr></tbody></table></div>
+</li>
+<li><p>UbuntuではUFWがよく使用される</p>
+</li>
+<li><p>Red Hat系Linuxではfirewalldが使用されることが多い</p>
+</li></ul>`,
+      },
+      {
+        Title: "UFWとは",
+        Html: `<ul>
+<li><p>Uncomplicated Firewallの略称</p>
+</li>
+<li><p>Ubuntuなどで使用されるファイアウォール設定ツール</p>
+</li>
+<li><p>複雑なルールを比較的簡単なコマンドで管理できる</p>
+</li>
+<li><p>インストールされていない場合は以下のコマンドでインストールできる</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo apt install ufw</code></pre></div>
+</li>
+<li><p>現在の状態を確認する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ufw status verbose</code></pre></div>
+</li></ul>`,
+      },
+      {
+        Title: "UFWの基本的な設定方法",
+        Html: `<ul>
+<li><p>以下は新規構築したWebサーバーを想定した設定例</p>
+</li>
+<li><p>既に稼働しているサーバーへそのまま適用しないこと</p>
+</li>
+<li><p>1. 外部からの通信を原則拒否する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ufw default deny incoming</code></pre></div>
+</li>
+<li><p>2. 外部への通信を原則許可する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ufw default allow outgoing</code></pre></div>
+</li>
+<li><p>3. SSH接続を許可する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ufw allow 22/tcp</code></pre></div>
+<ul>
+<li><p>SSHで接続している状態でファイアウォールを有効化する場合は、SSHの接続を拒否しないように注意すること</p>
+</li>
+<li><p>実際にSSHで使用しているポート番号を許可する</p>
+</li>
+<li><p>可能であれば接続元IPアドレスなども制限する</p>
+</li></ul>
+</li>
+<li><p>4. HTTP通信を許可する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ufw allow 80/tcp</code></pre></div>
+</li>
+<li><p>5. HTTPS通信を許可する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ufw allow 443/tcp</code></pre></div>
+</li>
+<li><p>6. 設定されているルールを確認する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ufw show added</code></pre></div>
+</li>
+<li><p>7. ファイアウォールを有効にする</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ufw enable</code></pre></div>
+</li>
+<li><p>8. 設定内容を確認する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ufw status numbered</code></pre></div>
+</li>
+<li><p>ファイアウォールの設定によってSSH接続ができなくなる可能性がある</p>
+</li>
+<li><p>設定前に、クラウドの管理コンソールなど別の復旧手段が存在することを確認しておくと良い</p>
+</li></ul>`,
+      },
+      {
+        Title: "特定のIPアドレスからの通信のみ許可する",
+        Html: `<ul>
+<li><p>例えば、管理用PCのIPアドレスが192.168.1.100である場合</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ufw allow from 192.168.1.100 to any port 22 proto tcp</code></pre></div>
+</li>
+<li><p>管理用PCからのSSH接続を許可できる</p>
+</li>
+<li><p>既にすべてのIPアドレスからのSSH接続を許可するルールが存在する場合は、そのルールも適切に見直す必要がある</p>
+</li>
+<li><p>インターネット経由で接続する場合、実際にサーバーから見える送信元IPアドレスを使用すること</p>
+</li></ul>`,
+      },
+      {
+        Title: "UFWの設定を削除する",
+        Html: `<ul>
+<li><p>ルールの一覧を番号付きで確認する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ufw status numbered</code></pre></div>
+</li>
+<li><p>指定した番号のルールを削除する</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ufw delete 3</code></pre></div>
+</li>
+<li><p>上記は3番目のルールを削除する例</p>
+</li>
+<li><p>削除後にルールの番号が変わる場合があるので注意</p>
+</li></ul>`,
+      },
+      {
+        Title: "サーバーが使用しているポートを確認する",
+        Html: `<ul>
+<li><p>Linuxではssコマンドなどを使用して、ネットワーク通信の状態を確認できる</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">sudo ss -tulpn</code></pre></div>
+</li>
+<li><p>各オプションの意味</p>
+<div class="table-scroll"><table><thead><tr><th>オプション</th><th>意味</th></tr></thead><tbody><tr><td>-t</td><td>TCPの情報を表示する</td></tr><tr><td>-u</td><td>UDPの情報を表示する</td></tr><tr><td>-l</td><td>待ち受け中のソケットを表示する</td></tr><tr><td>-p</td><td>関連するプロセスの情報を表示する</td></tr><tr><td>-n</td><td>アドレスやポート番号を数値で表示する</td></tr></tbody></table></div>
+</li>
+<li><p>どのサービスがどのポートで通信を待ち受けているのかを確認できる</p>
+</li>
+<li><p>ただし、待ち受けているポートがすべて外部からアクセスできるというわけではない</p>
+</li></ul>`,
+      },
+      {
+        Title: "AWSにおけるファイアウォール",
+        Html: `<ul>
+<li><p>AWSではセキュリティグループやネットワークACLなどを使用して通信を制御できる</p>
+</li>
+<li><p>セキュリティグループ</p>
+<ul>
+<li><p>EC2などのリソースに関連付けて通信を制御する</p>
+</li>
+<li><p>ステートフルな仕組み</p>
+</li>
+<li><p>許可ルールを設定する</p>
+</li></ul>
+</li>
+<li><p>ネットワークACL</p>
+<ul>
+<li><p>サブネット単位で通信を制御する</p>
+</li>
+<li><p>ステートレスな仕組み</p>
+</li>
+<li><p>許可ルールと拒否ルールを設定できる</p>
+</li></ul>
+</li>
+<li><p>AWSのセキュリティグループとLinux側のファイアウォールを組み合わせることもできる</p>
+</li>
+<li><p>どちらか一方で通信が拒否されていると接続できない場合がある</p>
+</li></ul>`,
+      },
+      {
+        Title: "Dockerを使用する際の注意点",
+        Html: `<ul>
+<li><p>Dockerではコンテナのネットワーク通信を制御するために独自のファイアウォールルールなどが設定される</p>
+</li>
+<li><p>コンテナのポートを公開した場合、UFWで設定したルールだけでは通信を適切に制限できない場合がある</p>
+</li>
+<li><p>例えば以下のようにポートを公開した場合</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">docker run -p 8080:80 nginx</code></pre></div>
+</li>
+<li><p>ホストの8080番ポートからコンテナの80番ポートへ通信できるようになる</p>
+</li>
+<li><p>Dockerの標準的な構成では、外部から接続できる可能性がある</p>
+</li>
+<li><p>ホスト自身からのみ利用したい場合は、以下のように待ち受けるIPアドレスを指定する方法もある</p>
+<div class="code-block"><div class="code-language">bash</div><pre><code class="language-bash">docker run -p 127.0.0.1:8080:80 nginx</code></pre></div>
+</li>
+<li><p>Dockerを使用する場合はDocker側のネットワーク設定やファイアウォールの動作についても確認すること</p>
+</li></ul>`,
+      },
+      {
+        Title: "ファイアウォールで防げないもの",
+        Html: `<ul>
+<li><p>許可されている通信経由で行われる攻撃</p>
+</li>
+<li><p>アプリケーション自体の脆弱性</p>
+</li>
+<li><p>正規の認証情報を悪用した不正アクセス</p>
+</li>
+<li><p>内部のユーザーによる不正操作</p>
+</li>
+<li><p>マルウェアに感染した端末からの操作</p>
+</li>
+<li><p>通信回線そのものが飽和するような大規模なDDoS攻撃</p>
+</li>
+<li><p>ファイアウォールを導入しただけですべての攻撃を防げるわけではない</p>
+</li>
+<li><p>認証・認可、OSの更新、アクセス権限、WAF、ログ監視など、複数の対策を組み合わせることが重要</p>
+</li></ul>`,
+      },
+      {
+        Title: "まとめ",
+        Html: `<ul>
+<li><p>ファイアウォールはネットワーク通信を許可・拒否するための仕組み</p>
+</li>
+<li><p>IPアドレスやポート番号などを使用して通信を制御できる</p>
+</li>
+<li><p>原則として不要な通信は許可しない</p>
+</li>
+<li><p>DBサーバーなどを不用意にインターネットへ公開しない</p>
+</li>
+<li><p>ファイアウォールとWAFは異なる役割を持つ</p>
+</li>
+<li><p>ファイアウォールの設定変更によって自分自身がサーバーへ接続できなくなる場合もあるため注意すること</p>
+</li>
+<li><p>参考サイト</p>
+<ul>
+<li><p><a href="https://ubuntu.com/server/docs/how-to/security/firewalls/" target="_blank" rel="noopener noreferrer">https://ubuntu.com/server/docs/how-to/security/firewalls/</a></p>
+</li>
+<li><p><a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/" target="_blank" rel="noopener noreferrer">https://docs.docker.com/engine/network/packet-filtering-firewalls/</a></p>
+</li>
+<li><p><a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html" target="_blank" rel="noopener noreferrer">https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html</a></p>
+</li>
+<li><p><a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html" target="_blank" rel="noopener noreferrer">https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html</a></p>
+</li></ul>
+</li></ul>`,
       },
     ],
   },
