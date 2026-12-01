@@ -1,5 +1,6 @@
 // 1. フォルダーの識別子と表示名を定義
 const Categories = [
+  { Id: "language", Name: "言語" },
   { Id: "web", Name: "Web・認証" },
   { Id: "database", Name: "データベース" },
   { Id: "infra", Name: "ネットワーク・インフラ" },
@@ -10,6 +11,604 @@ const Categories = [
 
 // 2. 学習ノートの表示データを定義
 const LearningEntries = [
+  {
+    Id: "note-cobol-basics",
+    Title: "COBOLの基本について",
+    CategoryId: "language",
+    IntroHtml: `<ul><li><p>COBOLのソースコードを読めるようになっておじいちゃんからの寵愛を受けよう</p></li></ul>`,
+    Sections: [
+      {
+        Title: "そもそもCOBOLとは",
+        Html: `<ul><li><p>COBOLとは</p><ul><li><p>1959年に開発が始まった、事務処理や業務システム向けのプログラミング言語</p></li><li><p>英語の文章に近い形式でプログラムを記述するという特徴がある</p></li><li><p>金融機関や行政機関、保険会社などの業務システムで長年使用されてきた</p></li><li><p>特に、大量のデータを処理するバッチ処理や金額の計算、帳票の作成などに適している</p></li></ul></li><li><p>COBOLが使用されてきたシステムの例</p><ul><li><p>銀行の勘定系システム</p></li><li><p>保険契約管理システム</p></li><li><p>給与計算システム</p></li><li><p>税金の計算・管理システム</p></li><li><p>住民情報管理システム</p></li><li><p>年金管理システム</p></li><li><p>在庫管理システム</p></li><li><p>会計システム</p></li></ul></li><li><p>新規開発においてCOBOLを使用する機会は少なくなっているが、既存システムの保守や改修、他の言語への移行などでCOBOLの知識が必要となる場合がある</p></li></ul>`,
+      },
+      {
+        Title: "なぜ今でもCOBOLが使用されているのか",
+        Html: `<ul><li><p>1. 長年にわたって使用されてきたシステムが存在する</p><ul><li><p>数十年にわたって改修を繰り返してきた業務システムも存在する</p></li><li><p>長年蓄積されてきた業務上のルールがプログラム内に実装されている</p></li><li><p>別のプログラミング言語へ移行するためには、それらの仕様を正確に把握する必要がある</p></li></ul></li><li><p>2. システムの移行に伴うリスクが大きい</p><ul><li><p>銀行や行政機関などのシステムでは、処理結果の誤りが大きな問題につながる</p></li><li><p>新しい言語で再実装したとしても、既存システムと同じ処理結果になるとは限らない</p></li><li><p>大規模なシステムでは、移行に必要となる費用や工数も大きくなる</p></li></ul></li><li><p>3. 金額などの計算に適している</p><ul><li><p>COBOLでは数値の桁数や小数点以下の桁数などを明示的に定義できる</p></li><li><p>10進数による計算を扱う仕組みが用意されている</p></li><li><p>金融や会計など、金額を正確に扱う必要がある処理と相性が良い</p></li><li><p>ただし、桁あふれや端数処理などについては実装内容に注意する必要がある</p></li></ul></li><li><p>4. 大量のデータを扱う業務処理に適している</p><ul><li><p>ファイルからデータを読み込む</p></li><li><p>データをチェックする</p></li><li><p>金額などを計算する</p></li><li><p>処理結果を別のファイルへ出力する</p></li><li><p>といった一連のバッチ処理を実装するための機能が用意されている</p></li></ul></li><li><p>要は、古いプログラミング言語だからといって、既存のシステムを簡単に置き換えられるわけではない</p></li></ul>`,
+      },
+      {
+        Title: "汎用機（メインフレーム）とは",
+        Html: `<ul><li><p>Mainframeと記述する</p></li><li><p>大量のデータ処理や高い信頼性が求められる業務システムなどで使用される大型コンピューター</p></li><li><p>金融機関や行政機関、大企業などの基幹システムで使用されてきた</p></li><li><p>COBOLで開発されたプログラムが稼働している環境として見かけることが多い</p></li><li><p>汎用機とCOBOLは別物</p><ul><li><p>汎用機</p><ul><li><p>コンピューターやシステムの実行基盤</p></li></ul></li><li><p>COBOL</p><ul><li><p>プログラミング言語</p></li></ul></li></ul></li><li><p>COBOLは汎用機上でしか動作しないというわけではない</p></li><li><p>WindowsやLinuxなどでも、対応するコンパイラや実行環境を使用することでCOBOLのプログラムを実行できる</p></li></ul>`,
+      },
+      {
+        Title: "COBOLのソースコードの基本構造",
+        Html: `<ul><li><p>COBOLのプログラムは、主に以下の4つのDIVISION（部）によって構成される</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">DIVISION</th><th scope="col">日本語名称</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>IDENTIFICATION DIVISION</td><td>見出し部</td><td>プログラム名などを定義する</td></tr><tr><td>ENVIRONMENT DIVISION</td><td>環境部</td><td>ファイルや実行環境などを定義する</td></tr><tr><td>DATA DIVISION</td><td>データ部</td><td>変数やレコードの構造などを定義する</td></tr><tr><td>PROCEDURE DIVISION</td><td>手続き部</td><td>実際に実行する処理を記述する</td></tr></tbody></table></div>
+<ul><li><p>プログラムによっては、必要のないDIVISIONなどが省略されている場合もある</p></li></ul><h4>簡単なCOBOLプログラム</h4>
+<div class="code-block"><div class="code-language">cobol</div><pre><code>IDENTIFICATION DIVISION.
+PROGRAM-ID. SAMPLE.
+
+ENVIRONMENT DIVISION.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 WS-MESSAGE PIC X(20) VALUE &quot;HELLO WORLD&quot;.
+
+PROCEDURE DIVISION.
+    DISPLAY WS-MESSAGE.
+    STOP RUN.</code></pre></div>
+<ul><li><p>上記のプログラムを実行すると、HELLO WORLDという文字列が出力される</p></li></ul><h4>1. IDENTIFICATION DIVISION</h4>
+<ul><li><p>プログラムの識別情報などを記述する部分</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>IDENTIFICATION DIVISION.
+PROGRAM-ID. CUSTOMER-MANAGEMENT.</code></pre></div>
+<ul><li><p>PROGRAM-ID</p><ul><li><p>プログラムの名称を定義する</p></li></ul></li><li><p>古いCOBOLのプログラムでは、以下のような情報が記述されている場合もある</p><ul><li><p>AUTHOR</p><ul><li><p>作成者</p></li></ul></li><li><p>DATE-WRITTEN</p><ul><li><p>作成日</p></li></ul></li><li><p>DATE-COMPILED</p><ul><li><p>コンパイルに関する日付情報</p></li></ul></li><li><p>REMARKS</p><ul><li><p>備考</p></li></ul></li></ul></li><li><p>利用できる項目や扱いについてはコンパイラやCOBOLの規格によって異なる</p></li></ul><h4>2. ENVIRONMENT DIVISION</h4>
+<ul><li><p>プログラムの実行環境や、使用するファイルなどについて定義する部分</p></li><li><p>ファイルを使用するバッチ処理などを解析する際に重要となる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>ENVIRONMENT DIVISION.
+INPUT-OUTPUT SECTION.
+FILE-CONTROL.
+    SELECT CUSTOMER-FILE
+        ASSIGN TO &quot;customer.dat&quot;
+        ORGANIZATION IS SEQUENTIAL
+        FILE STATUS IS WS-FILE-STATUS.</code></pre></div>
+<ul><li><p>SELECT CUSTOMER-FILE</p><ul><li><p>プログラム内で使用するファイルの名称を定義する</p></li></ul></li><li><p>ASSIGN TO</p><ul><li><p>プログラム内のファイル名と、外部ファイルなどを関連付ける</p></li></ul></li><li><p>ORGANIZATION IS SEQUENTIAL</p><ul><li><p>順編成ファイルとして定義する</p></li></ul></li><li><p>FILE STATUS</p><ul><li><p>ファイル操作の実行結果を保持するデータ項目を指定する</p></li></ul></li><li><p>汎用機では、実際に使用するファイルがJCLなどの外部設定によって指定されている場合もある</p></li><li><p>COBOLのソースコードに物理的なファイルパスが記述されているとは限らない</p></li></ul><h4>3. DATA DIVISION</h4>
+<ul><li><p>プログラムで使用するデータについて定義する部分</p></li><li><p>C#などでいう変数や構造体の定義に近いもの</p></li><li><p>COBOLのソースコードを解析する際に非常に重要となる</p></li><li><p>主なSECTION</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">SECTION</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>FILE SECTION</td><td>入出力ファイルのレコード構造などを定義する</td></tr><tr><td>WORKING-STORAGE SECTION</td><td>プログラム内で使用する変数などを定義する</td></tr><tr><td>LOCAL-STORAGE SECTION</td><td>プログラムの呼び出しごとに確保されるデータなどを定義する</td></tr><tr><td>LINKAGE SECTION</td><td>外部から受け取るデータなどを定義する</td></tr></tbody></table></div>
+<ul><li><p>変数の定義例</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>DATA DIVISION.
+WORKING-STORAGE SECTION.
+
+01 WS-CUSTOMER-ID   PIC 9(6).
+01 WS-CUSTOMER-NAME PIC X(30).
+01 WS-PRICE         PIC 9(8).
+01 WS-QUANTITY      PIC 9(3).
+01 WS-TOTAL         PIC 9(11).</code></pre></div>
+<ul><li><p>COBOLでは変数のデータ型だけでなく、桁数や文字数などについても定義することが多い</p></li></ul><h4>4. PROCEDURE DIVISION</h4>
+<ul><li><p>実際に実行する処理を記述する部分</p></li><li><p>条件分岐や繰り返し処理、計算処理、ファイル操作などを記述する</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>PROCEDURE DIVISION.
+
+    MOVE 1000 TO WS-PRICE.
+    MOVE 3 TO WS-QUANTITY.
+
+    COMPUTE WS-TOTAL =
+        WS-PRICE * WS-QUANTITY.
+
+    DISPLAY WS-TOTAL.
+
+    STOP RUN.</code></pre></div>
+<ul><li><p>上記の処理内容</p><ul><li><p>WS-PRICEに1000を代入する</p></li><li><p>WS-QUANTITYに3を代入する</p></li><li><p>WS-PRICEとWS-QUANTITYを乗算する</p></li><li><p>計算結果をWS-TOTALへ格納する</p></li><li><p>WS-TOTALを出力する</p></li><li><p>プログラムを終了する</p></li></ul></li></ul>`,
+      },
+      {
+        Title: "COBOLのソースコードの記述形式",
+        Html: `<h4>固定形式と自由形式について</h4>
+<ul><li><p>COBOLにはソースコードの記述形式として、固定形式と自由形式などが存在する</p></li><li><p>固定形式（Fixed Format）</p><ul><li><p>ソースコードを記述する位置などに決まりがある</p></li><li><p>古いCOBOLのプログラムで見かけることが多い</p></li></ul></li><li><p>自由形式（Free Format）</p><ul><li><p>固定形式と比較して記述位置の制約が少ない</p></li><li><p>C#やJavaなどに近い感覚でソースコードを記述できる</p></li></ul></li></ul><h4>固定形式のソースコード</h4>
+<ul><li><p>例えば以下のようなソースコードが存在する</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>000100 IDENTIFICATION DIVISION.
+000200 PROGRAM-ID. SAMPLE.
+000300 DATA DIVISION.
+000400 WORKING-STORAGE SECTION.
+000500 01 WS-COUNT PIC 9(3).
+000600 PROCEDURE DIVISION.
+000700     MOVE 1 TO WS-COUNT.
+000800     DISPLAY WS-COUNT.
+000900     STOP RUN.</code></pre></div>
+<ul><li><p>ソースコードの左側に謎の数字が記述されていることがある</p></li><li><p>これは固定形式における行番号などを管理するための領域</p></li><li><p>一般的な固定形式では以下のように領域が分けられている</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">桁位置</th><th scope="col">名称</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>1～6</td><td>Sequence Number Area</td><td>行番号などを記述する</td></tr><tr><td>7</td><td>Indicator Area</td><td>コメントや継続行などを指定する</td></tr><tr><td>8～11</td><td>Area A</td><td>DIVISION、SECTION、段落名などを記述する</td></tr><tr><td>12～72</td><td>Area B</td><td>主な処理などを記述する</td></tr><tr><td>73～80</td><td>Identification Area</td><td>識別情報などを記述する</td></tr></tbody></table></div>
+<ul><li><p>パンチカードを使用してプログラムを管理していた時代の名残でもある</p></li><li><p>固定形式では、プログラムの内容が正しくても記述位置に問題があるとコンパイルエラーになる場合がある</p></li><li><p>ソースコードをエディタで整形する際には注意すること</p></li><li><p>タブ文字によるインデントにも注意が必要</p></li></ul><h4>コメントの記述方法</h4>
+<ul><li><p>固定形式では、7桁目にアスタリスクを記述することでコメント行にできる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>000100* CUSTOMER CHECK PROCESS
+000200     MOVE 0 TO WS-COUNT.</code></pre></div>
+<ul><li><p>対応するCOBOLでは以下のような形式も使用できる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>*&gt; 顧客情報のチェック処理
+MOVE 0 TO WS-COUNT.</code></pre></div>
+<ul><li><p>古いコンパイラでは使用できない記述形式も存在する</p></li></ul>`,
+      },
+      {
+        Title: "COBOLにおける変数の定義",
+        Html: `<h4>PICとは</h4>
+<ul><li><p>PICとは</p><ul><li><p>PICTUREの略称</p></li><li><p>データ項目の種類や桁数、表現形式などを定義するために使用する</p></li><li><p>COBOLを読むうえで最初に覚えておきたいもの</p></li></ul></li><li><p>主なPICの指定方法</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">記述</th><th scope="col">意味</th></tr></thead><tbody><tr><td>PIC 9</td><td>数字1桁</td></tr><tr><td>PIC 9(5)</td><td>数字5桁</td></tr><tr><td>PIC X</td><td>英数字などを保持する1文字分の項目</td></tr><tr><td>PIC X(10)</td><td>英数字などを保持する10文字分の項目</td></tr><tr><td>PIC A(10)</td><td>英字・空白などを保持する10文字分の項目</td></tr><tr><td>PIC S9(5)</td><td>符号付きの数字5桁</td></tr><tr><td>PIC 9(5)V99</td><td>整数5桁、小数点以下2桁</td></tr><tr><td>PIC S9(5)V99</td><td>符号付き、整数5桁、小数点以下2桁</td></tr><tr><td>PIC Z(5)9</td><td>先頭の不要な0を空白にする数値編集項目</td></tr></tbody></table></div>
+<ul><li><p>PIC Xの文字数やバイト数の扱いについては、文字コードや処理系などにも注意する必要がある</p></li></ul><h4>PICの記述例</h4>
+<div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-CUSTOMER-ID PIC 9(6).
+01 WS-NAME        PIC X(20).
+01 WS-AMOUNT      PIC S9(7)V99.</code></pre></div>
+<ul><li><p>WS-CUSTOMER-ID</p><ul><li><p>数字6桁</p></li></ul></li><li><p>WS-NAME</p><ul><li><p>英数字などを保持する20文字分の項目</p></li></ul></li><li><p>WS-AMOUNT</p><ul><li><p>符号付き</p></li><li><p>整数部分7桁</p></li><li><p>小数部分2桁</p></li></ul></li></ul><h4>9(5)と99999は何が違うの？</h4>
+<ul><li><p>基本的に同じ定義を表している</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-NUMBER PIC 9(5).</code></pre></div>
+<div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-NUMBER PIC 99999.</code></pre></div>
+<ul><li><p>同じ文字を繰り返し記述する代わりに、括弧内に繰り返す回数を指定することができる</p></li></ul><h4>Vとは</h4>
+<ul><li><p>仮想小数点を表すための記号</p></li><li><p>小数点の位置を定義するが、小数点そのものをデータとして保持するわけではない</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-PRICE PIC 9(5)V99.</code></pre></div>
+<ul><li><p>整数部分が5桁、小数部分が2桁となる</p></li><li><p>例えば、符号なしDISPLAY形式で123.45を保持している場合、実際の数字部分は以下のようになる</p></li></ul><div class="code-block"><div class="code-language">text</div><pre><code>0012345</code></pre></div>
+<ul><li><p>小数点の位置はPICの定義によって判断する</p></li><li><p>汎用機から取得したデータなどを解析する際に重要な知識となる</p></li></ul><h4>VALUEとは</h4>
+<ul><li><p>データ項目の初期値などを指定するために使用する</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-COUNT PIC 9(3) VALUE 0.
+01 WS-NAME  PIC X(20) VALUE SPACES.
+01 WS-FLAG  PIC X VALUE &quot;N&quot;.</code></pre></div>
+<ul><li><p>WS-COUNTの初期値を0とする</p></li><li><p>WS-NAMEの初期値を空白とする</p></li><li><p>WS-FLAGの初期値をNとする</p></li><li><p>初期化が行われるタイミングについては、データ項目の定義場所やプログラムの呼び出し方法などによって異なる</p></li></ul><h4>よく使用される特殊な定数</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">定数</th><th scope="col">意味</th></tr></thead><tbody><tr><td>ZERO・ZEROS・ZEROES</td><td>数値の0など</td></tr><tr><td>SPACE・SPACES</td><td>空白</td></tr><tr><td>HIGH-VALUE・HIGH-VALUES</td><td>照合順序上の最も大きい値</td></tr><tr><td>LOW-VALUE・LOW-VALUES</td><td>照合順序上の最も小さい値</td></tr><tr><td>QUOTE・QUOTES</td><td>引用符</td></tr></tbody></table></div>
+<ul><li><p>例えば以下のような処理</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>MOVE ZERO TO WS-COUNT.
+MOVE SPACES TO WS-NAME.</code></pre></div>
+<ul><li><p>WS-COUNTに0を設定する</p></li><li><p>WS-NAMEを空白で埋める</p></li><li><p>LOW-VALUEはDBにおけるNULLと同じものではない</p></li><li><p>SPACEについても、一般的なプログラミング言語の空文字やDBのNULLとは異なる</p></li></ul>`,
+      },
+      {
+        Title: "レベル番号について",
+        Html: `<ul><li><p>COBOLの変数定義には01や05などの数値が記述されていることがある</p></li><li><p>これらをレベル番号と呼ぶ</p></li><li><p>データ項目の階層構造などを定義するために使用する</p></li></ul><h4>レベル番号の記述例</h4>
+<div class="code-block"><div class="code-language">cobol</div><pre><code>01 CUSTOMER-RECORD.
+    05 CUSTOMER-ID   PIC 9(6).
+    05 CUSTOMER-NAME PIC X(20).
+    05 CUSTOMER-ADDRESS.
+        10 POSTAL-CODE PIC X(7).
+        10 CITY        PIC X(20).</code></pre></div>
+<ul><li><p>CUSTOMER-RECORDというデータの中に以下の項目が存在する</p><ul><li><p>CUSTOMER-ID</p></li><li><p>CUSTOMER-NAME</p></li><li><p>CUSTOMER-ADDRESS</p></li></ul></li><li><p>CUSTOMER-ADDRESSの中にはさらに以下の項目が存在する</p><ul><li><p>POSTAL-CODE</p></li><li><p>CITY</p></li></ul></li><li><p>C#におけるクラスや構造体のようなものと考えると理解しやすい</p></li><li><p>ただし、COBOLではメモリ上の連続したレコード構造を表現するためにも使用される</p></li></ul><h4>主なレベル番号</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">レベル番号</th><th scope="col">主な用途</th></tr></thead><tbody><tr><td>01</td><td>最上位のデータ項目など</td></tr><tr><td>02～49</td><td>下位のデータ項目</td></tr><tr><td>66</td><td>RENAMESによるデータ項目の別名定義</td></tr><tr><td>77</td><td>独立した基本データ項目</td></tr><tr><td>78</td><td>対応する処理系における定数定義など</td></tr><tr><td>88</td><td>条件名の定義</td></tr></tbody></table></div>
+<ul><li><p>05、10、15など、5ずつ番号を増やして記述されていることが多い</p></li><li><p>必ず5ずつ増やさなければならないというわけではない</p></li><li><p>後から途中にデータ項目を追加しやすくするためなどに使用される記述方法</p></li></ul><h4>集団項目と基本項目</h4>
+<ul><li><p>集団項目（Group Item）</p><ul><li><p>下位のデータ項目を持つデータ項目</p></li></ul></li><li><p>基本項目（Elementary Item）</p><ul><li><p>下位のデータ項目を持たないデータ項目</p></li></ul></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 CUSTOMER-RECORD.
+    05 CUSTOMER-ID   PIC 9(6).
+    05 CUSTOMER-NAME PIC X(20).</code></pre></div>
+<ul><li><p>CUSTOMER-RECORD</p><ul><li><p>集団項目</p></li></ul></li><li><p>CUSTOMER-ID</p><ul><li><p>基本項目</p></li></ul></li><li><p>CUSTOMER-NAME</p><ul><li><p>基本項目</p></li></ul></li><li><p>集団項目単位でデータを転送する処理なども存在する</p></li><li><p>集団項目のMOVEと、個々の基本項目に対するMOVEでは、型変換などの動作が異なる場合がある</p></li></ul><h4>レベル番号88とは</h4>
+<ul><li><p>条件名を定義するための特殊なレベル番号</p></li><li><p>特定の値が設定されているかどうかを、分かりやすい名称で判定できる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-END-FLAG PIC X VALUE &quot;N&quot;.
+    88 IS-END     VALUE &quot;Y&quot;.
+    88 IS-NOT-END VALUE &quot;N&quot;.</code></pre></div>
+<ul><li><p>以下のように条件判定を行うことができる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>IF IS-END
+    DISPLAY &quot;END&quot;
+END-IF.</code></pre></div>
+<ul><li><p>以下の処理によってWS-END-FLAGにYを設定できる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>SET IS-END TO TRUE.</code></pre></div>
+<ul><li><p>88レベルの条件名自体が独立したBoolean型の変数として保存されているわけではない</p></li><li><p>親となるデータ項目の値を条件名によって判定している</p></li></ul>`,
+      },
+      {
+        Title: "COBOLの基本的な命令について",
+        Html: `<h4>MOVE</h4>
+<ul><li><p>データを別のデータ項目へ転送するための命令</p></li><li><p>一般的なプログラミング言語における代入処理に近い</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>MOVE 100 TO WS-COUNT.</code></pre></div>
+<ul><li><p>代入元が先、代入先が後に記述される</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>MOVE WS-BEFORE TO WS-AFTER.</code></pre></div>
+<ul><li><p>MOVEという名称だが、通常は転送元の値が消えるわけではない</p></li><li><p>データ型や桁数の違いによって、空白の補完や桁の切り捨て、数値変換などが行われる場合がある</p></li></ul><h4>DISPLAY</h4>
+<ul><li><p>データなどを出力するための命令</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>DISPLAY &quot;HELLO WORLD&quot;.
+DISPLAY WS-CUSTOMER-ID.</code></pre></div>
+<ul><li><p>複数の項目を出力することもできる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>DISPLAY &quot;COUNT : &quot; WS-COUNT.</code></pre></div>
+<ul><li><p>実際の出力先については、実行環境や指定内容などによって異なる</p></li></ul><h4>ACCEPT</h4>
+<ul><li><p>外部からデータを取得するための命令</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>ACCEPT WS-NAME.</code></pre></div>
+<ul><li><p>対話的な実行環境では、ユーザーからの入力を受け取ることができる</p></li><li><p>日付などを取得することもできる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>ACCEPT WS-DATE FROM DATE YYYYMMDD.</code></pre></div>
+<ul><li><p>WS-DATEをPIC 9(8)などで定義しておくことで、年月日を取得できる</p></li><li><p>利用可能な形式はCOBOLの処理系によって異なる</p></li></ul><h4>INITIALIZE</h4>
+<ul><li><p>データ項目を初期化するための命令</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>INITIALIZE CUSTOMER-RECORD.</code></pre></div>
+<ul><li><p>一般的には以下のような初期化が行われる</p><ul><li><p>数値項目には0を設定する</p></li><li><p>英数字項目には空白を設定する</p></li></ul></li><li><p>集団項目を指定することで、下位のデータ項目などをまとめて初期化できる</p></li><li><p>VALUE句に記述されている初期値がすべて再設定されるとは限らない</p></li><li><p>FILLERやREDEFINESなどを含む場合の動作についても注意する</p></li></ul>`,
+      },
+      {
+        Title: "COBOLにおける計算処理",
+        Html: `<h4>ADD</h4>
+<ul><li><p>加算処理を行う</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>ADD 10 TO WS-TOTAL.</code></pre></div>
+<ul><li><p>計算結果を別の項目に格納することもできる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>ADD WS-PRICE TO WS-TAX
+    GIVING WS-TOTAL.</code></pre></div>
+<h4>SUBTRACT</h4>
+<ul><li><p>減算処理を行う</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>SUBTRACT 10 FROM WS-TOTAL.</code></pre></div>
+<ul><li><p>SUBTRACT A FROM Bは、BからAを減算する処理</p></li></ul><h4>MULTIPLY</h4>
+<ul><li><p>乗算処理を行う</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>MULTIPLY WS-PRICE BY WS-QUANTITY
+    GIVING WS-TOTAL.</code></pre></div>
+<h4>DIVIDE</h4>
+<ul><li><p>除算処理を行う</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>DIVIDE WS-TOTAL BY WS-COUNT
+    GIVING WS-AVERAGE.</code></pre></div>
+<ul><li><p>BYとINTOでは除算の方向が異なるので注意する</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>DIVIDE 10 INTO 100
+    GIVING WS-RESULT.</code></pre></div>
+<ul><li><p>上記の計算結果は10となる</p></li></ul><h4>COMPUTE</h4>
+<ul><li><p>数式を使用して計算処理を行うための命令</p></li><li><p>複雑な計算処理を行う場合などに使用される</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>COMPUTE WS-TOTAL =
+    WS-PRICE * WS-QUANTITY.</code></pre></div>
+<ul><li><p>複数の演算を組み合わせることもできる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>COMPUTE WS-TOTAL =
+    (WS-PRICE * WS-QUANTITY) + WS-TAX.</code></pre></div>
+<ul><li><p>ADDやSUBTRACTなどを使用するよりも、COMPUTEの方が計算式を理解しやすい場合もある</p></li></ul><h4>ROUNDEDとは</h4>
+<ul><li><p>計算結果を格納する際に、格納先の桁数に合わせた丸め処理などを行うための指定</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-RESULT PIC 9(5)V99.</code></pre></div>
+<div class="code-block"><div class="code-language">cobol</div><pre><code>COMPUTE WS-RESULT ROUNDED =
+    100 / 3.</code></pre></div>
+<ul><li><p>上記では小数点以下2桁までの値を保持する</p></li><li><p>計算結果は33.33となる</p></li><li><p>別の例</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>COMPUTE WS-RESULT ROUNDED =
+    10 / 6.</code></pre></div>
+<ul><li><p>上記では1.67となる</p></li><li><p>通常のROUNDEDを指定していない場合、小数部分の余分な桁が切り捨てられることがある</p></li><li><p>COBOLから別の言語へ金額計算などの処理を移行する際には注意すること</p></li><li><p>計算式だけでなく、以下のような内容についても確認する必要がある</p><ul><li><p>計算結果を格納するデータ項目の桁数</p></li><li><p>小数点以下の桁数</p></li><li><p>丸め処理の有無</p></li><li><p>中間結果を格納する変数</p></li><li><p>コンパイラの設定</p></li></ul></li></ul><h4>ON SIZE ERRORとは</h4>
+<ul><li><p>数値計算の結果が格納先の桁数に収まらない場合などの処理を指定する</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>ADD 1 TO WS-COUNT
+    ON SIZE ERROR
+        DISPLAY &quot;SIZE ERROR&quot;
+END-ADD.</code></pre></div>
+<ul><li><p>数値の桁あふれや、演算によっては0による除算などを検出するためにも使用される</p></li><li><p>ON SIZE ERRORが記述されていない場合の動作については、命令や処理系の仕様を確認する必要がある</p></li></ul>`,
+      },
+      {
+        Title: "COBOLにおける条件分岐",
+        Html: `<h4>IF文</h4>
+<div class="code-block"><div class="code-language">cobol</div><pre><code>IF WS-COUNT &gt; 10
+    DISPLAY &quot;OVER&quot;
+ELSE
+    DISPLAY &quot;OK&quot;
+END-IF.</code></pre></div>
+<h4>比較演算子</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">COBOLの記述</th><th scope="col">C#などにおける記述</th><th scope="col">意味</th></tr></thead><tbody><tr><td>=</td><td>==</td><td>等しい</td></tr><tr><td>NOT =</td><td>!=</td><td>等しくない</td></tr><tr><td>&gt;</td><td>&gt;</td><td>より大きい</td></tr><tr><td>&lt;</td><td>&lt;</td><td>より小さい</td></tr><tr><td>&gt;=</td><td>&gt;=</td><td>以上</td></tr><tr><td>&lt;=</td><td>&lt;=</td><td>以下</td></tr><tr><td>AND</td><td>&amp;&amp;</td><td>両方の条件を満たす</td></tr><tr><td>OR</td><td>||</td><td>どちらかの条件を満たす</td></tr><tr><td>NOT</td><td>!</td><td>条件を否定する</td></tr></tbody></table></div>
+<ul><li><p>COBOLでは英語の文章に近い形式で記述することもできる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>IF WS-COUNT IS GREATER THAN 10
+    DISPLAY &quot;OVER&quot;
+END-IF.</code></pre></div>
+<ul><li><p>以下と同等の条件</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>IF WS-COUNT &gt; 10
+    DISPLAY &quot;OVER&quot;
+END-IF.</code></pre></div>
+<ul><li><p>古いプログラムでは、英語による比較条件が使用されている場合もある</p></li></ul><h4>EVALUATE</h4>
+<ul><li><p>複数の条件に応じて処理を分岐するための命令</p></li><li><p>C#などにおけるswitch文に近いもの</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>EVALUATE WS-STATUS
+    WHEN &quot;1&quot;
+        DISPLAY &quot;ACTIVE&quot;
+    WHEN &quot;2&quot;
+        DISPLAY &quot;INACTIVE&quot;
+    WHEN OTHER
+        DISPLAY &quot;UNKNOWN&quot;
+END-EVALUATE.</code></pre></div>
+<ul><li><p>EVALUATE TRUEを使用することで、複数の条件式による分岐を記述することもできる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>EVALUATE TRUE
+    WHEN WS-SCORE &gt;= 80
+        DISPLAY &quot;A&quot;
+    WHEN WS-SCORE &gt;= 60
+        DISPLAY &quot;B&quot;
+    WHEN OTHER
+        DISPLAY &quot;C&quot;
+END-EVALUATE.</code></pre></div>
+<ul><li><p>上から順番に条件が評価され、最初に一致した分岐などが実行される</p></li></ul><h4>IS NUMERICとは</h4>
+<ul><li><p>対象となるデータ項目が数値として適切な内容を保持しているか判定するためのクラス条件</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>IF WS-CUSTOMER-ID IS NUMERIC
+    DISPLAY &quot;OK&quot;
+ELSE
+    DISPLAY &quot;ERROR&quot;
+END-IF.</code></pre></div>
+<ul><li><p>外部ファイルから取り込んだデータなどのチェックに使用されることがある</p></li><li><p>データ項目の型や符号、文字コードなどによって判定の仕様が異なる場合がある</p></li><li><p>C#のint.TryParseなどと完全に同じ判定を行うわけではない</p></li></ul>`,
+      },
+      {
+        Title: "COBOLにおける繰り返し処理",
+        Html: `<h4>PERFORM TIMES</h4>
+<ul><li><p>指定した回数だけ処理を繰り返す</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>PERFORM 5 TIMES
+    DISPLAY &quot;HELLO&quot;
+END-PERFORM.</code></pre></div>
+<h4>PERFORM UNTIL</h4>
+<ul><li><p>指定した条件を満たすまで処理を繰り返す（要はwhile文）</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>MOVE 0 TO WS-COUNT.
+
+PERFORM UNTIL WS-COUNT &gt;= 10
+    ADD 1 TO WS-COUNT
+    DISPLAY WS-COUNT
+END-PERFORM.</code></pre></div>
+<ul><li><p>UNTILには繰り返しを終了する条件を記述する</p></li><li><p>C#のwhileには繰り返しを継続する条件を記述するため、条件の向きに注意すること</p></li></ul><h4>PERFORM VARYING</h4>
+<ul><li><p>変数の値を変化させながら処理を繰り返す</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>PERFORM VARYING WS-I FROM 1 BY 1
+    UNTIL WS-I &gt; 10
+
+    DISPLAY WS-I
+
+END-PERFORM.</code></pre></div>
+<ul><li><p>FROM</p><ul><li><p>初期値</p></li></ul></li><li><p>BY</p><ul><li><p>1回の繰り返しによって変化する値</p></li></ul></li><li><p>UNTIL</p><ul><li><p>終了条件</p></li></ul></li><li><p>COBOLのPERFORMは、通常、繰り返しを実行する前に終了条件を確認する</p></li><li><p>WITH TEST AFTERなどを指定することで、処理実行後に条件を確認する形式も使用できる</p></li></ul>`,
+      },
+      {
+        Title: "SECTIONとPARAGRAPHについて",
+        Html: `<ul><li><p>COBOLではPROCEDURE DIVISION内の処理を、SECTION（節）やPARAGRAPH（段落）などに分けて記述することができる</p></li><li><p>PERFORMによって、特定のSECTIONやPARAGRAPHなどの処理を実行できる</p></li></ul><h4>PARAGRAPHの記述例</h4>
+<div class="code-block"><div class="code-language">cobol</div><pre><code>PROCEDURE DIVISION.
+
+MAIN-PROCESS.
+    PERFORM INITIAL-PROCESS
+    PERFORM CALCULATE-PROCESS
+    PERFORM END-PROCESS
+    STOP RUN.
+
+INITIAL-PROCESS.
+    MOVE 1000 TO WS-PRICE
+    MOVE 3 TO WS-QUANTITY.
+
+CALCULATE-PROCESS.
+    COMPUTE WS-TOTAL =
+        WS-PRICE * WS-QUANTITY.
+
+END-PROCESS.
+    DISPLAY WS-TOTAL.</code></pre></div>
+<ul><li><p>MAIN-PROCESS</p><ul><li><p>メイン処理</p></li></ul></li><li><p>INITIAL-PROCESS</p><ul><li><p>初期処理</p></li></ul></li><li><p>CALCULATE-PROCESS</p><ul><li><p>計算処理</p></li></ul></li><li><p>END-PROCESS</p><ul><li><p>終了処理</p></li></ul></li><li><p>通常、段落間ではWORKING-STORAGE SECTIONなどに定義された変数を共有している</p></li></ul><h4>SECTIONの記述例</h4>
+<div class="code-block"><div class="code-language">cobol</div><pre><code>INITIAL-PROCESS SECTION.
+
+INITIAL-START.
+    MOVE 0 TO WS-COUNT.
+
+INITIAL-END.
+    EXIT.</code></pre></div>
+<ul><li><p>SECTIONの中に複数のPARAGRAPHを定義することができる</p></li><li><p>SECTION名をPERFORMで指定することもできる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>PERFORM INITIAL-PROCESS.</code></pre></div>
+<h4>PERFORM THRUとは</h4>
+<ul><li><p>THRUはTHROUGHの省略形</p></li><li><p>指定した段落などから、別の段落までの処理範囲を実行するための命令</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>PERFORM CHECK-START THRU CHECK-END.</code></pre></div>
+<ul><li><p>CHECK-STARTからCHECK-ENDまでの範囲が実行対象となる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>CHECK-START.
+    DISPLAY &quot;START&quot;.
+
+CHECK-CUSTOMER.
+    DISPLAY &quot;CUSTOMER CHECK&quot;.
+
+CHECK-ADDRESS.
+    DISPLAY &quot;ADDRESS CHECK&quot;.
+
+CHECK-END.
+    EXIT.</code></pre></div>
+<ul><li><p>古いCOBOLのプログラムなどで見かけることがある</p></li><li><p>ソースコード上の段落の配置順序によって実行対象が変わる可能性があるため、処理を追加する際には注意する</p></li></ul><h4>GO TOとは</h4>
+<ul><li><p>指定した段落などへ処理を移動するための命令</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>IF WS-ERROR-FLAG = &quot;Y&quot;
+    GO TO ERROR-PROCESS
+END-IF.</code></pre></div>
+<ul><li><p>C#などにおけるgoto文に近いもの</p></li><li><p>古いCOBOLのソースコードではGO TOが多用されている場合がある</p></li><li><p>処理の実行順序が複雑になり、解析が難しくなる原因の1つ</p></li><li><p>COBOLを解析する際には、ソースコードを単純に上から順番に読むだけでは実際の処理を把握できない場合がある</p></li><li><p>PERFORM、PERFORM THRU、GO TOなどによる処理の移動先を確認すること</p></li><li><p>段落の末尾に到達しただけで、常にC#のreturnと同じ動作になるわけではない</p></li><li><p>通常の順次実行では、後続の段落へそのまま処理が進む場合がある</p></li><li><p>現在の段落がどのような方法で実行されたのかを確認する必要がある</p></li></ul><h4>ピリオドに注意</h4>
+<ul><li><p>COBOLではピリオド（.）が文の終了などを表すために使用される</p></li><li><p>単なるC#のセミコロンと考えると危険</p></li><li><p>ピリオドによって、明示的に終了されていないIF文などの有効範囲が終了する場合がある</p></li><li><p>古いCOBOLではEND-IFなどを省略した記述も見かけることがある</p></li><li><p>例えば以下のような記述</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>IF WS-COUNT = 0
+    DISPLAY &quot;ZERO&quot;
+    MOVE 1 TO WS-COUNT.
+DISPLAY &quot;END&quot;.</code></pre></div>
+<ul><li><p>最初のピリオドによってIF文の範囲が終了する</p></li><li><p>DISPLAY &quot;END&quot;はIF文の外側の処理となる</p></li><li><p>インデントだけでは処理範囲を判断できない場合がある</p></li><li><p>END-IF、END-PERFORM、END-EVALUATEやピリオドの位置を確認すること</p></li></ul>`,
+      },
+      {
+        Title: "COBOLにおける配列",
+        Html: `<h4>OCCURSとは</h4>
+<ul><li><p>同じ構造を持つデータ項目を複数定義するための指定</p></li><li><p>C#などにおける配列に近いもの</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-CUSTOMER-TABLE.
+    05 WS-CUSTOMER OCCURS 100 TIMES.
+        10 WS-CUSTOMER-ID   PIC 9(6).
+        10 WS-CUSTOMER-NAME PIC X(20).</code></pre></div>
+<ul><li><p>CUSTOMER-IDとCUSTOMER-NAMEを持つデータ項目を100件分定義している</p></li><li><p>データの設定例</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>MOVE 100001 TO WS-CUSTOMER-ID(1).
+MOVE &quot;YAMADA&quot; TO WS-CUSTOMER-NAME(1).</code></pre></div>
+<ul><li><p>COBOLの添字は基本的に1から始まる</p></li><li><p>C#などの配列では0から始まるため注意すること</p></li><li><p>繰り返し処理と組み合わせる例</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>PERFORM VARYING WS-I FROM 1 BY 1
+    UNTIL WS-I &gt; 100
+
+    DISPLAY WS-CUSTOMER-ID(WS-I)
+
+END-PERFORM.</code></pre></div>
+<h4>OCCURS DEPENDING ONとは</h4>
+<ul><li><p>別のデータ項目の値に応じて、有効な繰り返し数などを変更できる仕組み</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-COUNT PIC 9(3).
+
+01 WS-TABLE.
+    05 WS-ITEM OCCURS 1 TO 100 TIMES
+        DEPENDING ON WS-COUNT.
+        10 WS-ITEM-CODE PIC X(10).</code></pre></div>
+<ul><li><p>WS-COUNTの値によって、有効な要素数などが変化する</p></li><li><p>C#のListなどと完全に同じ仕組みではない</p></li><li><p>レコード長やメモリ上の配置などへの影響については処理系の仕様を確認すること</p></li></ul>`,
+      },
+      {
+        Title: "COBOLの数値データの格納形式",
+        Html: `<ul><li><p>COBOLではPICだけでなく、USAGEなどによってデータの内部的な格納形式を指定することができる</p></li><li><p>汎用機から取得したデータを解析する際には、非常に重要な内容となる</p></li></ul><h4>主な格納形式</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">格納形式</th><th scope="col">主な内容</th></tr></thead><tbody><tr><td>DISPLAY</td><td>文字として数値などを保持する</td></tr><tr><td>COMP・BINARY</td><td>バイナリ形式で数値を保持する</td></tr><tr><td>COMP-1</td><td>単精度浮動小数点数など</td></tr><tr><td>COMP-2</td><td>倍精度浮動小数点数など</td></tr><tr><td>COMP-3</td><td>パック10進数形式</td></tr><tr><td>COMP-5</td><td>ネイティブなバイナリ形式など</td></tr></tbody></table></div>
+<ul><li><p>上記はIBM系のCOBOLなどで見かける代表的な指定</p></li><li><p>同じ名称でも処理系やコンパイラ設定によって仕様が異なる可能性がある</p></li><li><p>実際のファイル解析では使用されているCOBOLの処理系を確認すること</p></li></ul><h4>DISPLAY形式</h4>
+<ul><li><p>数字などを文字コードに従って格納する形式</p></li><li><p>USAGEを省略した場合などに使用される</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-NUMBER PIC 9(5) DISPLAY.</code></pre></div>
+<ul><li><p>123という値を設定した場合、符号なしの数字部分は以下のように保持される</p></li></ul><div class="code-block"><div class="code-language">text</div><pre><code>00123</code></pre></div>
+<ul><li><p>ASCII系の文字コードであれば、各数字は通常1バイトで表現される</p></li><li><p>EBCDICなどの文字コードを使用する環境では、同じ数字でも実際のバイト値が異なる</p></li></ul><h4>COMPとは</h4>
+<ul><li><p>COMPUTATIONALの略称</p></li><li><p>IBM Enterprise COBOLなどでは、BINARYと同様のバイナリ数値形式を表す</p></li><li><p>数値を文字列として保持するのではなく、バイナリ数値として保持する</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-NUMBER PIC S9(4) COMP.</code></pre></div>
+<ul><li><p>IBM Enterprise COBOLの一般的なBINARY項目では、以下のような格納サイズが使用される</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">PICで指定した数字の桁数</th><th scope="col">格納サイズ</th></tr></thead><tbody><tr><td>1～4桁</td><td>2バイト</td></tr><tr><td>5～9桁</td><td>4バイト</td></tr><tr><td>10～18桁</td><td>8バイト</td></tr></tbody></table></div>
+<ul><li><p>格納サイズや扱える値の範囲については、処理系やコンパイラオプションなどによって異なる</p></li><li><p>C#などでバイナリ形式のデータを読み込む場合は以下のような内容にも注意する</p><ul><li><p>符号の有無</p></li><li><p>バイト数</p></li><li><p>バイトオーダー（エンディアン）</p></li><li><p>PICで定義されている桁数</p></li><li><p>小数点の位置</p></li></ul></li></ul><h4>COMP-3とは</h4>
+<ul><li><p>PACKED-DECIMAL（パック10進数）とも呼ばれる</p></li><li><p>数字を4bit単位で保持する数値の格納形式</p></li><li><p>汎用機などの業務システムで見かけることがある</p></li><li><p>金額などの10進数データを効率的に保持するために使用される</p></li><li><p>例えば以下のような定義</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-AMOUNT PIC S9(5) COMP-3.</code></pre></div>
+<ul><li><p>5桁の符号付き数値を定義している</p></li><li><p>正の12345を保持する場合の代表的なバイト表現</p></li></ul><div class="code-block"><div class="code-language">text</div><pre><code>12 34 5C</code></pre></div>
+<ul><li><p>負の12345の場合</p></li></ul><div class="code-block"><div class="code-language">text</div><pre><code>12 34 5D</code></pre></div>
+<ul><li><p>上記は16進数で表現したバイト列</p></li><li><p>各数字を4bitずつ使用して格納する</p></li><li><p>最後の4bitには符号などを表す情報が格納される</p></li><li><p>代表的な符号の値</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">値</th><th scope="col">主な意味</th></tr></thead><tbody><tr><td>C</td><td>正の符号</td></tr><tr><td>D</td><td>負の符号</td></tr><tr><td>F</td><td>符号なしなど</td></tr></tbody></table></div>
+<ul><li><p>実際には処理系などによって他の符号値が使用される場合もある</p></li><li><p>C・D・F以外を必ず異常データと判断できるわけではない</p></li></ul><h4>COMP-3の格納サイズ</h4>
+<ul><li><p>数字の桁数に符号用の4bitを加えて、必要なバイト数を算出する</p></li><li><p>1バイトは8bitなので、2つの4bit値を格納できる</p></li><li><p>格納サイズの計算式</p></li></ul><p>floor((数字の桁数 + 2) / 2)</p>
+<ul><li><p>例えば以下のようになる</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">定義</th><th scope="col">数字の桁数</th><th scope="col">格納サイズ</th></tr></thead><tbody><tr><td>PIC S9(3) COMP-3</td><td>3桁</td><td>2バイト</td></tr><tr><td>PIC S9(4) COMP-3</td><td>4桁</td><td>3バイト</td></tr><tr><td>PIC S9(5) COMP-3</td><td>5桁</td><td>3バイト</td></tr><tr><td>PIC S9(7) COMP-3</td><td>7桁</td><td>4バイト</td></tr><tr><td>PIC S9(7)V99 COMP-3</td><td>9桁</td><td>5バイト</td></tr><tr><td>PIC S9(10) COMP-3</td><td>10桁</td><td>6バイト</td></tr></tbody></table></div>
+<ul><li><p>PICにVが存在する場合は、小数点以下の数字も桁数に含める</p></li><li><p>V自体はバイト数に含めない</p></li></ul><h4>なぜCOMP-3を理解する必要があるの？</h4>
+<ul><li><p>汎用機からデータを取得した際に、COMP-3形式のデータが含まれている場合がある</p></li><li><p>COMP-3形式のデータを一般的なテキストファイルとして読み込んでも、正しい文字列として取得することはできない</p></li><li><p>CSVへの変換処理などを行う際には、COMP-3のデコード処理が必要となる場合がある</p></li><li><p>既にCSVなどへ変換されたデータであれば、変換元のシステム側でCOMP-3の変換が行われている可能性がある</p></li><li><p>元のバイナリファイルを直接解析するのか、変換済みのファイルを解析するのかを確認すること</p></li></ul>`,
+      },
+      {
+        Title: "固定長ファイルについて",
+        Html: `<h4>固定長ファイルとは</h4>
+<ul><li><p>各データ項目の長さや位置があらかじめ決められている形式のファイル</p></li><li><p>COBOLを使用した業務システムなどで見かけることがある</p></li><li><p>CSVの場合</p></li></ul><div class="code-block"><div class="code-language">csv</div><pre><code>000001,YAMADA,000012345
+000002,TANAKA,000023456</code></pre></div>
+<ul><li><p>固定長ファイルの場合</p></li></ul><div class="code-block"><div class="code-language">text</div><pre><code>000001YAMADA    000012345
+000002TANAKA    000023456</code></pre></div>
+<ul><li><p>CSVではカンマなどによってデータ項目を区切る</p></li><li><p>固定長ファイルではデータ項目の位置や長さによって各項目を識別する</p></li></ul><h4>固定長ファイルのレコード定義</h4>
+<div class="code-block"><div class="code-language">cobol</div><pre><code>01 CUSTOMER-RECORD.
+    05 CUSTOMER-ID   PIC 9(6).
+    05 CUSTOMER-NAME PIC X(10).
+    05 CUSTOMER-FEE  PIC 9(9).</code></pre></div>
+<ul><li><p>すべて1文字1バイトのDISPLAY形式とした場合、以下のようなレコード構造になる</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">項目名</th><th scope="col">開始位置</th><th scope="col">終了位置</th><th scope="col">バイト数</th></tr></thead><tbody><tr><td>CUSTOMER-ID</td><td>1</td><td>6</td><td>6</td></tr><tr><td>CUSTOMER-NAME</td><td>7</td><td>16</td><td>10</td></tr><tr><td>CUSTOMER-FEE</td><td>17</td><td>25</td><td>9</td></tr><tr><td>合計</td><td>-</td><td>-</td><td>25</td></tr></tbody></table></div>
+<ul><li><p>1レコードは25バイトとなる</p></li><li><p>データの区切り文字が存在しなくても、各項目の位置が分かっていれば取得できる</p></li></ul><h4>文字数とバイト数の違いに注意</h4>
+<ul><li><p>固定長ファイルにおいて、項目の長さがバイト単位で定義されている場合がある</p></li><li><p>日本語などのマルチバイト文字が含まれていると、文字数とバイト数が一致しない可能性がある</p></li><li><p>例えばUTF-8の場合</p><ul><li><p>半角英数字は通常1バイト</p></li><li><p>一般的な日本語の漢字などは3バイト</p></li></ul></li><li><p>Shift_JISなどの場合</p><ul><li><p>半角英数字は通常1バイト</p></li><li><p>多くの日本語の全角文字は2バイト</p></li></ul></li><li><p>C#のSubstringはバイト単位ではなく、UTF-16のコード単位で文字列を切り出す</p></li><li><p>そのため、固定長ファイルのレイアウトがバイト単位で定義されている場合は、バイト配列として解析する必要がある場合もある</p></li><li><p>さらに、COMPやCOMP-3などのバイナリデータが混在している場合は、ファイル全体を文字列へ変換してから処理するとデータが破損する可能性がある</p></li><li><p>各項目のバイト位置と格納形式を確認したうえで解析すること</p></li></ul><h4>EBCDICとは</h4>
+<ul><li><p>Extended Binary Coded Decimal Interchange Codeの略称</p></li><li><p>エビシディックなどと読む</p></li><li><p>IBMのメインフレームなどで使用されてきた文字コード体系</p></li><li><p>ASCIIやUTF-8などとは、文字とバイト値の対応関係が異なる</p></li><li><p>例えば代表的なASCII・EBCDICの符号化方式では以下のような違いがある</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">文字</th><th scope="col">ASCII（16進数）</th><th scope="col">EBCDIC（16進数）</th></tr></thead><tbody><tr><td>A</td><td>41</td><td>C1</td></tr><tr><td>B</td><td>42</td><td>C2</td></tr><tr><td>0</td><td>30</td><td>F0</td></tr><tr><td>1</td><td>31</td><td>F1</td></tr><tr><td>空白</td><td>20</td><td>40</td></tr></tbody></table></div>
+<ul><li><p>EBCDICのデータをASCIIなどとして読み込むと、文字化けが発生する</p></li><li><p>EBCDICにも複数のコードページが存在する</p></li><li><p>日本語を含むデータについては、使用されている文字コードを特定する必要がある</p></li><li><p>汎用機から取得したファイルだからといって、必ずEBCDICで保存されているわけではない</p></li><li><p>ファイルを出力する際にShift_JISやUTF-8などへ変換されている場合もある</p></li></ul><h4>固定長ファイルを解析する際の確認事項</h4>
+<ul><li><p>ファイルの文字コード</p></li><li><p>1レコードあたりのバイト数</p></li><li><p>各項目の開始位置</p></li><li><p>各項目のバイト数</p></li><li><p>各項目のデータ型</p></li><li><p>DISPLAYやCOMP-3などの格納形式</p></li><li><p>符号の有無</p></li><li><p>小数点の位置</p></li><li><p>改行コードの有無</p></li><li><p>レコード長を管理する情報の有無</p></li><li><p>空白や0による埋め込みのルール</p></li><li><p>日付などの特殊な値の扱い</p></li><li><p>ヘッダーレコードやトレーラーレコードの有無</p></li><li><p>メインフレームでは固定長レコードや可変長レコードなど、複数のレコード形式が存在する</p></li><li><p>ファイル転送時にレコード管理情報が付加・除去される場合もある</p></li><li><p>元のCOBOLの定義だけでなく、実際のファイル出力・転送方法についても確認すること</p></li></ul>`,
+      },
+      {
+        Title: "COPY句について",
+        Html: `<ul><li><p>COBOLでは、別のファイルなどに定義されているソースコードを取り込むことができる</p></li><li><p>取り込まれる定義などをコピーブック（Copybook）と呼ぶことがある</p></li></ul><h4>COPY句の使用例</h4>
+<div class="code-block"><div class="code-language">cobol</div><pre><code>DATA DIVISION.
+WORKING-STORAGE SECTION.
+
+    COPY CUSTOMER-RECORD.</code></pre></div>
+<ul><li><p>CUSTOMER-RECORDという外部の定義などを取り込んでいる</p></li><li><p>コピーブックの内容例</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 CUSTOMER-RECORD.
+    05 CUSTOMER-ID   PIC 9(6).
+    05 CUSTOMER-NAME PIC X(20).
+    05 CUSTOMER-FEE  PIC S9(9) COMP-3.</code></pre></div>
+<ul><li><p>コンパイル時などにCOPY句によって定義が取り込まれる</p></li><li><p>実行時に外部ファイルを読み込んでいるわけではない</p></li><li><p>複数のプログラムで同じレコード構造を使用する場合などに便利</p></li><li><p>C#のusing文とは異なり、ソースコードの定義そのものを取り込む仕組みに近い</p></li></ul><h4>コピーブックが重要な理由</h4>
+<ul><li><p>COBOLのソースコードだけを見ても、データ項目の定義が見つからない場合がある</p></li><li><p>COPYによって別のファイルから定義が取り込まれている可能性がある</p></li><li><p>特に以下のような処理を解析する際には重要</p><ul><li><p>固定長ファイルのデータ構造の調査</p></li><li><p>汎用機からのデータ移行</p></li><li><p>複数のCOBOLプログラム間のデータ受け渡し</p></li><li><p>外部システムとのデータ連携</p></li></ul></li><li><p>COPY句にはREPLACINGなどを使用して、取り込む内容の一部を置き換える機能も存在する</p></li><li><p>同じコピーブックを使用しているからといって、すべてのプログラムで完全に同じ定義になるとは限らない</p></li></ul>`,
+      },
+      {
+        Title: "FILLERについて",
+        Html: `<ul><li><p>名称を付けて直接参照する必要のない領域などを定義するために使用される</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 CUSTOMER-RECORD.
+    05 CUSTOMER-ID   PIC 9(6).
+    05 FILLER        PIC X(4).
+    05 CUSTOMER-NAME PIC X(20).</code></pre></div>
+<ul><li><p>CUSTOMER-IDとCUSTOMER-NAMEの間に4文字分の領域を設けている</p></li><li><p>主な用途</p><ul><li><p>使用していない項目の領域を保持する</p></li><li><p>レコード内の項目位置を調整する</p></li><li><p>将来的に使用するための予備領域を確保する</p></li><li><p>既存のファイルレイアウトとの互換性を維持する</p></li></ul></li><li><p>固定長ファイルを解析する際に、FILLERを読み飛ばしてはいけない</p></li><li><p>データとして使用しない項目であっても、バイト位置の計算には含める必要がある</p></li></ul>`,
+      },
+      {
+        Title: "REDEFINESについて",
+        Html: `<ul><li><p>同じ記憶領域を別のデータ構造として定義するための仕組み</p></li><li><p>データを別の領域へコピーするのではなく、同じ領域を異なる定義で参照する</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-DATE PIC X(8).
+
+01 WS-DATE-DETAIL REDEFINES WS-DATE.
+    05 WS-YEAR  PIC 9(4).
+    05 WS-MONTH PIC 9(2).
+    05 WS-DAY   PIC 9(2).</code></pre></div>
+<ul><li><p>WS-DATEに以下の値を設定する</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>MOVE &quot;20261201&quot; TO WS-DATE.</code></pre></div>
+<ul><li><p>WS-DATE-DETAILを通じて、同じ領域を年月日ごとに参照できる</p><ul><li><p>WS-YEAR : 2026</p></li><li><p>WS-MONTH : 12</p></li><li><p>WS-DAY : 01</p></li></ul></li><li><p>データの格納領域自体は共有されている</p></li><li><p>一方のデータを変更すると、もう一方の定義を通して見える内容も変化する</p></li><li><p>REDEFINESで定義されている項目については、通常の独立した項目としてバイト数を単純加算しないこと</p></li><li><p>固定長ファイルのレコード長を算出する際に特に注意する</p></li></ul>`,
+      },
+      {
+        Title: "COBOLにおけるファイル操作",
+        Html: `<ul><li><p>COBOLではファイルを読み込んで処理を行い、別のファイルへ出力するという構成を見かけることが多い</p></li></ul><h4>ファイル操作に関する主な命令</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">命令</th><th scope="col">意味</th></tr></thead><tbody><tr><td>OPEN INPUT</td><td>ファイルを読み取り用に開く</td></tr><tr><td>OPEN OUTPUT</td><td>ファイルを出力用に開く</td></tr><tr><td>OPEN I-O</td><td>ファイルを読み書き用に開く</td></tr><tr><td>OPEN EXTEND</td><td>ファイルを追記用に開く</td></tr><tr><td>READ</td><td>レコードを読み込む</td></tr><tr><td>WRITE</td><td>レコードを書き込む</td></tr><tr><td>REWRITE</td><td>既存のレコードを書き換える</td></tr><tr><td>DELETE</td><td>対応するファイル編成のレコードを削除する</td></tr><tr><td>START</td><td>読み取り開始位置などを設定する</td></tr><tr><td>CLOSE</td><td>ファイルを閉じる</td></tr></tbody></table></div>
+<ul><li><p>使用できる命令はファイルの編成やアクセス方式などによって異なる</p></li><li><p>OPEN OUTPUTは既存のファイルを上書きする場合があるため注意すること</p></li></ul><h4>ファイル編成について</h4>
+<ul><li><p>COBOLではファイルのデータをどのように管理するかによって、複数のファイル編成が存在する</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">ファイル編成</th><th scope="col">主な特徴</th></tr></thead><tbody><tr><td>SEQUENTIAL</td><td>順番にレコードを処理する</td></tr><tr><td>LINE SEQUENTIAL</td><td>改行などで区切られたレコードを処理する</td></tr><tr><td>INDEXED</td><td>キーを使用してレコードを検索できる</td></tr><tr><td>RELATIVE</td><td>相対レコード番号によってデータを扱う</td></tr></tbody></table></div>
+<ul><li><p>SEQUENTIALとLINE SEQUENTIALは同じものではない</p></li><li><p>ファイルの内部的な保存形式などは使用する処理系によっても異なる</p></li></ul><h4>ファイルの終端を判定する</h4>
+<ul><li><p>COBOLではREAD文にAT ENDを指定することで、ファイルの終端に到達した場合の処理を記述することができる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>READ CUSTOMER-FILE
+    AT END
+        MOVE &quot;Y&quot; TO WS-END-FLAG
+END-READ.</code></pre></div>
+<ul><li><p>ファイルの終端に到達した場合、WS-END-FLAGにYを設定する</p></li><li><p>EOF（End Of File）を判定するために使用される</p></li></ul><h4>FILE STATUSとは</h4>
+<ul><li><p>ファイル操作の実行結果などを保持するための仕組み</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-FILE-STATUS PIC XX.</code></pre></div>
+<ul><li><p>FILE-CONTROLにて関連付けを行う</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>SELECT CUSTOMER-FILE
+    ASSIGN TO &quot;customer.dat&quot;
+    FILE STATUS IS WS-FILE-STATUS.</code></pre></div>
+<ul><li><p>代表的なファイルステータス</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">ステータス</th><th scope="col">主な意味</th></tr></thead><tbody><tr><td>00</td><td>正常終了</td></tr><tr><td>10</td><td>ファイル終端に到達した</td></tr><tr><td>22</td><td>キーの重複など</td></tr><tr><td>23</td><td>対象レコードが存在しない</td></tr><tr><td>35</td><td>必要なファイルが存在しない</td></tr><tr><td>39</td><td>ファイルの属性などが定義と一致しない</td></tr></tbody></table></div>
+<ul><li><p>ファイル編成やCOBOLの処理系などによって詳細な意味が異なる場合がある</p></li><li><p>既存のプログラムでFILE STATUSを判定している箇所を見つけた場合は、どのような異常を想定しているのか確認する</p></li></ul>`,
+      },
+      {
+        Title: "CALL文について",
+        Html: `<ul><li><p>別のプログラムなどを呼び出すための命令</p></li><li><p>外部のCOBOLプログラムへデータを渡したり、処理結果を受け取ったりすることができる</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>CALL &quot;CALCULATE-TAX&quot;
+    USING WS-PRICE WS-TAX.</code></pre></div>
+<ul><li><p>CALCULATE-TAXというプログラムを呼び出している</p></li><li><p>USINGによってデータを渡している</p></li><li><p>主な引数の受け渡し方法</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">指定</th><th scope="col">主な意味</th></tr></thead><tbody><tr><td>BY REFERENCE</td><td>呼び出し元のデータ領域を参照する</td></tr><tr><td>BY CONTENT</td><td>コピーされた内容を渡す</td></tr><tr><td>BY VALUE</td><td>値を渡す</td></tr></tbody></table></div>
+<ul><li><p>COBOLではBY REFERENCEがデフォルトとなる場合が多い</p></li><li><p>呼び出し先でデータを変更することで、呼び出し元の変数の内容も変更される場合がある</p></li><li><p>C#などへ移行する際には、戻り値だけでなく引数の変更についても確認する必要がある</p></li></ul><h4>PERFORMとCALLの違い</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">比較項目</th><th scope="col">PERFORM</th><th scope="col">CALL</th></tr></thead><tbody><tr><td>主な呼び出し先</td><td>同一プログラム内の段落や節など</td><td>別のプログラムなど</td></tr><tr><td>主な用途</td><td>処理の分割・繰り返し</td><td>外部プログラムの呼び出し</td></tr><tr><td>データの受け渡し</td><td>主に共有データ項目などを使用する</td><td>USINGなどを使用する</td></tr><tr><td>C#でのイメージ</td><td>内部処理の実行</td><td>別の処理単位への呼び出し</td></tr></tbody></table></div>
+<h4>STOP RUNとGOBACKの違い</h4>
+<ul><li><p>STOP RUN</p><ul><li><p>COBOLの実行単位全体を終了する</p></li></ul></li><li><p>GOBACK</p><ul><li><p>呼び出し元が存在する場合、呼び出し元へ制御を戻す</p></li><li><p>メインプログラムの場合は実行を終了する</p></li></ul></li><li><p>EXIT PROGRAM</p><ul><li><p>主に呼び出されたプログラムから呼び出し元へ制御を戻すために使用される</p></li></ul></li><li><p>呼び出された側のプログラムにSTOP RUNが記述されている場合、呼び出し元を含めて実行が終了する可能性があるため注意すること</p></li></ul>`,
+      },
+      {
+        Title: "COBOLからDBを操作する方法",
+        Html: `<ul><li><p>COBOLを使用したプログラムでもDBへ接続し、データを操作することができる</p></li><li><p>システムによっては埋め込みSQL（Embedded SQL）などが使用されている</p></li></ul><h4>埋め込みSQLとは</h4>
+<ul><li><p>プログラミング言語のソースコード内にSQL文を埋め込む仕組み</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>EXEC SQL
+    SELECT CUSTOMER_NAME
+    INTO :WS-CUSTOMER-NAME
+    FROM CUSTOMERS
+    WHERE CUSTOMER_ID = :WS-CUSTOMER-ID
+END-EXEC.</code></pre></div>
+<ul><li><p>EXEC SQLからEND-EXECまでの範囲にSQL文を記述する</p></li><li><p>コロンが付いた変数はホスト変数などと呼ばれる</p></li><li><p>COBOL側で定義したデータ項目とSQL文の間でデータを受け渡すために使用する</p></li><li><p>SQL Server、Db2、Oracle Databaseなど、接続先のDBMSや実行環境によって実装方法は異なる</p></li><li><p>埋め込みSQLを処理するためのプリコンパイラなどが必要となる場合がある</p></li></ul><h4>SQLCODEとは</h4>
+<ul><li><p>SQL文の実行結果などを確認するために使用される項目</p></li><li><p>Db2などの埋め込みSQLを解析する際に見かけることがある</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>IF SQLCODE = 0
+    DISPLAY &quot;SQL SUCCESS&quot;
+ELSE
+    DISPLAY &quot;SQL ERROR&quot;
+END-IF.</code></pre></div>
+<ul><li><p>Db2などにおける代表的なSQLCODE</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">SQLCODE</th><th scope="col">主な意味</th></tr></thead><tbody><tr><td>0</td><td>正常終了</td></tr><tr><td>+100</td><td>対象データが存在しないなど</td></tr><tr><td>負の値</td><td>エラーが発生した</td></tr></tbody></table></div>
+<ul><li><p>正のSQLCODEは警告などを表す場合もある</p></li><li><p>詳細な値や意味についてはDBMSの公式資料を確認すること</p></li></ul>`,
+      },
+      {
+        Title: "JCLとは",
+        Html: `<ul><li><p>Job Control Languageの略称</p></li><li><p>IBMのz/OSなどで、ジョブの実行方法を定義するために使用される言語</p></li><li><p>COBOLとは別の言語</p></li><li><p>主な役割</p><ul><li><p>実行するプログラムを指定する</p></li><li><p>入力ファイルを指定する</p></li><li><p>出力ファイルを指定する</p></li><li><p>ジョブの実行順序を定義する</p></li><li><p>実行に必要な設定などを指定する</p></li></ul></li><li><p>JCLの簡略化した例</p></li></ul><div class="code-block"><div class="code-language">jcl</div><pre><code>//SAMPLE   JOB
+//STEP01   EXEC PGM=CALC001
+//INFILE   DD DSN=SAMPLE.INPUT,DISP=SHR
+//OUTFILE  DD DSN=SAMPLE.OUTPUT,DISP=OLD
+//SYSOUT   DD SYSOUT=*</code></pre></div>
+<ul><li><p>JOB</p><ul><li><p>ジョブに関する情報を定義する</p></li></ul></li><li><p>EXEC</p><ul><li><p>実行するプログラムなどを指定する</p></li></ul></li><li><p>DD</p><ul><li><p>Data Definitionの略称</p></li><li><p>プログラムが使用するデータセットなどを定義する</p></li></ul></li><li><p>上記はJCLの構造を理解するために簡略化した例</p></li><li><p>実際の実行には対象の環境に応じた設定が必要となる</p></li></ul><h4>なぜCOBOLの解析時にJCLを確認する必要があるの？</h4>
+<ul><li><p>COBOLのプログラム内では、論理的なファイル名だけが定義されている場合がある</p></li><li><p>実際にどのファイルを読み込み、どのファイルへ出力するのかはJCL側で定義されていることがある</p></li><li><p>COBOLのプログラムだけでは以下のような内容を把握できない場合がある</p><ul><li><p>どのプログラムが最初に実行されるのか</p></li><li><p>前の処理からどのようなデータを受け取っているのか</p></li><li><p>出力されたデータが次にどの処理で使用されるのか</p></li><li><p>どのデータセットが使用されるのか</p></li><li><p>バッチ処理全体の実行順序</p></li></ul></li><li><p>COBOLのプログラム単体の仕様だけでなく、ジョブ全体の処理の流れを把握することも重要</p></li></ul>`,
+      },
+      {
+        Title: "COBOLのサンプルプログラムを読んでみよう",
+        Html: `<ul><li><p>商品の単価と数量から金額を算出し、消費税を加えた請求金額を出力するプログラム</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>IDENTIFICATION DIVISION.
+PROGRAM-ID. BILLING-SAMPLE.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+
+01 WS-PRICE       PIC 9(6) VALUE 1200.
+01 WS-QUANTITY    PIC 9(3) VALUE 3.
+01 WS-SUBTOTAL    PIC 9(9) VALUE 0.
+01 WS-TAX-RATE    PIC 9V99 VALUE 0.10.
+01 WS-TAX         PIC 9(9) VALUE 0.
+01 WS-TOTAL       PIC 9(10) VALUE 0.
+
+PROCEDURE DIVISION.
+
+MAIN-PROCESS.
+
+    PERFORM CALCULATE-SUBTOTAL
+    PERFORM CALCULATE-TAX
+    PERFORM CALCULATE-TOTAL
+    PERFORM DISPLAY-RESULT
+
+    STOP RUN.
+
+CALCULATE-SUBTOTAL.
+
+    COMPUTE WS-SUBTOTAL =
+        WS-PRICE * WS-QUANTITY.
+
+CALCULATE-TAX.
+
+    COMPUTE WS-TAX =
+        WS-SUBTOTAL * WS-TAX-RATE.
+
+CALCULATE-TOTAL.
+
+    ADD WS-SUBTOTAL TO WS-TAX
+        GIVING WS-TOTAL.
+
+DISPLAY-RESULT.
+
+    DISPLAY &quot;SUBTOTAL : &quot; WS-SUBTOTAL
+    DISPLAY &quot;TAX      : &quot; WS-TAX
+    DISPLAY &quot;TOTAL    : &quot; WS-TOTAL.</code></pre></div>
+<h4>プログラムの解析</h4>
+<ul><li><p>1. DATA DIVISIONを確認する</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">変数名</th><th scope="col">データの定義</th><th scope="col">初期値</th></tr></thead><tbody><tr><td>WS-PRICE</td><td>数字6桁</td><td>1200</td></tr><tr><td>WS-QUANTITY</td><td>数字3桁</td><td>3</td></tr><tr><td>WS-SUBTOTAL</td><td>数字9桁</td><td>0</td></tr><tr><td>WS-TAX-RATE</td><td>整数1桁・小数2桁</td><td>0.10</td></tr><tr><td>WS-TAX</td><td>数字9桁</td><td>0</td></tr><tr><td>WS-TOTAL</td><td>数字10桁</td><td>0</td></tr></tbody></table></div>
+<ul><li><p>2. PROCEDURE DIVISIONのメイン処理を確認する</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>PERFORM CALCULATE-SUBTOTAL
+PERFORM CALCULATE-TAX
+PERFORM CALCULATE-TOTAL
+PERFORM DISPLAY-RESULT</code></pre></div>
+<ul><li><p>小計算出</p><ul><li><p>消費税算出</p></li><li><p>合計金額算出</p></li><li><p>計算結果の出力</p></li><li><p>という順番で処理が実行される</p></li></ul></li><li><p>3. CALCULATE-SUBTOTALを確認する</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>COMPUTE WS-SUBTOTAL =
+    WS-PRICE * WS-QUANTITY.</code></pre></div>
+<ul><li><p>1200 × 3</p><ul><li><p>小計は3600円となる</p></li></ul></li><li><p>4. CALCULATE-TAXを確認する</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>COMPUTE WS-TAX =
+    WS-SUBTOTAL * WS-TAX-RATE.</code></pre></div>
+<ul><li><p>3600 × 0.10</p><ul><li><p>消費税は360円となる</p></li></ul></li><li><p>5. CALCULATE-TOTALを確認する</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>ADD WS-SUBTOTAL TO WS-TAX
+    GIVING WS-TOTAL.</code></pre></div>
+<ul><li><p>3600 + 360</p><ul><li><p>合計金額は3960円となる</p></li></ul></li><li><p>6. DISPLAY-RESULTを確認する</p></li></ul><div class="code-block"><div class="code-language">text</div><pre><code>SUBTOTAL : 000003600
+TAX      : 000000360
+TOTAL    : 0000003960</code></pre></div>
+<ul><li><p>PICで定義されている桁数に従って、先頭に0が補完されて出力される</p></li></ul>`,
+      },
+      {
+        Title: "COBOLのソースコードを解析する際の手順",
+        Html: `<h4>1. PROGRAM-IDを確認する</h4>
+<ul><li><p>まずはどのプログラムを解析しているのか確認する</p></li><li><p>設計書やJCLなどに記述されているプログラム名と照合する</p></li></ul><h4>2. ENVIRONMENT DIVISIONを確認する</h4>
+<ul><li><p>どのファイルを使用しているのか確認する</p></li><li><p>入出力ファイルの定義を確認する</p></li><li><p>FILE STATUSの定義を確認する</p></li></ul><h4>3. DATA DIVISIONを確認する</h4>
+<ul><li><p>どのような変数が定義されているのか確認する</p></li><li><p>PICやUSAGE、桁数を確認する</p></li><li><p>レコード構造を確認する</p></li><li><p>COPYによって取り込まれている定義を確認する</p></li><li><p>すべての変数の内容を最初に覚える必要はない</p></li><li><p>実際の処理を読みながら、使用されている変数の定義を確認していくと良い</p></li></ul><h4>4. PROCEDURE DIVISIONの開始部分を確認する</h4>
+<ul><li><p>どのような順番で処理が行われているのか確認する</p></li><li><p>PERFORMなどによる呼び出し先を整理する</p></li><li><p>例えば以下のような処理が存在するとする</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>PERFORM INITIAL-PROCESS
+PERFORM MAIN-PROCESS
+PERFORM FINAL-PROCESS</code></pre></div>
+<ul><li><p>大まかには以下のような構成となっている可能性がある</p><ul><li><p>初期処理</p></li><li><p>メイン処理</p></li><li><p>終了処理</p></li></ul></li><li><p>実際の処理内容については各段落などを確認すること</p></li></ul><h4>5. 入力データと出力データを確認する</h4>
+<ul><li><p>OPEN、READ、WRITEなどを検索する</p></li><li><p>どのファイルからデータを取得しているのか確認する</p></li><li><p>どのファイルへデータを出力しているのか確認する</p></li><li><p>入力と出力のレコード構造を確認する</p></li></ul><h4>6. 条件分岐を確認する</h4>
+<ul><li><p>IFやEVALUATEなどを確認する</p></li><li><p>どのような条件によって処理が分岐するのか整理する</p></li><li><p>異常データや特殊な値に対する処理なども確認する</p></li><li><p>例えば以下のような処理が存在する場合</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>IF WS-END-DATE = 99999999
+    MOVE SPACES TO OUT-END-DATE
+ELSE
+    MOVE WS-END-DATE TO OUT-END-DATE
+END-IF.</code></pre></div>
+<ul><li><p>99999999という特殊な値の場合に、出力項目へ空白を設定している</p></li><li><p>特殊な値が何を意味しているのかは、業務仕様などを確認する必要がある</p></li><li><p>コードだけを見て99999999が無期限を表しているなどと断定しないこと</p></li></ul><h4>7. 計算処理を確認する</h4>
+<ul><li><p>COMPUTE、ADD、SUBTRACT、MULTIPLY、DIVIDEなどを検索する</p></li><li><p>計算式を整理する</p></li><li><p>各変数の桁数を確認する</p></li><li><p>小数点以下の桁数を確認する</p></li><li><p>ROUNDEDの有無を確認する</p></li><li><p>ON SIZE ERRORの有無を確認する</p></li><li><p>金額計算などでは、最終的な計算式だけでなく中間処理の桁数についても確認する</p></li></ul><h4>8. 外部プログラムの呼び出しを確認する</h4>
+<ul><li><p>CALL文を検索する</p></li><li><p>呼び出しているプログラムを特定する</p></li><li><p>USINGによって渡しているデータ項目を確認する</p></li><li><p>呼び出し先によってデータが変更される可能性も考慮する</p></li></ul><h4>9. JCLや外部設定を確認する</h4>
+<ul><li><p>COBOL単体で処理が完結しているとは限らない</p></li><li><p>実行順序や入出力ファイルなどを確認する</p></li><li><p>前後に実行されるプログラムについても確認する</p></li></ul><h4>10. 解析結果をドキュメント化する</h4>
+<ul><li><p>プログラム名</p></li><li><p>処理概要</p></li><li><p>入力ファイル</p></li><li><p>出力ファイル</p></li><li><p>使用しているDB</p></li><li><p>呼び出しているプログラム</p></li><li><p>主な条件分岐</p></li><li><p>計算式</p></li><li><p>端数処理</p></li><li><p>エラー処理</p></li><li><p>特殊値の扱い</p></li><li><p>不明点</p></li><li><p>COBOLをC#やJavaなどへ移行する際には、単純にソースコードを変換することよりも、元の業務仕様を正確に把握することが重要となる</p></li></ul>`,
+      },
+      {
+        Title: "古いCOBOLのソースコードを読む際に注意すること",
+        Html: `<h4>1. 変数名だけでは意味が分からない場合がある</h4>
+<ul><li><p>例えば以下のような変数名</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WK-CD01 PIC X(6).
+01 WK-CD02 PIC X(6).
+01 WK-SU01 PIC 9(8).
+01 WK-FLG1 PIC X.</code></pre></div>
+<ul><li><p>変数名だけでは何を表しているのか判断できない場合がある</p></li><li><p>MOVEによる代入元や代入先、条件分岐などを確認して用途を調査する</p></li><li><p>コピーブックや設計書、ファイルレイアウトなども確認する</p></li></ul><h4>2. 特殊な値を使用している場合がある</h4>
+<ul><li><p>例えば以下のような値</p><ul><li><p>00000000</p></li><li><p>99999999</p></li><li><p>9999999</p></li><li><p>空白</p></li><li><p>LOW-VALUES</p></li><li><p>HIGH-VALUES</p></li></ul></li><li><p>日付が存在しないことや、未設定状態などを表現している場合がある</p></li><li><p>ただし、これらの値の意味はシステムによって異なる</p></li><li><p>業務仕様を確認せずに、すべてNULLなどへ変換しないこと</p></li></ul><h4>3. 変数の桁数によって処理結果が変化する</h4>
+<ul><li><p>例えば以下のような定義</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>01 WS-AMOUNT PIC 9(5).</code></pre></div>
+<ul><li><p>5桁の数字を保持するための定義</p></li><li><p>これを超える値を設定した場合、命令や設定によっては桁あふれや切り捨てなどが発生する</p></li><li><p>C#のdecimalなどに単純に置き換えると、元のCOBOLと異なる計算結果になる可能性がある</p></li></ul><h4>4. ソースコードの実行順序が分かりづらい場合がある</h4>
+<ul><li><p>PERFORM THRU</p></li><li><p>GO TO</p></li><li><p>段落間の順次実行</p></li><li><p>外部プログラムの呼び出し</p></li><li><p>これらの処理が複雑に組み合わされている場合、単純に上から読むだけでは実際の処理を把握できない</p></li></ul><h4>5. 設計書と実際の処理が一致しているとは限らない</h4>
+<ul><li><p>長年改修され続けているシステムでは、設計書が最新の状態になっていない場合がある</p></li><li><p>設計書には記載されていない特殊な処理が実装されている可能性もある</p></li><li><p>ソースコード、設計書、実際の処理結果などを照合すること</p></li><li><p>ソースコードに実装されている処理が、必ず正しい業務仕様であるとも限らない</p></li><li><p>既存の不具合や不要になった処理が残されている場合もある</p></li><li><p>移行する際には、既存の動作をそのまま再現するべきなのか、修正するべきなのかを関係者と確認する必要がある</p></li></ul><h4>6. COBOLから別の言語へ移行する際には結果を比較する</h4>
+<ul><li><p>同じ入力データを使用して、既存のCOBOLプログラムと移行先のプログラムを実行する</p></li><li><p>出力されたデータを比較する</p></li><li><p>主な確認事項</p><ul><li><p>出力件数</p></li><li><p>計算結果</p></li><li><p>金額の端数処理</p></li><li><p>日付の扱い</p></li><li><p>空白とNULLの扱い</p></li><li><p>先頭の0</p></li><li><p>文字コード</p></li><li><p>出力データの桁数</p></li><li><p>異常データに対する処理</p></li><li><p>処理結果の並び順</p></li><li><p>エラー時の終了コード</p></li></ul></li><li><p>プログラムが正常終了したからといって、既存システムと同じ処理結果になっているとは限らない</p></li></ul>`,
+      },
+      {
+        Title: "Linux上でCOBOLを実行してみよう",
+        Html: `<h4>GnuCOBOLとは</h4>
+<ul><li><p>LinuxやWindowsなどでCOBOLのプログラムをコンパイル・実行するためのオープンソースのソフトウェア</p></li><li><p>COBOLの学習などにも使用できる</p></li><li><p>以前はOpenCOBOLという名称で開発されていた</p></li><li><p>UbuntuやWSLなどに導入することで、自分のPC上でCOBOLのプログラムを実行できる</p></li></ul><h4>インストール方法</h4>
+<div class="code-block"><div class="code-language">bash</div><pre><code>sudo apt update
+sudo apt install gnucobol</code></pre></div>
+<ul><li><p>バージョンを確認する</p></li></ul><div class="code-block"><div class="code-language">bash</div><pre><code>cobc -V</code></pre></div>
+<ul><li><p>Ubuntuのバージョンやパッケージの提供状況によって、インストールされるGnuCOBOLのバージョンは異なる</p></li></ul><h4>ソースコードの作成</h4>
+<ul><li><p>sample.cobというファイルを作成する</p></li></ul><div class="code-block"><div class="code-language">cobol</div><pre><code>IDENTIFICATION DIVISION.
+PROGRAM-ID. SAMPLE.
+
+PROCEDURE DIVISION.
+    DISPLAY &quot;HELLO COBOL!&quot;
+    STOP RUN.</code></pre></div>
+<h4>コンパイルする</h4>
+<div class="code-block"><div class="code-language">bash</div><pre><code>cobc -x -free sample.cob -o sample</code></pre></div>
+<ul><li><p>各オプションの意味</p></li></ul><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">オプション</th><th scope="col">意味</th></tr></thead><tbody><tr><td>-x</td><td>実行可能ファイルを作成する</td></tr><tr><td>-free</td><td>自由形式のソースコードとして処理する</td></tr><tr><td>-o</td><td>出力ファイル名を指定する</td></tr></tbody></table></div>
+<ul><li><p>上記の例ではsampleという実行可能ファイルが作成される</p></li></ul><h4>実行する</h4>
+<div class="code-block"><div class="code-language">bash</div><pre><code>./sample</code></pre></div>
+<ul><li><p>実行結果</p></li></ul><div class="code-block"><div class="code-language">text</div><pre><code>HELLO COBOL!</code></pre></div>
+<ul><li><p>固定形式のCOBOLをコンパイルする場合</p></li></ul><div class="code-block"><div class="code-language">bash</div><pre><code>cobc -x -fixed sample.cob -o sample</code></pre></div>
+<ul><li><p>使用するソースコードの形式に合わせて指定すること</p></li><li><p>注意点</p><ul><li><p>GnuCOBOLで動作することと、IBM Enterprise COBOLなどで同じ動作をすることは別の話</p></li><li><p>COBOLにも処理系ごとの拡張機能や仕様の違いが存在する</p></li><li><p>実際の業務システムの解析や移行時には、対象となるコンパイラの仕様を確認すること</p></li></ul></li></ul>`,
+      },
+      {
+        Title: "COBOLの基本命令早見表",
+        Html: `<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">COBOL</th><th scope="col">主な意味</th><th scope="col">C#などでのイメージ</th></tr></thead><tbody><tr><td>MOVE</td><td>データの代入・転送</td><td>=</td></tr><tr><td>DISPLAY</td><td>データの出力</td><td>Console.WriteLine</td></tr><tr><td>ACCEPT</td><td>データの入力・取得</td><td>Console.ReadLineなど</td></tr><tr><td>INITIALIZE</td><td>データの初期化</td><td>初期化処理</td></tr><tr><td>ADD</td><td>加算</td><td>+</td></tr><tr><td>SUBTRACT</td><td>減算</td><td>-</td></tr><tr><td>MULTIPLY</td><td>乗算</td><td>*</td></tr><tr><td>DIVIDE</td><td>除算</td><td>/</td></tr><tr><td>COMPUTE</td><td>数式による計算</td><td>計算式</td></tr><tr><td>IF</td><td>条件分岐</td><td>if</td></tr><tr><td>ELSE</td><td>条件分岐</td><td>else</td></tr><tr><td>END-IF</td><td>IF文の終了</td><td>}</td></tr><tr><td>EVALUATE</td><td>複数条件による分岐</td><td>switchなど</td></tr><tr><td>WHEN</td><td>分岐条件</td><td>caseなど</td></tr><tr><td>WHEN OTHER</td><td>その他の条件</td><td>defaultなど</td></tr><tr><td>PERFORM</td><td>処理の実行・繰り返し</td><td>メソッド呼び出し・ループなど</td></tr><tr><td>PERFORM TIMES</td><td>指定回数の繰り返し</td><td>for</td></tr><tr><td>PERFORM UNTIL</td><td>条件による繰り返し</td><td>whileなど</td></tr><tr><td>PERFORM VARYING</td><td>変数を変化させながら繰り返す</td><td>for</td></tr><tr><td>GO TO</td><td>指定した処理への移動</td><td>goto</td></tr><tr><td>CALL</td><td>別のプログラムの呼び出し</td><td>外部処理の呼び出し</td></tr><tr><td>COPY</td><td>外部のソース定義を取り込む</td><td>ソースコードの展開</td></tr><tr><td>PIC</td><td>データの種類・桁数などの定義</td><td>型定義など</td></tr><tr><td>VALUE</td><td>初期値などの指定</td><td>初期値の代入</td></tr><tr><td>OCCURS</td><td>繰り返しデータの定義</td><td>配列</td></tr><tr><td>REDEFINES</td><td>同じ記憶領域の別定義</td><td>メモリ領域の共有</td></tr><tr><td>FILLER</td><td>直接参照しないデータ領域など</td><td>パディングなど</td></tr><tr><td>OPEN</td><td>ファイルを開く</td><td>Streamなどの生成</td></tr><tr><td>READ</td><td>レコードの読み取り</td><td>Read</td></tr><tr><td>WRITE</td><td>レコードの書き込み</td><td>Write</td></tr><tr><td>CLOSE</td><td>ファイルを閉じる</td><td>Close・Dispose</td></tr><tr><td>STOP RUN</td><td>実行単位全体の終了</td><td>プログラム終了</td></tr><tr><td>GOBACK</td><td>呼び出し元への復帰など</td><td>returnに近い動作</td></tr></tbody></table></div>
+<ul><li><p>C#との対応関係は理解するための大まかなイメージ</p></li><li><p>内部的な動作やデータの管理方法まで一致しているわけではない</p></li></ul>`,
+      },
+      {
+        Title: "結局のところ、COBOLは難しいのか",
+        Html: `<ul><li><p>基本的な命令自体はそれほど難しくない（恵島は書けないが）</p></li><li><p>英語の文章に近い形式で記述されているため、処理の意味を理解しやすい部分もある</p></li><li><p>保守でしか触る機会はないと思うが、知っていて損は無いかと思う</p></li></ul>`,
+      },
+      {
+        Title: "参考サイト",
+        Html: `<ul><li><p><a href="https://qiita.com/FPC_COMMUNITY/items/4e4fbbdb70e6b79b5729" target="_blank" rel="noopener noreferrer">https://qiita.com/FPC_COMMUNITY/items/4e4fbbdb70e6b79b5729</a></p></li><li><p><a href="https://qiita.com/Horiiii/items/402c399020827544c235" target="_blank" rel="noopener noreferrer">https://qiita.com/Horiiii/items/402c399020827544c235</a></p></li><li><p><a href="https://www.choge-blog.com/programming/cobol-basic/" target="_blank" rel="noopener noreferrer">https://www.choge-blog.com/programming/cobol-basic/</a></p></li><li><p><a href="https://zenn.dev/charlesshiro/articles/7ed1f8e17b36c5" target="_blank" rel="noopener noreferrer">https://zenn.dev/charlesshiro/articles/7ed1f8e17b36c5</a></p></li></ul>`,
+      },
+    ],
+  },
   {
     Id: "note-1",
     Title: "再起動すれば直るぞオジサン「再起動すれば直るぞ」",
@@ -4933,7 +5532,7 @@ app.Use(async (context, next) =&gt;
 </li></ul>`,
       },
       {
-        Title: "9. yes",
+        Title: "6. yes",
         Html: `<ul>
 <li><p>指定した文字列を繰り返し出力するコマンド</p>
 </li>
