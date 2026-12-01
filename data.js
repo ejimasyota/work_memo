@@ -610,6 +610,2671 @@ PROCEDURE DIVISION.
     ],
   },
   {
+    Id: "note-csharp-basics",
+    Title: "C#の基本について",
+    CategoryId: "language",
+    IntroHtml: ``,
+    Sections: [
+      {
+        Title: "C#とは",
+        Html: `<ul><li><p>C#とは</p><ul><li><p>シーシャープと読む</p></li><li><p>Microsoftによって開発されたプログラミング言語</p></li><li><p>2000年に発表され、2002年に.NET Frameworkとともに最初の正式版が公開された</p></li><li><p>JavaやC++などと似た文法を持つ</p></li><li><p>オブジェクト指向プログラミングに対応している</p></li><li><p>静的型付け言語であり、コンパイル時にデータ型の不一致などを検出できる</p></li><li><p>現在の.NETを使用することで、WindowsだけでなくLinuxやmacOSでも動作するアプリケーションを開発できる</p></li></ul>
+</li><li><p>主な用途</p><ul><li><p>業務システムの開発</p></li><li><p>Webアプリケーションの開発</p></li><li><p>Web APIの開発</p></li><li><p>Windows向けデスクトップアプリケーションの開発</p></li><li><p>バッチ処理</p></li><li><p>ゲーム開発（Unityなど）</p></li><li><p>スマートフォン向けアプリケーションの開発</p></li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "C#と.NETの違い",
+        Html: `<ul><li><p>C#</p><ul><li><p>プログラミング言語</p></li></ul>
+</li><li><p>.NET</p><ul><li><p>C#などを使用してアプリケーションを開発・実行するためのプラットフォーム</p></li></ul>
+</li><li><p>CLR（Common Language Runtime）</p><ul><li><p>.NETにおけるプログラムの実行環境</p></li><li><p>メモリ管理や例外処理、ガベージコレクションなどの機能を提供する</p></li></ul>
+</li><li><p>ASP.NET Core</p><ul><li><p>.NETを使用したWebアプリケーションやWeb APIの開発用フレームワーク</p></li></ul>
+</li><li><p>NuGet</p><ul><li><p>.NET開発で使用されるパッケージ管理の仕組み</p></li></ul>
+</li><li><p>C#と.NETは同じものではない</p></li><li><p>VB.NETやF#なども.NET上で動作する</p></li></ul>`,
+      },
+      {
+        Title: ".NET Frameworkと.NET Core、現在の.NETについて",
+        Html: `<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">名称</th><th scope="col">主な特徴</th></tr></thead><tbody><tr><td>.NET Framework</td><td>従来のWindows向け.NET実行環境</td></tr><tr><td>.NET Core</td><td>クロスプラットフォームに対応するために開発された.NET</td></tr><tr><td>.NET</td><td>.NET Coreの後継となる現在の.NET</td></tr><tr><td>Mono</td><td>.NET互換の実行環境として開発された実装</td></tr></tbody></table></div>
+<ul><li><p>.NET Core 3.1の後継として.NET 5が公開された</p></li><li><p>.NET 5以降では、基本的に.NET Coreではなく.NETという名称が使用されている</p></li><li><p>古い業務システムでは.NET Frameworkを使用している場合も多い</p></li><li><p>.NET Framework向けに開発されたアプリケーションを、そのまま現在の.NETへ移行できるとは限らない</p></li><li><p>使用しているライブラリやWindows固有の機能なども確認する必要がある</p></li></ul>`,
+      },
+      {
+        Title: "C#のプログラムはどのように実行されるの？",
+        Html: `<ul><li><p>一般的な.NETアプリケーションでは、以下のような流れで処理が行われる</p><ul><li><p>1. C#でソースコードを記述する</p></li><li><p>2. コンパイラによってCILという中間言語などへ変換される</p></li><li><p>3. DLLや実行可能ファイルなどが生成される</p></li><li><p>4. .NETの実行環境によってプログラムが読み込まれる</p></li><li><p>5. JITコンパイラなどによってCPUが実行できる機械語へ変換される</p></li><li><p>6. プログラムが実行される</p></li></ul>
+</li><li><p>CILとは</p><ul><li><p>Common Intermediate Languageの略称</p></li><li><p>ILやMSILと呼ばれることもある</p></li></ul>
+</li><li><p>JITコンパイルとは</p><ul><li><p>Just-In-Time Compilationの略称</p></li><li><p>プログラムの実行時に中間言語を機械語へ変換する仕組み</p></li></ul>
+</li><li><p>AOTコンパイルとは</p><ul><li><p>Ahead-Of-Time Compilationの略称</p></li><li><p>プログラムの実行前に機械語への変換を行う方式</p></li><li><p>.NETにもNative AOTなどの仕組みが存在する</p></li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "C#の基本的な文法",
+        Html: `<h4>Ejima The World</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>using System;
+
+namespace Sample
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine(&quot;Ejima The World!&quot;);
+        }
+    }
+}</code></pre></div>
+<ul><li><p>using</p><ul><li><p>名前空間内の型などを簡潔に参照するために使用する</p></li></ul>
+</li><li><p>namespace</p><ul><li><p>クラスなどの名前を分類・管理するための仕組み</p></li></ul>
+</li><li><p>class</p><ul><li><p>クラスを定義する</p></li></ul>
+</li><li><p>Main</p><ul><li><p>プログラムの実行開始地点となるメソッド</p></li></ul>
+</li><li><p>Console.WriteLine</p><ul><li><p>コンソールに文字列などを出力する</p></li></ul>
+</li><li><p>C# 9以降ではトップレベルステートメントという仕組みを使用できる</p><div class="code-block"><div class="code-language">csharp</div><pre><code>Console.WriteLine(&quot;Ejima The World!&quot;);</code></pre></div>
+</li><li><p>古いC#のプログラムではMainメソッドなどが明示的に記述されていることが多い</p></li></ul>
+<h4>変数の定義</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>int age = 23;
+string name = &quot;Ejima&quot;;
+bool isActive = true;
+decimal price = 1000.50m;</code></pre></div>
+<ul><li><p>基本的にはデータ型、変数名、初期値などを指定する</p></li></ul>
+<h4>主なデータ型</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">データ型</th><th scope="col">主な用途</th></tr></thead><tbody><tr><td>byte</td><td>8bitの符号なし整数</td></tr><tr><td>short</td><td>16bitの符号付き整数</td></tr><tr><td>int</td><td>32bitの符号付き整数</td></tr><tr><td>long</td><td>64bitの符号付き整数</td></tr><tr><td>float</td><td>単精度浮動小数点数</td></tr><tr><td>double</td><td>倍精度浮動小数点数</td></tr><tr><td>decimal</td><td>10進数を扱う数値型</td></tr><tr><td>bool</td><td>true・false</td></tr><tr><td>char</td><td>UTF-16のコード単位1つ</td></tr><tr><td>string</td><td>文字列</td></tr><tr><td>object</td><td>あらゆる型の基底となる型</td></tr><tr><td>DateTime</td><td>日付・時刻</td></tr><tr><td>Guid</td><td>GUIDによる識別子</td></tr></tbody></table></div>
+<ul><li><p>金額などの計算ではdecimalを使用することが多い</p></li><li><p>floatやdoubleでは、10進数の小数を正確に表現できない場合がある</p></li><li><p>decimalであっても桁数や精度には上限があるため、端数処理などは別途考慮する必要がある</p></li></ul>
+<h4>varとは</h4>
+<ul><li><p>コンパイラによって変数のデータ型を推論するためのキーワード</p><div class="code-block"><div class="code-language">csharp</div><pre><code>var name = &quot;Ejima&quot;;
+var age = 42;</code></pre></div>
+</li><li><p>上記ではnameはstring型、ageはint型となる</p></li><li><p>varを使用したからといって、後から異なる型の値を自由に代入できるわけではない</p><div class="code-block"><div class="code-language">csharp</div><pre><code>var age = 42;
+
+// コンパイルエラー
+age = &quot;42&quot;;</code></pre></div>
+</li><li><p>JavaScriptなどの動的型付けとは異なる</p></li></ul>
+<h4>constとreadonlyの違い</h4>
+<ul><li><p>const</p><ul><li><p>コンパイル時に値が確定する定数を定義する</p></li></ul>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>const decimal TaxRate = 0.10m;</code></pre></div>
+</li><li><p>readonly</p><ul><li><p>宣言時やコンストラクタなどで値を設定できるフィールド</p></li><li><p>それ以降の再代入を制限する</p></li></ul>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>private readonly string _connectionString;
+
+public Sample(string connectionString)
+{
+    _connectionString = connectionString;
+}</code></pre></div>
+</li><li><p>readonlyの参照型フィールドについては、参照先のオブジェクトの内容まで変更不可能になるとは限らない</p></li></ul>`,
+      },
+      {
+        Title: "値型と参照型について",
+        Html: `<ul><li><p>C#の型は大きく値型と参照型に分類される</p></li><li><p>値型</p><ul><li><p>変数の代入などによって値がコピーされる</p></li><li><p>int</p></li><li><p>decimal</p></li><li><p>bool</p></li><li><p>struct</p></li><li><p>enum</p></li><li><p>など</p></li></ul>
+</li><li><p>参照型</p><ul><li><p>変数はオブジェクトへの参照を保持する</p></li><li><p>class</p></li><li><p>string</p></li><li><p>配列</p></li><li><p>List</p></li><li><p>など</p></li></ul>
+</li></ul>
+<h4>値型の例</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>int a = 10;
+int b = a;
+
+b = 20;
+
+Console.WriteLine(a); // 10</code></pre></div>
+<ul><li><p>bの値を変更してもaの値は変化しない</p></li></ul>
+<h4>参照型の例</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>var a = new List&lt;int&gt; { 1, 2, 3 };
+var b = a;
+
+b.Add(4);
+
+Console.WriteLine(a.Count); // 4</code></pre></div>
+<ul><li><p>aとbは同じListオブジェクトを参照している</p></li><li><p>bを通じてオブジェクトを変更すると、aから参照した場合にも変更が確認できる</p></li><li><p>値型は必ずスタック、参照型は必ずヒープに存在するという説明は正確ではない</p></li><li><p>実際の格納場所は変数の使用方法や実行環境などによって異なる</p></li></ul>`,
+      },
+      {
+        Title: "nullについて",
+        Html: `<ul><li><p>nullとは</p><ul><li><p>参照先となるオブジェクトなどが存在しない状態を表す</p></li><li><p>0や空文字とは異なる</p></li></ul>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>string? name = null;</code></pre></div>
+</li><li><p>値型でもNullable型を使用することでnullを保持できる</p><div class="code-block"><div class="code-language">csharp</div><pre><code>int? age = null;
+DateTime? endDate = null;</code></pre></div>
+</li></ul>
+<h4>null条件演算子</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>string? name = customer?.Name;</code></pre></div>
+<ul><li><p>customerがnullの場合はnullを返す</p></li><li><p>customerがnullではない場合はNameを取得する</p></li></ul>
+<h4>null合体演算子</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>string name = customerName ?? &quot;未設定&quot;;</code></pre></div>
+<ul><li><p>customerNameがnullである場合は「未設定」を使用する</p></li></ul>
+<h4>null許容参照型について</h4>
+<ul><li><p>C#ではnull許容参照型という仕組みが存在する</p></li><li><p>nullとなる可能性のある参照型などについて、コンパイラによる警告を受けることができる</p><div class="code-block"><div class="code-language">csharp</div><pre><code>string name = &quot;Ejima&quot;;
+string? optionalName = null;</code></pre></div>
+</li><li><p>CS8602</p><ul><li><p>null参照の可能性があるオブジェクトを参照している場合などに発生する警告</p></li></ul>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>var column = dt.Columns[&quot;開始年月日判定&quot;];
+
+if (column is not null)
+{
+    column.ReadOnly = true;
+}</code></pre></div>
+</li><li><p>nullチェックを行ってからアクセスする</p></li><li><p>注意点</p><ul><li><p>null許容参照型は主にコンパイル時の解析を行う仕組み</p></li><li><p>実行時にnullが絶対に発生しなくなるわけではない</p></li><li><p>!を使用して警告を抑制しても、実際のnullチェックが行われるわけではない</p></li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "条件分岐",
+        Html: `<h4>if文</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>if (score &gt;= 80)
+{
+    Console.WriteLine(&quot;A&quot;);
+}
+else if (score &gt;= 60)
+{
+    Console.WriteLine(&quot;B&quot;);
+}
+else
+{
+    Console.WriteLine(&quot;C&quot;);
+}</code></pre></div>
+<h4>switch文</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>switch (status)
+{
+    case 1:
+        Console.WriteLine(&quot;有効&quot;);
+        break;
+
+    case 2:
+        Console.WriteLine(&quot;無効&quot;);
+        break;
+
+    default:
+        Console.WriteLine(&quot;不明&quot;);
+        break;
+}</code></pre></div>
+<h4>switch式</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>string statusName = status switch
+{
+    1 =&gt; &quot;有効&quot;,
+    2 =&gt; &quot;無効&quot;,
+    _ =&gt; &quot;不明&quot;
+};</code></pre></div>
+<ul><li><p>古いC#では使用できない構文も存在する</p></li><li><p>既存プロジェクトの言語バージョンを確認すること</p></li></ul>
+<h4>三項演算子</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>string result = isActive ? &quot;有効&quot; : &quot;無効&quot;;</code></pre></div>
+<ul><li><p>条件式がtrueの場合は左側、falseの場合は右側の値を使用する</p></li></ul>`,
+      },
+      {
+        Title: "繰り返し処理",
+        Html: `<h4>for文</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>for (int i = 0; i &lt; 10; i++)
+{
+    Console.WriteLine(i);
+}</code></pre></div>
+<h4>foreach文</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>foreach (var customer in customers)
+{
+    Console.WriteLine(customer.Name);
+}</code></pre></div>
+<ul><li><p>配列やListなどの要素を順番に処理する場合に使用する</p></li></ul>
+<h4>while文</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>int count = 0;
+
+while (count &lt; 10)
+{
+    count++;
+}</code></pre></div>
+<h4>do-while文</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>do
+{
+    count++;
+}
+while (count &lt; 10);</code></pre></div>
+<ul><li><p>while文とは異なり、最初の処理が最低1回は実行される</p></li></ul>
+<h4>breakとcontinue</h4>
+<ul><li><p>break</p><ul><li><p>繰り返し処理などを終了する</p></li></ul>
+</li><li><p>continue</p><ul><li><p>現在の繰り返し処理の残りをスキップし、次の処理へ進む</p></li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "配列・コレクションについて",
+        Html: `<h4>配列</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>int[] numbers = { 10, 20, 30 };
+
+Console.WriteLine(numbers[0]);</code></pre></div>
+<ul><li><p>配列の添字は0から始まる</p></li><li><p>配列を作成した後に要素数を直接変更することはできない</p></li></ul>
+<h4>List</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>var names = new List&lt;string&gt;();
+
+names.Add(&quot;Ejima&quot;);
+names.Add(&quot;Ejiko&quot;);
+names.Remove(&quot;Ejima&quot;);</code></pre></div>
+<ul><li><p>要素を動的に追加・削除できるコレクション</p></li></ul>
+<h4>Dictionary</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>var departments = new Dictionary&lt;int, string&gt;
+{
+    { 1, &quot;営業部&quot; },
+    { 2, &quot;開発部&quot; }
+};
+
+Console.WriteLine(departments[2]);</code></pre></div>
+<ul><li><p>キーと値の組み合わせでデータを管理する</p></li><li><p>同一のキーを重複して登録することはできない</p></li></ul>
+<h4>主なコレクション</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">コレクション</th><th scope="col">主な特徴</th></tr></thead><tbody><tr><td>Array</td><td>要素数が固定された配列</td></tr><tr><td>List&lt;T&gt;</td><td>要素を追加・削除できる</td></tr><tr><td>Dictionary&lt;TKey, TValue&gt;</td><td>キーと値でデータを管理する</td></tr><tr><td>HashSet&lt;T&gt;</td><td>重複しない要素を管理する</td></tr><tr><td>Queue&lt;T&gt;</td><td>先入れ先出し（FIFO）</td></tr><tr><td>Stack&lt;T&gt;</td><td>後入れ先出し（LIFO）</td></tr></tbody></table></div>`,
+      },
+      {
+        Title: "メソッドについて",
+        Html: `<ul><li><p>特定の処理をまとめ、呼び出せるようにしたもの</p><div class="code-block"><div class="code-language">csharp</div><pre><code>public decimal CalculateTotal(
+    decimal price,
+    int quantity
+)
+{
+    return price * quantity;
+}</code></pre></div>
+</li><li><p>public</p><ul><li><p>アクセス修飾子</p></li></ul>
+</li><li><p>decimal</p><ul><li><p>戻り値の型</p></li></ul>
+</li><li><p>CalculateTotal</p><ul><li><p>メソッド名</p></li></ul>
+</li><li><p>price・quantity</p><ul><li><p>引数</p></li></ul>
+</li><li><p>return</p><ul><li><p>処理結果を呼び出し元へ返す</p></li></ul>
+</li><li><p>戻り値が存在しない場合はvoidを使用する</p><div class="code-block"><div class="code-language">csharp</div><pre><code>public void WriteLog(string message)
+{
+    Console.WriteLine(message);
+}</code></pre></div>
+</li></ul>
+<h4>ref・out・inについて</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">キーワード</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>ref</td><td>引数を参照渡しし、呼び出し元の変数を変更できる</td></tr><tr><td>out</td><td>呼び出し先で値を設定し、呼び出し元へ渡す</td></tr><tr><td>in</td><td>読み取り専用の参照渡しを行う</td></tr></tbody></table></div>
+<ul><li><p>outの使用例</p><div class="code-block"><div class="code-language">csharp</div><pre><code>if (int.TryParse(&quot;100&quot;, out int number))
+{
+    Console.WriteLine(number);
+}</code></pre></div>
+</li><li><p>文字列からint型への変換に成功した場合はtrueを返す</p></li><li><p>変換結果はnumberに格納される</p></li></ul>`,
+      },
+      {
+        Title: "クラスについて",
+        Html: `<ul><li><p>データと、そのデータに対する処理などをまとめて定義する仕組み</p><div class="code-block"><div class="code-language">csharp</div><pre><code>public class Customer
+{
+    public int CustomerId { get; set; }
+
+    public string Name { get; set; } = &quot;&quot;;
+
+    public void Display()
+    {
+        Console.WriteLine(Name);
+    }
+}</code></pre></div>
+</li><li><p>クラスからオブジェクトを生成する</p><div class="code-block"><div class="code-language">csharp</div><pre><code>var customer = new Customer
+{
+    CustomerId = 1,
+    Name = &quot;Ejiko&quot;
+};
+
+customer.Display();</code></pre></div>
+</li><li><p>クラスから生成されたオブジェクトをインスタンスと呼ぶことがある</p></li></ul>
+<h4>フィールドとプロパティの違い</h4>
+<ul><li><p>フィールド</p><ul><li><p>クラスなどが保持する変数</p></li></ul>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>private string _name = &quot;&quot;;</code></pre></div>
+</li><li><p>プロパティ</p><ul><li><p>値の取得や設定を行うためのメンバー</p></li><li><p>getやsetによって処理を定義できる</p></li></ul>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>public string Name
+{
+    get
+    {
+        return _name;
+    }
+    set
+    {
+        _name = value;
+    }
+}</code></pre></div>
+</li><li><p>自動実装プロパティ</p><div class="code-block"><div class="code-language">csharp</div><pre><code>public string Name { get; set; } = &quot;&quot;;</code></pre></div>
+</li><li><p>コンパイラによって値を保持するためのフィールドなどが生成される</p></li></ul>
+<h4>コンストラクタとは</h4>
+<ul><li><p>インスタンスを生成する際に実行される処理</p><div class="code-block"><div class="code-language">csharp</div><pre><code>public class Customer
+{
+    public string Name { get; }
+
+    public Customer(string name)
+    {
+        Name = name;
+    }
+}</code></pre></div>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>var customer = new Customer(&quot;Ejiko&quot;);</code></pre></div>
+</li></ul>
+<h4>アクセス修飾子</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">修飾子</th><th scope="col">主なアクセス範囲</th></tr></thead><tbody><tr><td>public</td><td>外部からアクセスできる</td></tr><tr><td>private</td><td>宣言した型の内部</td></tr><tr><td>protected</td><td>宣言した型と派生型</td></tr><tr><td>internal</td><td>同一アセンブリ内</td></tr><tr><td>protected internal</td><td>同一アセンブリ内、または派生型</td></tr><tr><td>private protected</td><td>同一アセンブリ内の派生型など</td></tr></tbody></table></div>
+<ul><li><p>必要のないメンバーまでpublicにしないこと</p></li><li><p>外部からのアクセスを適切に制限することで、意図しない変更などを防ぎやすくなる</p></li></ul>
+<h4>staticとは</h4>
+<ul><li><p>インスタンスではなく型そのものに所属するメンバーなどを定義するためのキーワード</p><div class="code-block"><div class="code-language">csharp</div><pre><code>public static decimal CalculateTax(decimal price)
+{
+    return price * 0.10m;
+}</code></pre></div>
+</li><li><p>staticメソッドはインスタンスを生成せずに呼び出せる</p></li><li><p>注意点</p><ul><li><p>staticフィールドにユーザーごとの情報を保持すると、複数のリクエストなどで情報が共有される可能性がある</p></li><li><p>Webアプリケーションでは特に注意すること</p></li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "オブジェクト指向について",
+        Html: `<h4>継承</h4>
+<ul><li><p>既存のクラスの機能などを引き継いだクラスを定義する仕組み</p><div class="code-block"><div class="code-language">csharp</div><pre><code>public class Animal
+{
+    public virtual void Speak()
+    {
+        Console.WriteLine(&quot;...&quot;);
+    }
+}
+
+public class Dog : Animal
+{
+    public override void Speak()
+    {
+        Console.WriteLine(&quot;ワン&quot;);
+    }
+}</code></pre></div>
+</li><li><p>virtual</p><ul><li><p>派生クラスで処理を上書きできるようにする</p></li></ul>
+</li><li><p>override</p><ul><li><p>基底クラスの処理を上書きする</p></li></ul>
+</li></ul>
+<h4>インターフェース</h4>
+<ul><li><p>クラスなどが提供するべき機能を定義する仕組み</p><div class="code-block"><div class="code-language">csharp</div><pre><code>public interface ICustomerService
+{
+    Customer GetCustomer(int customerId);
+}</code></pre></div>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>public class CustomerService : ICustomerService
+{
+    public Customer GetCustomer(int customerId)
+    {
+        return new Customer
+        {
+            CustomerId = customerId
+        };
+    }
+}</code></pre></div>
+</li><li><p>実装の切り替えやテストなどに利用される</p></li><li><p>ASP.NET Coreの依存性注入などでも頻繁に使用される</p></li></ul>
+<h4>abstractとは</h4>
+<ul><li><p>直接インスタンス化できないクラスや、派生クラスに実装を要求するメンバーなどを定義する</p><div class="code-block"><div class="code-language">csharp</div><pre><code>public abstract class Animal
+{
+    public abstract void Speak();
+}</code></pre></div>
+</li></ul>
+<h4>オーバーロードとオーバーライド</h4>
+<ul><li><p>オーバーロード</p><ul><li><p>同じ名前で引数などが異なるメソッドを定義すること</p></li></ul>
+</li><li><p>オーバーライド</p><ul><li><p>継承元の仮想メソッドなどの処理を派生クラスで上書きすること</p></li></ul>
+</li><li><p>名前を決めるときに何も思わなかったのかという感じだが、全く別の仕組み</p></li></ul>`,
+      },
+      {
+        Title: "LINQとは",
+        Html: `<ul><li><p>Language Integrated Queryの略称</p></li><li><p>配列やList、データベースなどに対する検索・抽出・集計処理などを記述するための仕組み</p><div class="code-block"><div class="code-language">csharp</div><pre><code>var activeCustomers = customers
+    .Where(x =&gt; x.IsActive)
+    .OrderBy(x =&gt; x.CustomerId)
+    .ToList();</code></pre></div>
+</li><li><p>有効な顧客のみを抽出する</p></li><li><p>CustomerId順に並び替える</p></li><li><p>Listとして取得する</p></li></ul>
+<h4>主なLINQのメソッド</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">メソッド</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>Where</td><td>条件に一致するデータを抽出する</td></tr><tr><td>Select</td><td>データを別の形式などへ変換する</td></tr><tr><td>OrderBy</td><td>昇順に並び替える</td></tr><tr><td>OrderByDescending</td><td>降順に並び替える</td></tr><tr><td>First</td><td>最初の要素を取得する</td></tr><tr><td>FirstOrDefault</td><td>最初の要素、または既定値を取得する</td></tr><tr><td>Single</td><td>条件に合う要素が1件であることを要求する</td></tr><tr><td>Any</td><td>条件に一致する要素などが存在するか確認する</td></tr><tr><td>All</td><td>すべての要素が条件を満たすか確認する</td></tr><tr><td>Count</td><td>件数を取得する</td></tr><tr><td>Sum</td><td>合計値を取得する</td></tr><tr><td>GroupBy</td><td>データをグループ化する</td></tr><tr><td>Distinct</td><td>重複を除外する</td></tr><tr><td>ToList</td><td>Listへ変換する</td></tr></tbody></table></div>
+<ul><li><p>FirstOrDefaultの戻り値は、必ずnullになるというわけではない</p></li><li><p>int型の場合などは、要素が存在しない際に0が返ることもある</p></li></ul>
+<h4>ラムダ式とは</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>x =&gt; x.IsActive</code></pre></div>
+<ul><li><p>引数xを受け取り、x.IsActiveを返す処理を表している</p></li></ul>
+<h4>遅延実行について</h4>
+<ul><li><p>LINQのWhereなどは、定義した時点では実際の検索が行われない場合がある</p><div class="code-block"><div class="code-language">csharp</div><pre><code>var query = customers.Where(x =&gt; x.IsActive);
+
+var result = query.ToList();</code></pre></div>
+</li><li><p>ToListなどによって列挙が行われる際に処理が実行される</p></li><li><p>Entity Framework Coreなどを使用している場合、列挙時にSQLが実行されることもある</p></li><li><p>同じクエリを複数回列挙することで、処理やDBアクセスが繰り返される場合があるので注意</p></li></ul>`,
+      },
+      {
+        Title: "例外処理",
+        Html: `<div class="code-block"><div class="code-language">csharp</div><pre><code>try
+{
+    int number = int.Parse(&quot;ABC&quot;);
+}
+catch (FormatException ex)
+{
+    Console.WriteLine(ex.Message);
+}
+finally
+{
+    Console.WriteLine(&quot;終了&quot;);
+}</code></pre></div>
+<ul><li><p>try</p><ul><li><p>例外が発生する可能性のある処理</p></li></ul>
+</li><li><p>catch</p><ul><li><p>例外が発生した際の処理</p></li></ul>
+</li><li><p>finally</p><ul><li><p>通常の終了や例外による終了時などに行う後処理</p></li></ul>
+</li></ul>
+<h4>例外を再送出する場合</h4>
+<div class="code-block"><div class="code-language">csharp</div><pre><code>catch (Exception ex)
+{
+    logger.LogError(ex, &quot;エラーが発生しました。&quot;);
+
+    throw;
+}</code></pre></div>
+<ul><li><p>throw;を使用すると、元の例外のスタックトレースを維持して再送出できる</p></li><li><p>throw ex;では元のスタックトレースが失われる場合があるため注意</p></li></ul>`,
+      },
+      {
+        Title: "usingとIDisposableについて",
+        Html: `<ul><li><p>DB接続やファイルなどのリソースを適切に解放するために使用される仕組み</p><div class="code-block"><div class="code-language">csharp</div><pre><code>using var connection =
+    new SqlConnection(connectionString);
+
+connection.Open();</code></pre></div>
+</li><li><p>usingによって、スコープを抜ける際などにDisposeが呼び出される</p></li><li><p>例外が発生した場合でもリソースを解放しやすくなる</p></li><li><p>古い記述形式</p><div class="code-block"><div class="code-language">csharp</div><pre><code>using (var connection =
+    new SqlConnection(connectionString))
+{
+    connection.Open();
+}</code></pre></div>
+</li><li><p>名前空間を指定するusingと、リソース管理に使用するusingは用途が異なる</p></li></ul>`,
+      },
+      {
+        Title: "async・awaitについて",
+        Html: `<ul><li><p>非同期処理を記述するためのキーワード</p></li><li><p>DBアクセスや外部API通信など、処理の完了を待つ必要がある場合に使用される</p><div class="code-block"><div class="code-language">csharp</div><pre><code>public async Task&lt;string&gt; GetDataAsync()
+{
+    string result =
+        await httpClient.GetStringAsync(apiUrl);
+
+    return result;
+}</code></pre></div>
+</li><li><p>async</p><ul><li><p>awaitなどを使用する非同期メソッドを定義する</p></li></ul>
+</li><li><p>await</p><ul><li><p>非同期処理の完了を待つ</p></li></ul>
+</li><li><p>Task</p><ul><li><p>非同期処理などの完了を表す型</p></li></ul>
+</li><li><p>Task&lt;T&gt;</p><ul><li><p>処理結果を持つTask</p></li></ul>
+</li><li><p>asyncを付けただけで、処理が別スレッドで実行されるわけではない</p></li><li><p>非同期処理と並列処理は異なる概念</p></li><li><p>.Resultや.Wait()を使用して同期的に完了を待つと、実行環境によってはデッドロックやスレッド不足などの原因となる場合がある</p></li></ul>`,
+      },
+      {
+        Title: "ファイル操作",
+        Html: `<div class="code-block"><div class="code-language">csharp</div><pre><code>File.WriteAllText(
+    &quot;sample.txt&quot;,
+    &quot;Hello C#&quot;
+);
+
+string content =
+    File.ReadAllText(&quot;sample.txt&quot;);</code></pre></div>
+<ul><li><p>Fileクラスなどを使用してファイルを操作できる</p></li><li><p>大量のデータを扱う場合は、ファイル全体を一度に読み込まずにStreamReaderなどを使用することも検討する</p><div class="code-block"><div class="code-language">csharp</div><pre><code>using var reader = new StreamReader(&quot;sample.txt&quot;);
+
+while (reader.ReadLine() is string line)
+{
+    Console.WriteLine(line);
+}</code></pre></div>
+</li></ul>`,
+      },
+      {
+        Title: "C#からDBへ接続する",
+        Html: `<ul><li><p>C#ではADO.NETやEntity Framework Core、Dapperなどを使用してDBを操作できる</p></li></ul>
+<h4>ADO.NETとは</h4>
+<ul><li><p>.NETでデータベースなどを操作するためのデータアクセス技術</p></li><li><p>SQL Serverでよく見かけるクラス</p><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">クラス</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>SqlConnection</td><td>DBへの接続を管理する</td></tr><tr><td>SqlCommand</td><td>SQL文などを実行する</td></tr><tr><td>SqlParameter</td><td>SQL文のパラメータを管理する</td></tr><tr><td>SqlDataReader</td><td>データを順次取得する</td></tr><tr><td>SqlDataAdapter</td><td>DataTableなどへのデータ取得・更新を行う</td></tr><tr><td>DataTable</td><td>メモリ上で表形式のデータを管理する</td></tr><tr><td>DataSet</td><td>複数のDataTableなどを管理する</td></tr><tr><td>SqlTransaction</td><td>トランザクションを管理する</td></tr><tr><td>SqlCommandBuilder</td><td>DataAdapterの更新用SQLなどを生成する</td></tr></tbody></table></div>
+</li><li><p>SQL Serverへ接続する例</p><div class="code-block"><div class="code-language">csharp</div><pre><code>using Microsoft.Data.SqlClient;
+using System.Data;
+
+using var connection =
+    new SqlConnection(connectionString);
+
+connection.Open();
+
+string sql = @&quot;
+    SELECT
+        CustomerId
+        ,CustomerName
+    FROM
+        Customers
+    WHERE
+        CustomerId = @CustomerId;
+&quot;;
+
+using var command =
+    new SqlCommand(sql, connection);
+
+command.Parameters
+    .Add(&quot;@CustomerId&quot;, SqlDbType.Int)
+    .Value = 1001;
+
+using var reader = command.ExecuteReader();
+
+while (reader.Read())
+{
+    Console.WriteLine(reader[&quot;CustomerName&quot;]);
+}</code></pre></div>
+</li><li><p>文字列結合によってSQL文を生成するのではなく、パラメータを使用すること</p></li><li><p>SQLインジェクション対策などにつながる</p></li></ul>
+<h4>Execute系メソッドの違い</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">メソッド</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>ExecuteReader</td><td>SELECT結果などを取得する</td></tr><tr><td>ExecuteScalar</td><td>最初の行の最初の列の値を取得する</td></tr><tr><td>ExecuteNonQuery</td><td>INSERT・UPDATE・DELETEなどを実行する</td></tr></tbody></table></div>
+<ul><li><p>古いプロジェクトではSystem.Data.SqlClientを使用している場合もある</p></li><li><p>新規開発ではMicrosoft.Data.SqlClientが使用されることが多い</p></li><li><p>使用するDBプロバイダーやパッケージについてはプロジェクトの構成を確認すること</p></li></ul>`,
+      },
+      {
+        Title: "ガベージコレクションについて",
+        Html: `<ul><li><p>Garbage Collection（GC）と呼ばれる</p></li><li><p>使用されなくなった管理対象オブジェクトのメモリを自動的に回収する仕組み</p></li><li><p>開発者がすべてのメモリを手動で解放する必要がなくなる</p></li><li><p>ただし、以下のようなリソースについては適切な管理が必要</p><ul><li><p>DB接続</p></li><li><p>ファイル</p></li><li><p>ネットワーク接続</p></li><li><p>アンマネージドリソース</p></li></ul>
+</li><li><p>不要なオブジェクトへの参照を保持し続けると、GCによって回収されない場合がある</p></li><li><p>C#にもメモリリークが発生する可能性はある</p></li></ul>`,
+      },
+      {
+        Title: "C#のプロジェクト構成について",
+        Html: `<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">ファイル・ディレクトリ</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>.sln・.slnx</td><td>複数のプロジェクトなどを管理するソリューション</td></tr><tr><td>.csproj</td><td>プロジェクトの構成や依存関係などを定義する</td></tr><tr><td>.cs</td><td>C#のソースコード</td></tr><tr><td>Program.cs</td><td>アプリケーションの開始処理など</td></tr><tr><td>appsettings.json</td><td>アプリケーションの設定</td></tr><tr><td>App.config</td><td>従来の.NETアプリケーションなどで使用される設定</td></tr><tr><td>Web.config</td><td>IISや従来のASP.NETなどで使用される設定</td></tr><tr><td>bin</td><td>ビルド成果物など</td></tr><tr><td>obj</td><td>ビルド時の中間ファイルなど</td></tr><tr><td>packages.config</td><td>古いNuGetのパッケージ管理形式</td></tr></tbody></table></div>
+<h4>csprojの例</h4>
+<div class="code-block"><div class="code-language">xml</div><pre><code>&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+  &lt;PropertyGroup&gt;
+    &lt;OutputType&gt;Exe&lt;/OutputType&gt;
+    &lt;TargetFramework&gt;net8.0&lt;/TargetFramework&gt;
+    &lt;Nullable&gt;enable&lt;/Nullable&gt;
+    &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
+  &lt;/PropertyGroup&gt;
+&lt;/Project&gt;</code></pre></div>
+<ul><li><p>TargetFramework</p><ul><li><p>対象とする.NETのバージョンなどを指定する</p></li></ul>
+</li><li><p>Nullable</p><ul><li><p>null許容参照型に関する設定</p></li></ul>
+</li><li><p>ImplicitUsings</p><ul><li><p>一部のusingを自動的に追加する設定</p></li></ul>
+</li><li><p>上記は構造を理解するための.NET 8の例</p></li><li><p>最新バージョンを示しているわけではない</p></li></ul>`,
+      },
+      {
+        Title: "C#の基本的なコマンド",
+        Html: `<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">コマンド</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>dotnet --info</td><td>.NET環境の情報を確認する</td></tr><tr><td>dotnet --list-sdks</td><td>インストール済みSDKを確認する</td></tr><tr><td>dotnet --list-runtimes</td><td>インストール済みランタイムを確認する</td></tr><tr><td>dotnet new console</td><td>コンソールアプリケーションを作成する</td></tr><tr><td>dotnet restore</td><td>依存パッケージを復元する</td></tr><tr><td>dotnet build</td><td>プロジェクトをビルドする</td></tr><tr><td>dotnet run</td><td>プログラムを実行する</td></tr><tr><td>dotnet test</td><td>テストを実行する</td></tr><tr><td>dotnet publish</td><td>配置用の成果物を生成する</td></tr></tbody></table></div>
+<ul><li><p>古い.NET Frameworkのプロジェクトでは、Visual StudioやMSBuildなどを使用したビルドが必要となる場合もあるらしい</p></li></ul>`,
+      },
+      {
+        Title: "参考サイト",
+        Html: `<ul><li><p><a href="https://qiita.com/automation2025/items/d3a36637aa66d37b7bd7" target="_blank" rel="noopener noreferrer">https://qiita.com/automation2025/items/d3a36637aa66d37b7bd7</a></p></li><li><p><a href="https://learn.microsoft.com/ja-jp/dotnet/csharp/language-reference/" target="_blank" rel="noopener noreferrer">https://learn.microsoft.com/ja-jp/dotnet/csharp/language-reference/</a></p></li></ul>`,
+      },
+    ],
+  },
+  {
+    Id: "note-vb-basics",
+    Title: "VBの基本について",
+    CategoryId: "language",
+    IntroHtml: `<ul><li><p>保守や現行解析でソースコードを見る機会が多いので、この機会におさらい</p></li><li><p>構文はC#と似ているので、C#の経験があれば比較的読みやすい</p></li></ul>`,
+    Sections: [
+      {
+        Title: "VBとは",
+        Html: `<ul><li><p>Visual Basicの略称</p></li><li><p>Microsoftによって開発されたプログラミング言語</p></li><li><p>BASICというプログラミング言語の系統に属する</p></li><li><p>英語の文章に近い形式で処理を記述できるという特徴がある</p></li><li><p>Windows向けの業務システムやデスクトップアプリケーションなどで長年使用されてきた</p></li><li><p>GUIを使用したアプリケーションの開発を比較的容易に行えることも特徴の1つ</p></li></ul>`,
+      },
+      {
+        Title: "VB・VB.NET・VB6・VBAの違い",
+        Html: `<ul><li><p>VBという名称だけでは、どのプログラミング言語や開発環境を指しているのか判断できない場合がある</p></li></ul>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">名称</th><th scope="col">主な特徴</th></tr></thead><tbody><tr><td>VB6</td><td>1998年に公開された従来のVisual Basic</td></tr><tr><td>VB.NET</td><td>.NET上で動作するVisual Basic</td></tr><tr><td>VBA</td><td>Microsoft Officeなどの自動化に使用される言語</td></tr><tr><td>VBScript</td><td>Windows環境などで使用されてきたスクリプト言語</td></tr></tbody></table></div>
+<ul><li><p>VB6とVB.NETは文法が似ている部分もあるが、実行環境やデータ型、オブジェクトの管理方法などが異なる</p></li><li><p>VBAはExcelマクロなどで使用されている</p></li><li><p>VBScriptはVB.NETとは別の言語であり、Windowsで段階的な廃止が進められている</p></li><li><p>今回はVB.NETを中心に説明する</p></li><li><p>VB6やVBAとの違いについても、一部補足する</p></li></ul>`,
+      },
+      {
+        Title: "VB.NETとC#の関係",
+        Html: `<ul><li><p>どちらも.NET上で動作するプログラミング言語</p></li><li><p>一般的なコンパイルでは、どちらもCILなどへ変換される</p></li><li><p>.NETのクラスライブラリなどを共通して使用できる</p></li><li><p>C#で作成したクラスライブラリをVB.NETから使用することもできる</p></li><li><p>VB.NETで作成したクラスライブラリをC#から使用することもできる</p></li><li><p>主な違いはソースコードの記述方法や、一部の言語仕様などにある</p></li></ul>`,
+      },
+      {
+        Title: "VB.NETの基本文法",
+        Html: `<h4>Ejima The World</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Imports System
+
+Module Program
+
+    Sub Main(args As String())
+        Console.WriteLine(&quot;Ejima The World!&quot;)
+    End Sub
+
+End Module</code></pre></div>
+<ul><li><p>Imports</p><ul><li><p>C#のusingに近いもの</p></li></ul>
+</li><li><p>Module</p><ul><li><p>インスタンスを生成せずにメンバーを使用できる型などを定義する</p></li></ul>
+</li><li><p>Sub Main</p><ul><li><p>プログラムの開始地点となる処理</p></li></ul>
+</li><li><p>End Sub</p><ul><li><p>Subの終了を表す</p></li></ul>
+</li><li><p>C#では波括弧によって処理の範囲を表すことが多いが、VB.NETではEnd IfやEnd Subなどを使用する</p></li></ul>
+<h4>C#とVB.NETの基本的な違い</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">比較項目</th><th scope="col">C#</th><th scope="col">VB.NET</th></tr></thead><tbody><tr><td>名前空間の参照</td><td>using</td><td>Imports</td></tr><tr><td>コメント</td><td>//</td><td>'</td></tr><tr><td>変数定義</td><td>int age</td><td>Dim age As Integer</td></tr><tr><td>処理の終了</td><td>}</td><td>End Ifなど</td></tr><tr><td>戻り値なしのメソッド</td><td>void</td><td>Sub</td></tr><tr><td>戻り値ありのメソッド</td><td>戻り値の型を指定</td><td>Function</td></tr><tr><td>クラス継承</td><td>:</td><td>Inherits</td></tr><tr><td>インターフェース実装</td><td>:</td><td>Implements</td></tr><tr><td>null</td><td>null</td><td>Nothing</td></tr><tr><td>真偽値</td><td>true・false</td><td>True・False</td></tr><tr><td>インスタンス生成</td><td>new</td><td>New</td></tr><tr><td>大文字・小文字</td><td>区別する</td><td>識別子では原則区別しない</td></tr></tbody></table></div>
+<ul><li><p>VB.NETの識別子では大文字と小文字を区別しない</p></li><li><p>文字列の比較についてはOption Compareなどの設定に影響を受ける</p></li><li><p>識別子の大文字・小文字を区別しないからといって、文字列の比較も必ず区別しないわけではない</p></li></ul>
+<h4>コメントの記述方法</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>' 顧客情報を取得する
+Dim customerId As Integer = 1001</code></pre></div>
+<ul><li><p>アポストロフィ（'）を使用する</p></li><li><p>古いVBなどではRemを使用したコメントも見かけることがある</p><div class="code-block"><div class="code-language">vb</div><pre><code>Rem 顧客情報を取得する</code></pre></div>
+</li></ul>`,
+      },
+      {
+        Title: "変数の定義",
+        Html: `<div class="code-block"><div class="code-language">vb</div><pre><code>Dim age As Integer = 25
+Dim name As String = &quot;Ejima&quot;
+Dim isActive As Boolean = True
+Dim price As Decimal = 1000.50D</code></pre></div>
+<ul><li><p>Dimを使用して変数を定義する</p></li><li><p>Asの後にデータ型を指定する</p></li></ul>
+<h4>主なデータ型</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">VB.NET</th><th scope="col">C#</th><th scope="col">主な用途</th></tr></thead><tbody><tr><td>Byte</td><td>byte</td><td>8bitの符号なし整数</td></tr><tr><td>Short</td><td>short</td><td>16bitの符号付き整数</td></tr><tr><td>Integer</td><td>int</td><td>32bitの符号付き整数</td></tr><tr><td>Long</td><td>long</td><td>64bitの符号付き整数</td></tr><tr><td>Single</td><td>float</td><td>単精度浮動小数点数</td></tr><tr><td>Double</td><td>double</td><td>倍精度浮動小数点数</td></tr><tr><td>Decimal</td><td>decimal</td><td>10進数</td></tr><tr><td>Boolean</td><td>bool</td><td>真偽値</td></tr><tr><td>Char</td><td>char</td><td>UTF-16のコード単位1つ</td></tr><tr><td>String</td><td>string</td><td>文字列</td></tr><tr><td>Object</td><td>object</td><td>あらゆる型の基底となる型</td></tr><tr><td>Date</td><td>DateTime</td><td>日付・時刻</td></tr></tbody></table></div>
+<h4>VB6とVB.NETにおけるデータ型の違い</h4>
+<ul><li><p>特にInteger型とLong型について注意すること</p></li></ul>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">データ型</th><th scope="col">VB6</th><th scope="col">VB.NET</th></tr></thead><tbody><tr><td>Integer</td><td>16bit整数</td><td>32bit整数</td></tr><tr><td>Long</td><td>32bit整数</td><td>64bit整数</td></tr></tbody></table></div>
+<ul><li><p>VB6のLong型を、そのままVB.NETのLong型に置き換えるとデータサイズが異なる</p></li><li><p>外部ファイルの読み書きや外部DLLとの連携などを行っている場合は特に注意する</p></li><li><p>VBAのIntegerやLongも、基本的に従来のVBと同様のサイズとなる</p></li><li><p>VBAには64bit環境向けのLongLongやLongPtrなども存在する</p></li></ul>
+<h4>型推論について</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Dim name = &quot;Ejima&quot;
+Dim age = 25</code></pre></div>
+<ul><li><p>Option Inferが有効な場合などは、初期値から変数の型を推論できる</p></li><li><p>C#のvarに近い仕組み</p></li></ul>
+<h4>定数の定義</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Const TaxRate As Decimal = 0.10D</code></pre></div>
+<ul><li><p>C#のconstに相当する</p></li></ul>`,
+      },
+      {
+        Title: "Option Explicit・Option Strict・Option Inferについて",
+        Html: `<ul><li><p>VB.NETのソースコードを解析する際には、ファイルの先頭やプロジェクト設定などを確認すること</p><div class="code-block"><div class="code-language">vb</div><pre><code>Option Explicit On
+Option Strict On
+Option Infer On
+Option Compare Binary</code></pre></div>
+</li></ul>
+<h4>Option Explicit</h4>
+<ul><li><p>変数を明示的に宣言する必要があるかを設定する</p><div class="code-block"><div class="code-language">vb</div><pre><code>Option Explicit On</code></pre></div>
+</li><li><p>変数名の入力ミスなどを検出しやすくなる</p></li></ul>
+<h4>Option Strict</h4>
+<ul><li><p>暗黙的な縮小型変換や遅延バインディングなどを制限する</p><div class="code-block"><div class="code-language">vb</div><pre><code>Option Strict On</code></pre></div>
+</li><li><p>例えば以下のようなコード</p><div class="code-block"><div class="code-language">vb</div><pre><code>Dim number As Integer = &quot;100&quot;</code></pre></div>
+</li><li><p>Option StrictがOffの場合などは、暗黙的に数値へ変換されることがある</p></li><li><p>Onの場合は明示的な型変換などが必要になる</p><div class="code-block"><div class="code-language">vb</div><pre><code>Dim number As Integer = Integer.Parse(&quot;100&quot;)</code></pre></div>
+</li><li><p>古いVB.NETのプログラムではOption StrictがOffとなっている場合もある</p></li><li><p>コードを見ただけでは分かりづらい暗黙的な型変換が行われている可能性がある</p></li></ul>
+<h4>Option Infer</h4>
+<ul><li><p>ローカル変数などについて型推論を使用するか設定する</p><div class="code-block"><div class="code-language">vb</div><pre><code>Option Infer On
+
+Dim name = &quot;Ejima&quot;</code></pre></div>
+</li></ul>
+<h4>Option Compare</h4>
+<ul><li><p>文字列を比較する際の方法などを設定する</p></li><li><p>Option Compare Binary</p><ul><li><p>文字の内部表現などに基づいた比較</p></li></ul>
+</li><li><p>Option Compare Text</p><ul><li><p>ロケールに基づいた、大文字・小文字を区別しない比較など</p></li></ul>
+</li><li><p>既存システムの文字列比較をC#へ移行する際には、比較方法についても確認する必要がある</p></li></ul>`,
+      },
+      {
+        Title: "条件分岐",
+        Html: `<h4>If文</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>If score &gt;= 80 Then
+    Console.WriteLine(&quot;A&quot;)
+
+ElseIf score &gt;= 60 Then
+    Console.WriteLine(&quot;B&quot;)
+
+Else
+    Console.WriteLine(&quot;C&quot;)
+End If</code></pre></div>
+<h4>比較演算子</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">VB.NET</th><th scope="col">C#</th><th scope="col">意味</th></tr></thead><tbody><tr><td>=</td><td>==</td><td>等しい</td></tr><tr><td>&lt;&gt;</td><td>!=</td><td>等しくない</td></tr><tr><td>&gt;</td><td>&gt;</td><td>より大きい</td></tr><tr><td>&lt;</td><td>&lt;</td><td>より小さい</td></tr><tr><td>&gt;=</td><td>&gt;=</td><td>以上</td></tr><tr><td>&lt;=</td><td>&lt;=</td><td>以下</td></tr><tr><td>AndAlso</td><td>&amp;&amp;</td><td>短絡評価を行うAND</td></tr><tr><td>OrElse</td><td>||</td><td>短絡評価を行うOR</td></tr><tr><td>Not</td><td>!</td><td>否定</td></tr></tbody></table></div>
+<ul><li><p>VB.NETでは代入にも比較にも=が使用される</p></li><li><p>C#では代入に=、比較に==を使用する</p></li></ul>
+<h4>AndとAndAlsoの違い</h4>
+<ul><li><p>And</p><ul><li><p>Boolean型の条件では、基本的に左右両方の条件式を評価する</p></li></ul>
+</li><li><p>AndAlso</p><ul><li><p>左側の条件がFalseの場合、右側の条件式を評価しない</p></li></ul>
+</li><li><p>注意が必要な例</p><div class="code-block"><div class="code-language">vb</div><pre><code>If customer IsNot Nothing And customer.IsActive Then
+    Console.WriteLine(&quot;有効&quot;)
+End If</code></pre></div>
+</li><li><p>customerがNothingであっても、右側のcustomer.IsActiveが評価される</p></li><li><p>NullReferenceExceptionが発生する可能性がある</p></li><li><p>改善例</p><div class="code-block"><div class="code-language">vb</div><pre><code>If customer IsNot Nothing AndAlso customer.IsActive Then
+    Console.WriteLine(&quot;有効&quot;)
+End If</code></pre></div>
+</li><li><p>OrとOrElseについても同様に、短絡評価を行うかどうかという違いがある</p></li><li><p>AndやOrは整数型などに対するビット演算にも使用される</p></li></ul>
+<h4>Select Case文</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Select Case status
+
+    Case 1
+        Console.WriteLine(&quot;有効&quot;)
+
+    Case 2
+        Console.WriteLine(&quot;無効&quot;)
+
+    Case Else
+        Console.WriteLine(&quot;不明&quot;)
+
+End Select</code></pre></div>
+<ul><li><p>C#のswitch文に近いもの</p></li><li><p>範囲を指定することもできる</p><div class="code-block"><div class="code-language">vb</div><pre><code>Select Case score
+
+    Case 80 To 100
+        Console.WriteLine(&quot;A&quot;)
+
+    Case 60 To 79
+        Console.WriteLine(&quot;B&quot;)
+
+    Case Else
+        Console.WriteLine(&quot;C&quot;)
+
+End Select</code></pre></div>
+</li><li><p>C#のように各Caseの末尾にbreakを記述する必要はない</p></li></ul>
+<h4>If演算子とIIf関数</h4>
+<ul><li><p>If演算子</p><div class="code-block"><div class="code-language">vb</div><pre><code>Dim result As String =
+    If(isActive, &quot;有効&quot;, &quot;無効&quot;)</code></pre></div>
+</li><li><p>C#の三項演算子に近い</p></li><li><p>古いVBのプログラムなどではIIf関数を見かけることがある</p><div class="code-block"><div class="code-language">vb</div><pre><code>Dim result = IIf(isActive, &quot;有効&quot;, &quot;無効&quot;)</code></pre></div>
+</li><li><p>IIfは関数であり、真の場合と偽の場合の引数が両方評価される</p></li><li><p>If演算子は必要な側のみ評価する</p></li><li><p>例えば以下のようなコードは、IIfを使用すると問題が発生する可能性がある</p><div class="code-block"><div class="code-language">vb</div><pre><code>Dim result = IIf(count = 0, 0, total / count)</code></pre></div>
+</li><li><p>countが0の場合でも除算処理が評価される</p></li><li><p>数値型によっては例外や意図しない計算結果につながる</p></li><li><p>改善例</p><div class="code-block"><div class="code-language">vb</div><pre><code>Dim result = If(count = 0, 0, total / count)</code></pre></div>
+</li></ul>`,
+      },
+      {
+        Title: "繰り返し処理",
+        Html: `<h4>For文</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>For i As Integer = 1 To 10
+
+    Console.WriteLine(i)
+
+Next</code></pre></div>
+<ul><li><p>1から10まで処理を行う</p></li><li><p>Toで指定した最後の値も処理対象となる</p></li></ul>
+<h4>Step</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>For i As Integer = 0 To 10 Step 2
+
+    Console.WriteLine(i)
+
+Next</code></pre></div>
+<ul><li><p>2ずつ値を増加させる</p></li><li><p>逆順に処理する場合</p><div class="code-block"><div class="code-language">vb</div><pre><code>For i As Integer = 10 To 1 Step -1
+
+    Console.WriteLine(i)
+
+Next</code></pre></div>
+</li></ul>
+<h4>For Each文</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>For Each customer In customers
+
+    Console.WriteLine(customer.Name)
+
+Next</code></pre></div>
+<h4>While文</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>While count &lt; 10
+
+    count += 1
+
+End While</code></pre></div>
+<h4>Do While・Do Until</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Do While count &lt; 10
+
+    count += 1
+
+Loop</code></pre></div>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Do Until count &gt;= 10
+
+    count += 1
+
+Loop</code></pre></div>
+<ul><li><p>Whileは処理を継続する条件</p></li><li><p>Untilは処理を終了する条件</p></li></ul>
+<h4>繰り返し処理の終了・スキップ</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">VB.NET</th><th scope="col">C#でのイメージ</th></tr></thead><tbody><tr><td>Exit For</td><td>break</td></tr><tr><td>Exit While</td><td>break</td></tr><tr><td>Exit Do</td><td>break</td></tr><tr><td>Continue For</td><td>continue</td></tr><tr><td>Continue While</td><td>continue</td></tr><tr><td>Continue Do</td><td>continue</td></tr></tbody></table></div>`,
+      },
+      {
+        Title: "配列について",
+        Html: `<ul><li><p>VB.NETの配列定義には特に注意すること</p><div class="code-block"><div class="code-language">vb</div><pre><code>Dim numbers(4) As Integer</code></pre></div>
+</li><li><p>上記では要素数5の配列が生成される</p></li><li><p>使用できる添字は0～4</p></li><li><p>括弧内の数値は要素数ではなく、配列の上限を表している</p></li><li><p>以下はVB.NETの配列の初期化例</p><div class="code-block"><div class="code-language">vb</div><pre><code>Dim numbers As Integer() = {10, 20, 30}</code></pre></div>
+</li><li><p>配列の要素数を確認する</p><div class="code-block"><div class="code-language">vb</div><pre><code>Console.WriteLine(numbers.Length)</code></pre></div>
+</li><li><p>配列の最大添字を確認する</p><div class="code-block"><div class="code-language">vb</div><pre><code>Console.WriteLine(numbers.GetUpperBound(0))</code></pre></div>
+</li></ul>
+<h4>ReDimとは</h4>
+<ul><li><p>配列を新しいサイズで確保し直すための命令</p><div class="code-block"><div class="code-language">vb</div><pre><code>Dim numbers(4) As Integer
+
+ReDim numbers(9)</code></pre></div>
+</li><li><p>元の配列の内容を維持したい場合</p><div class="code-block"><div class="code-language">vb</div><pre><code>ReDim Preserve numbers(9)</code></pre></div>
+</li><li><p>Preserveを指定することで既存のデータを保持できる</p></li><li><p>多次元配列などでは変更できる次元に制約がある</p></li><li><p>頻繁に要素数を変更するのであればListなどの利用も検討する</p></li></ul>
+<h4>VB6の配列について</h4>
+<ul><li><p>VB6やVBAではOption Baseなどによって配列の下限が変わる場合がある</p></li><li><p>1から始まる配列も存在する</p></li><li><p>VB.NETでは通常の配列の添字は0から始まる</p></li><li><p>移行時にはLBound・UBoundなどを使用している箇所についても確認すること</p></li></ul>`,
+      },
+      {
+        Title: "SubとFunctionについて",
+        Html: `<h4>Sub</h4>
+<ul><li><p>戻り値を持たない処理を定義する</p><div class="code-block"><div class="code-language">vb</div><pre><code>Public Sub WriteLog(message As String)
+
+    Console.WriteLine(message)
+
+End Sub</code></pre></div>
+</li><li><p>C#のvoidメソッドに近い</p></li></ul>
+<h4>Function</h4>
+<ul><li><p>戻り値を持つ処理を定義する</p><div class="code-block"><div class="code-language">vb</div><pre><code>Public Function CalculateTotal(
+    price As Decimal,
+    quantity As Integer
+) As Decimal
+
+    Return price * quantity
+
+End Function</code></pre></div>
+</li><li><p>古いVBのコードでは、関数名に値を代入することで戻り値を設定している場合がある</p><div class="code-block"><div class="code-language">vb</div><pre><code>Public Function CalculateTotal(
+    price As Decimal,
+    quantity As Integer
+) As Decimal
+
+    CalculateTotal = price * quantity
+
+End Function</code></pre></div>
+</li><li><p>VB.NETでもこのような記述が可能</p></li><li><p>関数名への代入を見かけた際は、戻り値を設定している可能性がある</p></li></ul>
+<h4>Exit SubとExit Function</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Public Sub ExecuteProcess()
+
+    If Not isActive Then
+        Exit Sub
+    End If
+
+    Console.WriteLine(&quot;実行&quot;)
+
+End Sub</code></pre></div>
+<ul><li><p>処理の途中でSubやFunctionを終了する</p></li><li><p>FunctionでExit Functionを使用した場合は、それまでに設定された戻り値などが返される</p></li><li><p>単純にC#のreturn文と置き換えられない場合もある</p></li></ul>`,
+      },
+      {
+        Title: "ByValとByRefについて",
+        Html: `<ul><li><p>ByVal</p><ul><li><p>値渡し</p></li></ul>
+</li><li><p>ByRef</p><ul><li><p>参照渡し</p></li></ul>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Public Sub AddCount(ByRef count As Integer)
+
+    count += 1
+
+End Sub</code></pre></div>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Dim count As Integer = 10
+
+AddCount(count)
+
+Console.WriteLine(count) ' 11</code></pre></div>
+</li><li><p>VB.NETでは引数の受け渡し方法の既定値はByVal</p></li><li><p>VB6やVBAでは、指定を省略した場合にByRefとなることがある</p></li><li><p>既存プログラムの移行時に注意すること</p></li><li><p>参照型をByValで渡した場合でも、参照先のオブジェクトの内容は変更できる場合がある</p></li><li><p>ByValだからといって、オブジェクト自体が完全にコピーされるわけではない</p></li></ul>`,
+      },
+      {
+        Title: "Nothingについて",
+        Html: `<ul><li><p>VB.NETではNothingを使用して、型の既定値などを表すことができる</p><div class="code-block"><div class="code-language">vb</div><pre><code>Dim name As String = Nothing</code></pre></div>
+</li><li><p>Stringなどの参照型の場合はnull参照となる</p></li><li><p>値型の場合は動作が異なる</p><div class="code-block"><div class="code-language">vb</div><pre><code>Dim count As Integer = Nothing
+
+Console.WriteLine(count) ' 0</code></pre></div>
+</li><li><p>Integer型の既定値である0が設定される</p></li><li><p>Nullable型の場合</p><div class="code-block"><div class="code-language">vb</div><pre><code>Dim count As Integer? = Nothing</code></pre></div>
+</li><li><p>値が存在しない状態となる</p></li><li><p>VB.NETのNothingは、すべての場合においてC#のnullと同じ意味になるわけではない</p></li></ul>
+<h4>Nothingの判定</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>If customer Is Nothing Then
+
+    Console.WriteLine(&quot;未設定&quot;)
+
+End If</code></pre></div>
+<div class="code-block"><div class="code-language">vb</div><pre><code>If customer IsNot Nothing Then
+
+    Console.WriteLine(customer.Name)
+
+End If</code></pre></div>
+<ul><li><p>参照の有無を判定する場合はIs NothingやIsNot Nothingを使用する</p></li></ul>
+<h4>DBNullについて</h4>
+<ul><li><p>データベース上のNULLを表すための型</p></li><li><p>Nothingとは別のもの</p><div class="code-block"><div class="code-language">vb</div><pre><code>If row.IsNull(&quot;CustomerName&quot;) Then
+
+    Console.WriteLine(&quot;DB上でNULL&quot;)
+
+End If</code></pre></div>
+</li><li><p>DataTableやDataRowなどを使用する古い業務システムで頻繁に見かける</p></li></ul>`,
+      },
+      {
+        Title: "文字列操作について",
+        Html: `<h4>文字列の結合</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Dim message As String =
+    &quot;氏名：&quot; &amp; customerName</code></pre></div>
+<ul><li><p>VB.NETでは&amp;を使用して文字列を結合できる</p></li><li><p>+でも文字列の結合を行える場合があるが、数値演算や型変換との混同を避けるため&amp;を使用することが多い</p></li></ul>
+<h4>主な文字列操作</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">VBの関数</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>Len</td><td>文字列の長さを取得する</td></tr><tr><td>Left</td><td>左側から指定文字数を取得する</td></tr><tr><td>Right</td><td>右側から指定文字数を取得する</td></tr><tr><td>Mid</td><td>指定位置から文字列を取得する</td></tr><tr><td>Trim</td><td>前後の空白などを除去する</td></tr><tr><td>LTrim</td><td>左側の空白などを除去する</td></tr><tr><td>RTrim</td><td>右側の空白などを除去する</td></tr><tr><td>Replace</td><td>文字列を置き換える</td></tr><tr><td>InStr</td><td>文字列内の指定文字列の位置を検索する</td></tr><tr><td>Split</td><td>文字列を分割する</td></tr><tr><td>UCase</td><td>大文字へ変換する</td></tr><tr><td>LCase</td><td>小文字へ変換する</td></tr></tbody></table></div>
+<h4>Mid関数の注意点</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Dim result = Mid(&quot;ABCDE&quot;, 2, 3)</code></pre></div>
+<ul><li><p>BCDが取得される</p></li><li><p>Mid関数では開始位置が1から始まる</p></li><li><p>Substringでは開始位置が0から始まる</p></li><li><p>固定長データの切り出しなどを移行する際には特に注意する</p></li></ul>`,
+      },
+      {
+        Title: "型変換について",
+        Html: `<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">VB.NET</th><th scope="col">主な用途</th></tr></thead><tbody><tr><td>CInt</td><td>Integer型への変換</td></tr><tr><td>CLng</td><td>Long型への変換</td></tr><tr><td>CDec</td><td>Decimal型への変換</td></tr><tr><td>CDbl</td><td>Double型への変換</td></tr><tr><td>CStr</td><td>String型への変換</td></tr><tr><td>CBool</td><td>Boolean型への変換</td></tr><tr><td>CDate</td><td>Date型への変換</td></tr><tr><td>CType</td><td>指定した型への変換</td></tr><tr><td>DirectCast</td><td>対応する型の参照変換など</td></tr><tr><td>TryCast</td><td>参照型の変換に失敗した場合にNothingを返す</td></tr></tbody></table></div>
+<h4>CIntの注意点</h4>
+<ul><li><p>CIntは小数部分を単純に切り捨てる関数ではない</p></li><li><p>最も近い整数に丸め、ちょうど中間の場合は偶数側へ丸める</p><div class="code-block"><div class="code-language">vb</div><pre><code>Console.WriteLine(CInt(2.5)) ' 2
+Console.WriteLine(CInt(3.5)) ' 4</code></pre></div>
+</li></ul>
+<h4>IntとFixの違い</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Console.WriteLine(Int(-1.5)) ' -2
+Console.WriteLine(Fix(-1.5)) ' -1</code></pre></div>
+<ul><li><p>Int</p><ul><li><p>負の無限大方向に丸める</p></li></ul>
+</li><li><p>Fix</p><ul><li><p>0方向に小数部分を切り捨てる</p></li></ul>
+</li><li><p>負の金額などを取り扱う計算処理の移行時には注意する</p></li></ul>
+<h4>TryParse</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Dim number As Integer
+
+If Integer.TryParse(&quot;100&quot;, number) Then
+
+    Console.WriteLine(number)
+
+End If</code></pre></div>
+<ul><li><p>変換可能か判定しながら数値を取得できる</p></li></ul>`,
+      },
+      {
+        Title: "VBにおける除算について",
+        Html: `<ul><li><p>/と\\では処理内容が異なる</p><div class="code-block"><div class="code-language">vb</div><pre><code>Console.WriteLine(10 / 3)
+Console.WriteLine(10 \\ 3)</code></pre></div>
+</li><li><p>/</p><ul><li><p>通常の除算</p></li><li><p>上記では約3.333となる</p></li></ul>
+</li><li><p>\\</p><ul><li><p>整数除算</p></li><li><p>上記では3となる</p></li></ul>
+</li><li><p>Mod</p><ul><li><p>除算の余りを取得する</p></li></ul>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Dim result = 10 Mod 3</code></pre></div>
+</li></ul>`,
+      },
+      {
+        Title: "クラスについて",
+        Html: `<div class="code-block"><div class="code-language">vb</div><pre><code>Public Class Customer
+
+    Public Property CustomerId As Integer
+
+    Public Property Name As String = &quot;&quot;
+
+    Public Sub Display()
+
+        Console.WriteLine(Name)
+
+    End Sub
+
+End Class</code></pre></div>
+<ul><li><p>インスタンスを生成する</p><div class="code-block"><div class="code-language">vb</div><pre><code>Dim customer As New Customer With {
+    .CustomerId = 1,
+    .Name = &quot;Ejima&quot;
+}
+
+customer.Display()</code></pre></div>
+</li></ul>
+<h4>コンストラクタ</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Public Class Customer
+
+    Public Property Name As String
+
+    Public Sub New(name As String)
+
+        Me.Name = name
+
+    End Sub
+
+End Class</code></pre></div>
+<ul><li><p>Newという名前のSubを定義する</p></li></ul>
+<h4>MeとMyBase</h4>
+<ul><li><p>Me</p><ul><li><p>現在のインスタンスを参照する</p></li><li><p>C#のthisに近い</p></li></ul>
+</li><li><p>MyBase</p><ul><li><p>継承元のクラスのメンバーなどを参照する</p></li><li><p>C#のbaseに近い</p></li></ul>
+</li></ul>
+<h4>継承</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Public Class Animal
+
+    Public Overridable Sub Speak()
+
+        Console.WriteLine(&quot;...&quot;)
+
+    End Sub
+
+End Class
+
+Public Class Dog
+    Inherits Animal
+
+    Public Overrides Sub Speak()
+
+        Console.WriteLine(&quot;ワン&quot;)
+
+    End Sub
+
+End Class</code></pre></div>
+<h4>主な修飾子の対応関係</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">VB.NET</th><th scope="col">C#</th></tr></thead><tbody><tr><td>Public</td><td>public</td></tr><tr><td>Private</td><td>private</td></tr><tr><td>Protected</td><td>protected</td></tr><tr><td>Friend</td><td>internal</td></tr><tr><td>Shared</td><td>static</td></tr><tr><td>ReadOnly</td><td>readonly</td></tr><tr><td>Overridable</td><td>virtual</td></tr><tr><td>Overrides</td><td>override</td></tr><tr><td>MustOverride</td><td>abstractメンバー</td></tr><tr><td>MustInherit</td><td>abstractクラス</td></tr><tr><td>NotInheritable</td><td>sealedクラス</td></tr><tr><td>NotOverridable</td><td>sealed overrideなど</td></tr></tbody></table></div>
+<ul><li><p>ShadowsとOverloadsなど、単純にC#のキーワードと1対1で対応しないものも存在する</p></li></ul>`,
+      },
+      {
+        Title: "With文について",
+        Html: `<ul><li><p>同じオブジェクトのメンバーへ繰り返しアクセスする場合に使用される</p><div class="code-block"><div class="code-language">vb</div><pre><code>With customer
+
+    .CustomerId = 1001
+    .Name = &quot;Ejima&quot;
+    .IsActive = True
+
+End With</code></pre></div>
+</li><li><p>customerというオブジェクトに対して複数の処理を行っている</p></li><li><p>古いVBのソースコードを読む際には、先頭にピリオドが付いている変数やメソッドが、どのWith文の対象となっているのか確認すること</p></li></ul>`,
+      },
+      {
+        Title: "イベント駆動型のプログラミングについて",
+        Html: `<ul><li><p>VBを使用したWindows向けの業務システムでは、ボタンのクリックなどをきっかけとして処理が実行される構成を見かけることが多い</p></li></ul>
+<h4>ボタンクリック時の処理</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Private Sub btnSearch_Click(
+    sender As Object,
+    e As EventArgs
+) Handles btnSearch.Click
+
+    MessageBox.Show(&quot;検索処理を実行します。&quot;)
+
+End Sub</code></pre></div>
+<ul><li><p>btnSearch.Clickというイベントが発生した際に処理が実行される</p></li><li><p>Handles句によって、どのイベントに対応する処理なのかを指定している</p></li></ul>
+<h4>よく見かけるイベント</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">イベント</th><th scope="col">主な発生タイミング</th></tr></thead><tbody><tr><td>Load</td><td>画面の読み込み時</td></tr><tr><td>Shown</td><td>フォームの初回表示時など</td></tr><tr><td>Click</td><td>ボタンなどのクリック時</td></tr><tr><td>TextChanged</td><td>テキストの変更時</td></tr><tr><td>SelectedIndexChanged</td><td>選択項目の変更時</td></tr><tr><td>Validating</td><td>入力値の検証時など</td></tr><tr><td>FormClosing</td><td>画面が閉じられる前</td></tr></tbody></table></div>
+<ul><li><p>イベントの発生順序はコントロールや状況などによって異なる</p></li></ul>
+<h4>WithEvents・Handles・AddHandler</h4>
+<ul><li><p>WithEvents</p><ul><li><p>イベントを扱うための変数などを宣言する</p></li></ul>
+</li><li><p>Handles</p><ul><li><p>メソッドとイベントを関連付ける</p></li></ul>
+</li><li><p>AddHandler</p><ul><li><p>実行時にイベントハンドラーを登録する</p></li></ul>
+</li><li><p>RemoveHandler</p><ul><li><p>登録されたイベントハンドラーを解除する</p></li></ul>
+<div class="code-block"><div class="code-language">vb</div><pre><code>AddHandler btnSearch.Click, AddressOf ExecuteSearch</code></pre></div>
+</li><li><p>AddressOfを使用して、呼び出すメソッドなどを指定している</p></li></ul>`,
+      },
+      {
+        Title: "Windows Formsのソースコードを解析する際のポイント",
+        Html: `<ul><li><p>画面表示用のコードと、画面の初期化用コードが分かれている場合がある</p></li></ul>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">ファイル</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>Form1.vb</td><td>画面のイベント処理など</td></tr><tr><td>Form1.Designer.vb</td><td>画面のコントロール定義・初期化など</td></tr><tr><td>Form1.resx</td><td>画面で使用するリソースなど</td></tr></tbody></table></div>
+<ul><li><p>Designer.vbはVisual Studioによって自動生成・更新される場合が多い</p></li><li><p>手動で修正すると、デザイナーによる更新時に変更内容が失われる可能性がある</p></li><li><p>現行解析では、まず画面の操作と対応するイベントハンドラーを特定すると良い</p></li><li><p>その後、呼び出される共通処理やSQL文などを追っていく</p></li></ul>`,
+      },
+      {
+        Title: "例外処理",
+        Html: `<div class="code-block"><div class="code-language">vb</div><pre><code>Try
+
+    Dim number As Integer =
+        Integer.Parse(&quot;ABC&quot;)
+
+Catch ex As FormatException
+
+    Console.WriteLine(ex.Message)
+
+Finally
+
+    Console.WriteLine(&quot;終了&quot;)
+
+End Try</code></pre></div>
+<ul><li><p>C#のtry-catch-finallyに近い</p></li></ul>
+<h4>On Error Resume Nextについて</h4>
+<ul><li><p>VB6やVBA、古い形式のVB.NETのコードなどで見かけることがある</p><div class="code-block"><div class="code-language">vb</div><pre><code>On Error Resume Next
+
+' エラーが発生する可能性のある処理</code></pre></div>
+</li><li><p>実行時エラーが発生した場合に、次の処理などへ実行を継続する</p></li><li><p>エラーが発生しなかったことになるわけではない</p></li><li><p>Err.NumberやErr.Descriptionなどでエラー情報を確認する処理が存在する場合もある</p></li><li><p>注意点</p><ul><li><p>エラーが発生しても処理が継続されるため、異常に気付きにくくなる場合がある</p></li><li><p>データ更新処理などで多用すると、処理の一部だけが失敗した状態で実行が継続される可能性がある</p></li><li><p>VB.NETの新規実装ではTry-Catchなどによる構造化された例外処理を使用することが望ましい</p></li></ul>
+</li></ul>
+<h4>On Error GoToについて</h4>
+<div class="code-block"><div class="code-language">vb</div><pre><code>On Error GoTo ErrorHandler
+
+' メイン処理
+
+Exit Sub
+
+ErrorHandler:
+
+    MsgBox(Err.Description)</code></pre></div>
+<ul><li><p>エラーが発生した際に指定されたラベルなどへ処理を移動する</p></li><li><p>既存プログラムを解析する際には、通常の処理経路だけでなくエラー発生時の経路も確認すること</p></li></ul>`,
+      },
+      {
+        Title: "ファイル操作",
+        Html: `<div class="code-block"><div class="code-language">vb</div><pre><code>System.IO.File.WriteAllText(
+    &quot;sample.txt&quot;,
+    &quot;Hello VB&quot;
+)
+
+Dim content As String =
+    System.IO.File.ReadAllText(&quot;sample.txt&quot;)</code></pre></div>
+<ul><li><p>.NETのFileクラスなどを使用できる</p></li><li><p>古いVBではOpen、Print、Line Input、Closeなどを使用したファイル操作も見かけることがある</p></li><li><p>ファイルの文字コードや改行コード、レコード長なども確認すること</p></li></ul>`,
+      },
+      {
+        Title: "VB.NETからDBを操作する",
+        Html: `<ul><li><p>VB.NETでもADO.NETなどを使用できる</p></li><li><p>基本的な仕組みはC#と同じ</p><div class="code-block"><div class="code-language">vb</div><pre><code>Imports Microsoft.Data.SqlClient
+Imports System.Data</code></pre></div>
+<div class="code-block"><div class="code-language">vb</div><pre><code>Using connection As New SqlConnection(connectionString)
+
+    connection.Open()
+
+    Dim sql As String =
+        &quot;SELECT CustomerName &quot; &amp;
+        &quot;FROM Customers &quot; &amp;
+        &quot;WHERE CustomerId = @CustomerId&quot;
+
+    Using command As New SqlCommand(sql, connection)
+
+        command.Parameters.Add(
+            &quot;@CustomerId&quot;,
+            SqlDbType.Int
+        ).Value = 1001
+
+        Using reader = command.ExecuteReader()
+
+            While reader.Read()
+
+                Console.WriteLine(
+                    reader(&quot;CustomerName&quot;)
+                )
+
+            End While
+
+        End Using
+
+    End Using
+
+End Using</code></pre></div>
+</li><li><p>UsingによってDB接続などを適切に解放できる</p></li><li><p>C#と同じクラスライブラリを使用しているため、文法が異なるだけで処理内容はほぼ同じ</p></li><li><p>VB6などではADODB.ConnectionやADODB.RecordsetといったADOのクラスを使用している場合もある</p></li><li><p>ADOとADO.NETは別のデータアクセス技術</p></li></ul>`,
+      },
+      {
+        Title: "VB.NETのLINQについて",
+        Html: `<div class="code-block"><div class="code-language">vb</div><pre><code>Dim result = customers _
+    .Where(Function(x) x.IsActive) _
+    .OrderBy(Function(x) x.CustomerId) _
+    .ToList()</code></pre></div>
+<ul><li><p>VB.NETではFunctionなどを使用してラムダ式を記述する</p></li></ul>`,
+      },
+      {
+        Title: "VBのプロジェクト関連ファイル",
+        Html: `<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">拡張子</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>.vb</td><td>VB.NETのソースコード</td></tr><tr><td>.vbproj</td><td>VB.NETのプロジェクト定義</td></tr><tr><td>.Designer.vb</td><td>デザイナーによる生成コードなど</td></tr><tr><td>.resx</td><td>リソースファイル</td></tr><tr><td>.vbp</td><td>VB6などのプロジェクトファイル</td></tr><tr><td>.frm</td><td>VB6のフォーム</td></tr><tr><td>.frx</td><td>VB6のフォームに関連するバイナリ情報</td></tr><tr><td>.bas</td><td>VB6・VBAなどの標準モジュール</td></tr><tr><td>.cls</td><td>VB6・VBAなどのクラスモジュール</td></tr><tr><td>.ocx</td><td>ActiveXコントロールなど</td></tr></tbody></table></div>
+<ul><li><p>ファイルの拡張子を見ることで、どの世代のVBを使用しているのか判断する手掛かりとなる</p></li></ul>`,
+      },
+      {
+        Title: "VBのソースコードを解析する際の注意点",
+        Html: `<ul><li><p>1. VB.NETなのかVB6なのかVBAなのか確認する</p></li><li><p>2. Option Strictなどの設定を確認する</p></li><li><p>3. 変数のデータ型を確認する</p></li><li><p>4. 暗黙的な型変換が行われていないか確認する</p></li><li><p>5. ByValとByRefを確認する</p></li><li><p>6. NothingとDBNullの扱いを確認する</p></li><li><p>7. AndとAndAlsoの違いを確認する</p></li><li><p>8. IIfによる両側の評価に注意する</p></li><li><p>9. 配列の添字や上限に注意する</p></li><li><p>10. CIntなどによる丸め処理を確認する</p></li><li><p>11. On Errorによる例外処理を確認する</p></li><li><p>12. Handlesなどから画面イベントとの関連性を確認する</p></li><li><p>13. DB接続やSQL文を確認する</p></li><li><p>14. ActiveXやCOMなどの外部依存関係を確認する</p></li><li><p>VB.NETをC#へ移行する際は、単純に文法を置き換えるだけで同じ処理になるとは限らない</p></li><li><p>データ型や計算結果、例外処理などの違いについても考慮すること</p></li></ul>`,
+      },
+      {
+        Title: "VB.NETを実際に動かしてみる",
+        Html: `<ul><li><p>.NET SDKがインストールされている環境で以下のコマンドを実行する</p><div class="code-block"><div class="code-language">bash</div><pre><code>dotnet new console --language VB -o VbSample
+cd VbSample
+dotnet run</code></pre></div>
+</li><li><p>VB.NETのコンソールアプリケーションを作成・実行できる</p></li><li><p>Windows Formsなどを使用する場合は、対応するWindows環境や開発ツールが必要となる</p></li></ul>`,
+      },
+      {
+        Title: "まとめ",
+        Html: `<ul><li><p>VBはMicrosoftによって開発されたプログラミング言語</p></li><li><p>VB.NETとC#は同じ.NET上で動作する</p></li><li><p>VB.NETとVB6は別の実行環境・言語仕様を持つ</p></li><li><p>基本文法はC#と比較すると理解しやすい</p></li><li><p>既存システムの解析では暗黙的な型変換や配列、丸め処理などに注意する</p></li><li><p>C#を理解していればVB.NETの基本的な処理についても比較的読みやすい（恵島は書けないが）</p></li></ul>`,
+      },
+      {
+        Title: "参考サイト",
+        Html: `<ul><li><p><a href="https://qiita.com/tags/vb.net" target="_blank" rel="noopener noreferrer">https://qiita.com/tags/vb.net</a></p></li><li><p><a href="https://qiita.com/nakachan1994/items/e5ca46852287e70f1c75" target="_blank" rel="noopener noreferrer">https://qiita.com/nakachan1994/items/e5ca46852287e70f1c75</a></p></li><li><p><a href="https://www.choge-blog.com/programming/visual-basic/" target="_blank" rel="noopener noreferrer">https://www.choge-blog.com/programming/visual-basic/</a></p></li></ul>`,
+      },
+    ],
+  },
+  {
+    Id: "note-java-basics",
+    Title: "Javaの基本について",
+    CategoryId: "language",
+    IntroHtml: ``,
+    Sections: [
+      {
+        Title: "Javaとは",
+        Html: `<ul><li><p>Javaとは</p><ul><li><p>Sun Microsystemsによって開発されたプログラミング言語</p></li><li><p>1995年に公開された</p></li><li><p>現在はOracleやOpenJDKコミュニティなどによって開発・維持されている</p></li><li><p>オブジェクト指向プログラミングに対応している</p></li><li><p>静的型付け言語であり、コンパイル時にデータ型の不一致などを検出できる</p></li><li><p>JVMという実行環境を使用することで、様々なOS上でプログラムを動作させることができる</p></li></ul>
+</li><li><p>主な用途</p><ul><li><p>大規模な業務システム</p></li><li><p>金融機関などの基幹システム</p></li><li><p>Webアプリケーション</p></li><li><p>Web API</p></li><li><p>バッチ処理</p></li><li><p>Android向けアプリケーション</p></li><li><p>サーバーサイドアプリケーション</p></li></ul>
+</li><li><p>AndroidではJavaのほかにKotlinなども使用されている</p></li></ul>`,
+      },
+      {
+        Title: "JavaとJavaScriptは同じものなのか",
+        Html: `<ul><li><p>別物</p></li><li><p>JavaScriptという名称にJavaが含まれているが、異なるプログラミング言語</p></li><li><p>「JavaScriptはJavaの強化版」だと考えていた時期がありました。</p></li></ul>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">比較項目</th><th scope="col">Java</th><th scope="col">JavaScript</th></tr></thead><tbody><tr><td>型付け</td><td>静的型付け</td><td>動的型付け</td></tr><tr><td>主な実行環境</td><td>JVM</td><td>ブラウザ・Node.jsなど</td></tr><tr><td>主なソースファイル</td><td>.java</td><td>.js</td></tr><tr><td>主な用途</td><td>業務システム・サーバー処理など</td><td>Web画面・サーバー処理など</td></tr><tr><td>代表的なフレームワーク</td><td>Spring Bootなど</td><td>Nuxt・Expressなど</td></tr></tbody></table></div>
+<ul><li><p>Javaを理解しているからといってJavaScriptも理解しているとは限らない</p></li></ul>`,
+      },
+      {
+        Title: "Javaの実行環境について",
+        Html: `<h4>JVMとは</h4>
+<ul><li><p>Java Virtual Machineの略称</p></li><li><p>Javaのバイトコードなどを実行するための仮想マシン</p></li><li><p>Javaプログラムの実行やメモリ管理、ガベージコレクションなどを行う</p></li><li><p>JVMはJava専用というわけではない</p></li><li><p>KotlinやScalaなど、JVM上で動作する他のプログラミング言語も存在する</p></li></ul>
+<h4>JREとは</h4>
+<ul><li><p>Java Runtime Environmentの略称</p></li><li><p>Javaプログラムを実行するための環境</p></li><li><p>JVMや標準クラスライブラリなどによって構成される</p></li></ul>
+<h4>JDKとは</h4>
+<ul><li><p>Java Development Kitの略称</p></li><li><p>Javaプログラムを開発するためのツールなどをまとめたもの</p></li><li><p>コンパイラや実行環境、デバッグ用ツールなどが含まれる</p></li></ul>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">名称</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>JVM</td><td>バイトコードの実行</td></tr><tr><td>JRE</td><td>Javaプログラムの実行環境</td></tr><tr><td>JDK</td><td>Javaプログラムの開発環境</td></tr></tbody></table></div>
+<ul><li><p>従来はJREを単独でインストールする構成も多かった</p></li><li><p>現在はJDKや独自に構成したランタイムなどを使用する場合もある</p></li><li><p>JREの提供方法はJavaのバージョンやディストリビューションによって異なる</p></li></ul>
+<h4>OpenJDKとは</h4>
+<ul><li><p>Javaプラットフォームのオープンソース実装</p></li><li><p>様々な企業やコミュニティからOpenJDKをベースとしたJDKが提供されている</p></li><li><p>代表例</p><ul><li><p>Eclipse Temurin</p></li><li><p>Amazon Corretto</p></li><li><p>Microsoft Build of OpenJDK</p></li><li><p>Azul Zulu</p></li></ul>
+</li><li><p>Oracle JDKなども存在する</p></li><li><p>商用利用やサポートの条件は配布元やバージョンによって異なるため、業務で使用する際には確認すること</p></li></ul>
+<h4>Javaプログラムが実行されるまでの流れ</h4>
+<ul><li><p>1. Javaのソースコードを記述する</p></li><li><p>2. javacなどのコンパイラでコンパイルする</p></li><li><p>3. バイトコードを含む.classファイルなどが生成される</p></li><li><p>4. JVMによってバイトコードが読み込まれる</p></li><li><p>5. インタプリタやJITコンパイラなどによって処理が実行される</p></li><li><p>対応するJVMが存在すれば、同じバイトコードを異なるOS上で実行できる場合がある</p></li><li><p>Write Once, Run Anywhereという考え方で知られている</p></li><li><p>ただし、OS固有の機能や外部ライブラリなどに依存している場合は、完全に同じ動作が保証されるわけではない</p></li></ul>`,
+      },
+      {
+        Title: "Javaの基本文法",
+        Html: `<h4>Ejima The World</h4>
+<ul><li><p>Main.javaというファイルを作成する</p><div class="code-block"><div class="code-language">java</div><pre><code>public class Main {
+
+    public static void main(String[] args) {
+
+        System.out.println(&quot;Ejima The World!&quot;);
+
+    }
+
+}</code></pre></div>
+</li><li><p>コンパイルする</p><div class="code-block"><div class="code-language">bash</div><pre><code>javac Main.java</code></pre></div>
+</li><li><p>Main.classが生成される</p></li><li><p>実行する</p><div class="code-block"><div class="code-language">bash</div><pre><code>java Main</code></pre></div>
+</li><li><p>Javaのpublicなトップレベルクラスについては、原則としてクラス名とソースファイル名を一致させる必要がある</p></li><li><p>上記の場合はMain.javaとなる</p></li><li><p>新しいJavaでは、ソースファイルを直接実行する方法なども存在する</p></li></ul>`,
+      },
+      {
+        Title: "データ型について",
+        Html: `<ul><li><p>Javaのデータ型は大きく以下の2種類に分類できる</p><ul><li><p>プリミティブ型</p></li><li><p>参照型</p></li></ul>
+</li></ul>
+<h4>プリミティブ型</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">データ型</th><th scope="col">主な用途</th></tr></thead><tbody><tr><td>byte</td><td>8bitの符号付き整数</td></tr><tr><td>short</td><td>16bitの符号付き整数</td></tr><tr><td>int</td><td>32bitの符号付き整数</td></tr><tr><td>long</td><td>64bitの符号付き整数</td></tr><tr><td>float</td><td>単精度浮動小数点数</td></tr><tr><td>double</td><td>倍精度浮動小数点数</td></tr><tr><td>boolean</td><td>true・false</td></tr><tr><td>char</td><td>UTF-16のコード単位1つ</td></tr></tbody></table></div>
+<ul><li><p>バイナリファイルなどを処理する場合には注意すること</p></li></ul>
+<h4>変数の定義</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>int age = 25;
+
+String name = &quot;Ejima&quot;;
+
+boolean isActive = true;
+
+double price = 1000.50;</code></pre></div>
+<h4>ラッパークラスとは</h4>
+<ul><li><p>プリミティブ型に対応するクラスのこと</p></li></ul>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">プリミティブ型</th><th scope="col">ラッパークラス</th></tr></thead><tbody><tr><td>byte</td><td>Byte</td></tr><tr><td>short</td><td>Short</td></tr><tr><td>int</td><td>Integer</td></tr><tr><td>long</td><td>Long</td></tr><tr><td>float</td><td>Float</td></tr><tr><td>double</td><td>Double</td></tr><tr><td>boolean</td><td>Boolean</td></tr><tr><td>char</td><td>Character</td></tr></tbody></table></div>
+<ul><li><p>int型はnullを保持できない</p></li><li><p>Integer型であればnullを保持できる</p><div class="code-block"><div class="code-language">java</div><pre><code>Integer age = null;</code></pre></div>
+</li><li><p>Listなどのジェネリクスではラッパークラスを使用する</p><div class="code-block"><div class="code-language">java</div><pre><code>List&lt;Integer&gt; numbers =
+    new ArrayList&lt;&gt;();</code></pre></div>
+</li><li><p>プリミティブ型とラッパークラスの間で自動的に変換が行われる仕組みを、オートボクシング・アンボクシングと呼ぶ</p></li><li><p>注意点</p><div class="code-block"><div class="code-language">java</div><pre><code>Integer number = null;
+
+int value = number;</code></pre></div>
+</li><li><p>nullをプリミティブ型へアンボクシングしようとするため、NullPointerExceptionが発生する</p></li></ul>
+<h4>BigDecimalとは</h4>
+<ul><li><p>Javaで任意精度の10進数などを扱うためのクラス</p></li><li><p>金額の計算などで使用される</p></li><li><p>C#のdecimalに近い用途で利用できる</p><div class="code-block"><div class="code-language">java</div><pre><code>BigDecimal price =
+    new BigDecimal(&quot;1000.50&quot;);
+
+BigDecimal taxRate =
+    new BigDecimal(&quot;0.10&quot;);
+
+BigDecimal tax =
+    price.multiply(taxRate);</code></pre></div>
+</li><li><p>BigDecimalは通常の+や*などではなく、メソッドを使用して計算する</p></li></ul>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">メソッド</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>add</td><td>加算</td></tr><tr><td>subtract</td><td>減算</td></tr><tr><td>multiply</td><td>乗算</td></tr><tr><td>divide</td><td>除算</td></tr><tr><td>setScale</td><td>小数点以下の桁数などを指定する</td></tr><tr><td>compareTo</td><td>数値として比較する</td></tr></tbody></table></div>
+<ul><li><p>端数処理の指定例</p><div class="code-block"><div class="code-language">java</div><pre><code>BigDecimal result = tax.setScale(
+    0,
+    RoundingMode.DOWN
+);</code></pre></div>
+</li><li><p>RoundingMode.DOWNは0方向への切り捨て</p></li><li><p>double型から直接BigDecimalを生成すると、浮動小数点数の誤差を引き継ぐ場合がある</p></li><li><p>金額や税率などは文字列を使用して生成することも検討する</p></li></ul>`,
+      },
+      {
+        Title: "文字列の比較について",
+        Html: `<ul><li><p>Javaのソースコードを読む際に特に注意するべき内容</p></li></ul>
+<h4>==による比較</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>String a = new String(&quot;ABC&quot;);
+String b = new String(&quot;ABC&quot;);
+
+System.out.println(a == b); // false</code></pre></div>
+<ul><li><p>参照型に対する==は、同じオブジェクトを参照しているかなどを比較する</p></li><li><p>文字列の内容を比較しているわけではない</p></li></ul>
+<h4>equalsによる比較</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>System.out.println(a.equals(b)); // true</code></pre></div>
+<ul><li><p>Stringクラスのequalsを使用すると文字列の内容を比較できる</p></li><li><p>nullの可能性がある場合</p><div class="code-block"><div class="code-language">java</div><pre><code>if (Objects.equals(a, b)) {
+
+    System.out.println(&quot;一致&quot;);
+
+}</code></pre></div>
+</li><li><p>Objects.equalsを使用することでnullを含む比較も行える</p></li></ul>
+<h4>BigDecimalの比較にも注意する</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>BigDecimal a = new BigDecimal(&quot;1.0&quot;);
+BigDecimal b = new BigDecimal(&quot;1.00&quot;);
+
+System.out.println(a.equals(b));     // false
+System.out.println(a.compareTo(b));  // 0</code></pre></div>
+<ul><li><p>equalsは数値だけでなくスケールなども考慮する</p></li><li><p>数値として等しいか判定したい場合はcompareToを使用することがある</p></li></ul>`,
+      },
+      {
+        Title: "条件分岐",
+        Html: `<h4>if文</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>if (score &gt;= 80) {
+
+    System.out.println(&quot;A&quot;);
+
+} else if (score &gt;= 60) {
+
+    System.out.println(&quot;B&quot;);
+
+} else {
+
+    System.out.println(&quot;C&quot;);
+
+}</code></pre></div>
+<h4>switch文</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>switch (status) {
+
+    case 1:
+        System.out.println(&quot;有効&quot;);
+        break;
+
+    case 2:
+        System.out.println(&quot;無効&quot;);
+        break;
+
+    default:
+        System.out.println(&quot;不明&quot;);
+        break;
+
+}</code></pre></div>
+<ul><li><p>従来のswitch文では、breakを記述しないと後続のcaseへ処理が進む場合がある</p></li><li><p>このような動作をフォールスルーと呼ぶ</p></li><li><p>新しいJavaではswitch式なども使用できる</p><div class="code-block"><div class="code-language">java</div><pre><code>String statusName = switch (status) {
+    case 1 -&gt; &quot;有効&quot;;
+    case 2 -&gt; &quot;無効&quot;;
+    default -&gt; &quot;不明&quot;;
+};</code></pre></div>
+</li><li><p>使用可能な構文はJavaのバージョンによって異なる</p></li></ul>`,
+      },
+      {
+        Title: "繰り返し処理",
+        Html: `<h4>for文</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>for (int i = 0; i &lt; 10; i++) {
+
+    System.out.println(i);
+
+}</code></pre></div>
+<h4>拡張for文</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>for (Customer customer : customers) {
+
+    System.out.println(customer.getName());
+
+}</code></pre></div>
+<h4>while文</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>while (count &lt; 10) {
+
+    count++;
+
+}</code></pre></div>`,
+      },
+      {
+        Title: "配列・コレクションについて",
+        Html: `<h4>配列</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>int[] numbers = {10, 20, 30};
+
+System.out.println(numbers[0]);</code></pre></div>
+<ul><li><p>添字は0から始まる</p></li><li><p>要素数を変更することはできない</p></li><li><p>配列の長さを取得する</p><div class="code-block"><div class="code-language">java</div><pre><code>numbers.length</code></pre></div>
+</li></ul>
+<h4>List</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>List&lt;String&gt; names = new ArrayList&lt;&gt;();
+
+names.add(&quot;Ejima&quot;);
+names.add(&quot;Ejimaru&quot;);
+
+System.out.println(names.get(0));</code></pre></div>
+<ul><li><p>JavaのListはインターフェース</p></li><li><p>ArrayListなどが実装クラスとなる</p></li></ul>
+<h4>Map</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>Map&lt;Integer, String&gt; departments =
+    new HashMap&lt;&gt;();
+
+departments.put(1, &quot;営業部&quot;);
+departments.put(2, &quot;開発部&quot;);
+
+System.out.println(departments.get(2));</code></pre></div>
+<ul><li><p>同じキーにputを行うと値が上書きされる場合がある</p></li></ul>
+<h4>主なコレクション</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">インターフェース・クラス</th><th scope="col">主な特徴</th></tr></thead><tbody><tr><td>List</td><td>順序を持つ要素の集合</td></tr><tr><td>ArrayList</td><td>可変長配列を使用したListの実装</td></tr><tr><td>LinkedList</td><td>連結リストを使用した実装</td></tr><tr><td>Map</td><td>キーと値を管理する</td></tr><tr><td>HashMap</td><td>ハッシュテーブルを使用したMapの実装</td></tr><tr><td>Set</td><td>重複しない要素を管理する</td></tr><tr><td>HashSet</td><td>ハッシュテーブルを利用したSetの実装</td></tr><tr><td>Queue</td><td>処理待ちの要素などを管理する</td></tr><tr><td>Deque</td><td>両端から要素を追加・削除できる</td></tr></tbody></table></div>
+<ul><li><p>HashMapやHashSetでは、登録した順番でデータが取得できるとは限らない</p></li></ul>`,
+      },
+      {
+        Title: "メソッドについて",
+        Html: `<div class="code-block"><div class="code-language">java</div><pre><code>public int calculateTotal(
+    int price,
+    int quantity
+) {
+
+    return price * quantity;
+
+}</code></pre></div>
+<ul><li><p>Javaではメソッド名をcamelCaseで記述することが一般的</p></li><li><p>Javaの命名例</p><ul><li><p>calculateTotal</p></li><li><p>getCustomer</p></li></ul>
+</li><li><p>言語による強制ではなく、一般的な命名規則</p></li></ul>
+<h4>Javaの引数は値渡し</h4>
+<ul><li><p>Javaでは引数は値渡しとなる</p></li><li><p>参照型の場合は、オブジェクトへの参照値がコピーされる</p></li><li><p>メソッド内でオブジェクトの内容を変更することはできる場合がある</p></li><li><p>ただし、引数そのものを別のオブジェクトに再代入しても、呼び出し元の変数が差し替わるわけではない</p></li></ul>`,
+      },
+      {
+        Title: "クラスについて",
+        Html: `<div class="code-block"><div class="code-language">java</div><pre><code>public class Customer {
+
+    private int customerId;
+
+    private String name;
+
+    public Customer(
+        int customerId,
+        String name
+    ) {
+        this.customerId = customerId;
+        this.name = name;
+    }
+
+    public int getCustomerId() {
+        return customerId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+}</code></pre></div>
+<ul><li><p>インスタンスを生成する</p><div class="code-block"><div class="code-language">java</div><pre><code>Customer customer =
+    new Customer(1, &quot;Ejima&quot;);
+
+System.out.println(customer.getName());</code></pre></div>
+</li></ul>
+<h4>GetterとSetterについて</h4>
+<ul><li><p>Javaでは、フィールドの値を取得・変更するためのメソッドを定義することが多い</p></li><li><p>Getter</p><ul><li><p>getNameなど</p></li><li><p>値を取得する</p></li></ul>
+</li><li><p>Setter</p><ul><li><p>setNameなど</p></li><li><p>値を設定する</p></li></ul>
+</li></ul>
+<h4>Lombokとは</h4>
+<ul><li><p>Javaのコード生成などを補助するライブラリ</p></li><li><p>GetterやSetter、コンストラクタなどの記述を省略できる場合がある</p><div class="code-block"><div class="code-language">java</div><pre><code>@Getter
+@Setter
+public class Customer {
+
+    private int customerId;
+
+    private String name;
+
+}</code></pre></div>
+</li><li><p>上記ではGetterやSetterがソースコード内に直接記述されていない</p></li><li><p>Lombokによる生成処理などによって使用できるようになる</p></li><li><p>現行解析時にgetNameなどのメソッド定義が見つからない場合は、Lombokなどが使用されていないか確認すること</p></li></ul>`,
+      },
+      {
+        Title: "継承・インターフェース",
+        Html: `<h4>継承</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>public class Animal {
+
+    public void speak() {
+
+        System.out.println(&quot;...&quot;);
+
+    }
+
+}</code></pre></div>
+<div class="code-block"><div class="code-language">java</div><pre><code>public class Dog extends Animal {
+
+    @Override
+    public void speak() {
+
+        System.out.println(&quot;ワン&quot;);
+
+    }
+
+}</code></pre></div>
+<ul><li><p>extendsを使用してクラスを継承する</p></li></ul>
+<h4>インターフェース</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>public interface CustomerService {
+
+    Customer getCustomer(int customerId);
+
+}</code></pre></div>
+<div class="code-block"><div class="code-language">java</div><pre><code>public class CustomerServiceImpl
+    implements CustomerService {
+
+    @Override
+    public Customer getCustomer(int customerId) {
+
+        return new Customer(
+            customerId,
+            &quot;Ejima&quot;
+        );
+
+    }
+
+}</code></pre></div>
+<ul><li><p>implementsを使用してインターフェースを実装する</p></li></ul>
+<h4>アクセス修飾子</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">修飾子</th><th scope="col">主なアクセス範囲</th></tr></thead><tbody><tr><td>public</td><td>外部からアクセスできる</td></tr><tr><td>private</td><td>宣言したクラスなどの内部</td></tr><tr><td>protected</td><td>同一パッケージや派生クラスなど</td></tr><tr><td>指定なし</td><td>原則として同一パッケージ内</td></tr></tbody></table></div>
+<ul><li><p>JavaのprotectedとC#のprotectedは完全に同じ意味ではない</p></li><li><p>Javaでは修飾子を指定しない場合、package-privateと呼ばれるアクセス範囲となることがある</p></li></ul>
+<h4>finalとは</h4>
+<ul><li><p>使用する対象によって意味が異なる</p></li><li><p>変数</p><ul><li><p>値の再代入を制限する</p></li></ul>
+</li><li><p>メソッド</p><ul><li><p>オーバーライドを禁止する</p></li></ul>
+</li><li><p>クラス</p><ul><li><p>継承を禁止する</p></li></ul>
+<div class="code-block"><div class="code-language">java</div><pre><code>public static final int MAX_COUNT = 100;</code></pre></div>
+</li><li><p>定数などの定義にも使用される</p></li><li><p>finalな参照型変数であっても、参照先のオブジェクトの内容まで変更不可能になるとは限らない</p></li></ul>`,
+      },
+      {
+        Title: "アノテーションとは",
+        Html: `<ul><li><p>Annotationと記述する</p></li><li><p>クラスやメソッド、フィールドなどに追加情報を付与するための仕組み</p></li><li><p>@から始まる記述として見かけることが多い</p><div class="code-block"><div class="code-language">java</div><pre><code>@Override
+public String toString() {
+    return &quot;Customer&quot;;
+}</code></pre></div>
+</li><li><p>@Override</p><ul><li><p>オーバーライドするメソッドであることを示す</p></li></ul>
+</li><li><p>@Deprecated</p><ul><li><p>非推奨となっている機能などを示す</p></li></ul>
+</li><li><p>Springなどのフレームワークでは、アノテーションを使用して様々な機能を設定する</p></li></ul>`,
+      },
+      {
+        Title: "Stream APIとは",
+        Html: `<ul><li><p>コレクションなどのデータに対して抽出・変換・集計などを行うための仕組み</p></li><li><p>C#のLINQのようなもの</p><div class="code-block"><div class="code-language">java</div><pre><code>List&lt;Customer&gt; activeCustomers =
+    customers.stream()
+        .filter(x -&gt; x.isActive())
+        .sorted(
+            Comparator.comparingInt(
+                Customer::getCustomerId
+            )
+        )
+        .collect(Collectors.toList());</code></pre></div>
+</li><li><p>主なメソッド</p><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">JavaのStream API</th><th scope="col">C#のLINQでのイメージ</th></tr></thead><tbody><tr><td>filter</td><td>Where</td></tr><tr><td>map</td><td>Select</td></tr><tr><td>sorted</td><td>OrderBy</td></tr><tr><td>distinct</td><td>Distinct</td></tr><tr><td>anyMatch</td><td>Any</td></tr><tr><td>allMatch</td><td>All</td></tr><tr><td>count</td><td>Count</td></tr><tr><td>findFirst</td><td>FirstOrDefaultなど</td></tr><tr><td>collect</td><td>ToListなど</td></tr></tbody></table></div>
+</li><li><p>Streamの中間操作は遅延評価される</p></li><li><p>終端操作が行われた際に、実際の処理が実行される</p></li><li><p>Streamは原則として一度使用したものを再利用できない</p></li></ul>
+<h4>Optionalとは</h4>
+<ul><li><p>値が存在する場合と存在しない場合を表現するためのクラス</p><div class="code-block"><div class="code-language">java</div><pre><code>Optional&lt;Customer&gt; result =
+    customers.stream()
+        .filter(x -&gt; x.getCustomerId() == 1)
+        .findFirst();</code></pre></div>
+<div class="code-block"><div class="code-language">java</div><pre><code>result.ifPresent(customer -&gt;
+    System.out.println(customer.getName())
+);</code></pre></div>
+</li><li><p>値が存在しない可能性を明示的に扱うことができる</p></li><li><p>Optionalを使用すればnullに関する問題がすべて解決するわけではない</p></li></ul>`,
+      },
+      {
+        Title: "例外処理について",
+        Html: `<div class="code-block"><div class="code-language">java</div><pre><code>try {
+
+    int number =
+        Integer.parseInt(&quot;ABC&quot;);
+
+} catch (NumberFormatException ex) {
+
+    System.out.println(ex.getMessage());
+
+} finally {
+
+    System.out.println(&quot;終了&quot;);
+
+}</code></pre></div>
+<h4>チェック例外と非チェック例外</h4>
+<ul><li><p>Javaでは例外の扱いについて、C#と異なる特徴が存在する</p></li><li><p>チェック例外（Checked Exception）</p><ul><li><p>コンパイラによってcatchやthrowsによる対応が要求される例外</p></li><li><p>IOExceptionなど</p></li></ul>
+</li><li><p>非チェック例外（Unchecked Exception）</p><ul><li><p>コンパイラによってcatchやthrowsによる対応が必須とはされない例外</p></li><li><p>NullPointerException</p></li><li><p>IllegalArgumentException</p></li><li><p>ArithmeticException</p></li><li><p>など</p></li></ul>
+</li></ul>
+<h4>throwsとは</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>public String readFile() throws IOException {
+
+    return Files.readString(
+        Path.of(&quot;sample.txt&quot;)
+    );
+
+}</code></pre></div>
+<ul><li><p>メソッドがIOExceptionを呼び出し元へ送出する可能性があることを宣言している</p></li><li><p>呼び出し元では例外を処理するか、さらにthrowsなどで宣言する必要がある</p></li></ul>
+<h4>try-with-resources</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>try (
+    BufferedReader reader =
+        Files.newBufferedReader(
+            Path.of(&quot;sample.txt&quot;)
+        )
+) {
+
+    String line;
+
+    while ((line = reader.readLine()) != null) {
+
+        System.out.println(line);
+
+    }
+
+}</code></pre></div>
+<ul><li><p>処理終了時に対象のリソースなどを自動的に解放する</p></li></ul>`,
+      },
+      {
+        Title: "ファイル操作",
+        Html: `<div class="code-block"><div class="code-language">java</div><pre><code>Path path = Path.of(&quot;sample.txt&quot;);
+
+Files.writeString(path, &quot;Hello Java&quot;);
+
+String content = Files.readString(path);</code></pre></div>
+<ul><li><p>java.nio.file.Filesなどを使用してファイルを操作できる</p></li><li><p>上記のメソッドはJava 11以降で使用できる</p></li><li><p>古いJavaではFileReaderやFileWriter、BufferedReaderなどを使用している場合もある</p></li></ul>`,
+      },
+      {
+        Title: "Javaの日付・時刻について",
+        Html: `<ul><li><p>古いJavaではjava.util.DateやCalendarなどが使用されていた</p></li><li><p>Java 8以降ではjava.timeパッケージが利用できる</p></li></ul>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">クラス</th><th scope="col">主な用途</th></tr></thead><tbody><tr><td>LocalDate</td><td>日付のみ</td></tr><tr><td>LocalTime</td><td>時刻のみ</td></tr><tr><td>LocalDateTime</td><td>タイムゾーンを持たない日付・時刻</td></tr><tr><td>ZonedDateTime</td><td>タイムゾーンを含む日付・時刻</td></tr><tr><td>OffsetDateTime</td><td>UTCからのオフセットを含む日付・時刻</td></tr><tr><td>Instant</td><td>時系列上の特定の瞬間</td></tr><tr><td>DateTimeFormatter</td><td>日付・時刻の書式設定</td></tr></tbody></table></div>
+<ul><li><p>現在の日付を取得する</p><div class="code-block"><div class="code-language">java</div><pre><code>LocalDate today = LocalDate.now();</code></pre></div>
+</li><li><p>文字列から日付に変換する</p><div class="code-block"><div class="code-language">java</div><pre><code>LocalDate date =
+    LocalDate.parse(&quot;2026-12-01&quot;);</code></pre></div>
+</li><li><p>DateTimeFormatterなどを使用して日付の形式を指定できる</p></li><li><p>古いSimpleDateFormatはスレッドセーフではないため、複数スレッドから共有して使用する場合などに注意する</p></li></ul>`,
+      },
+      {
+        Title: "JDBCとは",
+        Html: `<ul><li><p>Javaからデータベースへ接続・操作するための標準API</p></li><li><p>Java Database Connectivityと呼ばれる</p></li></ul>
+<h4>主なJDBCの型</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">型</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>Connection</td><td>DB接続を管理する</td></tr><tr><td>Statement</td><td>SQL文を実行する</td></tr><tr><td>PreparedStatement</td><td>パラメータ付きSQL文などを実行する</td></tr><tr><td>ResultSet</td><td>SQL文の取得結果などを保持する</td></tr><tr><td>CallableStatement</td><td>ストアドプロシージャなどを呼び出す</td></tr></tbody></table></div>
+<h4>DBへの接続例</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>String sql = &quot;&quot;&quot;
+    SELECT
+        CustomerName
+    FROM
+        Customers
+    WHERE
+        CustomerId = ?
+    &quot;&quot;&quot;;
+
+try (
+    Connection connection =
+        DriverManager.getConnection(
+            url,
+            user,
+            password
+        );
+
+    PreparedStatement statement =
+        connection.prepareStatement(sql)
+) {
+
+    statement.setInt(1, 1001);
+
+    try (ResultSet result =
+        statement.executeQuery()) {
+
+        while (result.next()) {
+
+            System.out.println(
+                result.getString(&quot;CustomerName&quot;)
+            );
+
+        }
+
+    }
+
+}</code></pre></div>
+<ul><li><p>PreparedStatementを使用することでSQLパラメータを設定できる</p></li><li><p>JDBCではパラメータの位置は通常1から始まる</p></li><li><p>上記のテキストブロックによるSQLの記述はJava 15以降を想定している</p></li><li><p>実行には対象DBに対応したJDBCドライバなどが必要となる</p></li></ul>
+<h4>トランザクションについて</h4>
+<div class="code-block"><div class="code-language">java</div><pre><code>connection.setAutoCommit(false);
+
+try {
+
+    // データ更新処理
+
+    connection.commit();
+
+} catch (SQLException ex) {
+
+    connection.rollback();
+
+    throw ex;
+
+}</code></pre></div>
+<ul><li><p>JDBCでは通常、自動コミットが有効となっている</p></li><li><p>複数の処理を1つのトランザクションとして扱う際には、設定やフレームワークによる管理方法を確認すること</p></li></ul>`,
+      },
+      {
+        Title: "JavaにおけるDB関連の技術",
+        Html: `<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">技術</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>JDBC</td><td>DBへ接続するための標準API</td></tr><tr><td>JPA・Jakarta Persistence</td><td>ORMなどに関する仕様</td></tr><tr><td>Hibernate</td><td>ORMの実装など</td></tr><tr><td>MyBatis</td><td>SQLマッピングフレームワーク</td></tr><tr><td>Spring Data JPA</td><td>JPAなどを利用したデータアクセスの補助</td></tr></tbody></table></div>
+<ul><li><p>JPAは特定のORM製品の名称ではなく仕様</p></li><li><p>Hibernateなどがその仕様の実装を提供する</p></li><li><p>古いJavaの業務システムではMyBatisや、その前身であるiBATISなどを使用している場合もある</p></li><li><p>SQL文がJavaのソースコードではなくXMLファイルに記述されていることもある</p></li></ul>`,
+      },
+      {
+        Title: "Javaのパッケージについて",
+        Html: `<div class="code-block"><div class="code-language">java</div><pre><code>package com.example.customer;</code></pre></div>
+<ul><li><p>クラスなどの名前を分類・管理するための仕組み</p></li><li><p>別のパッケージ内の型などを参照する</p><div class="code-block"><div class="code-language">java</div><pre><code>import java.util.List;
+import java.util.ArrayList;</code></pre></div>
+</li><li><p>com.exampleなど、ドメイン名を逆順にした形式が使用されることが多い</p></li><li><p>これは一般的な命名規則であり、必ず実在するドメインを用意する必要があるわけではない</p></li></ul>`,
+      },
+      {
+        Title: "JAR・WAR・EARとは",
+        Html: `<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">ファイル形式</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>.class</td><td>Javaのバイトコードなどを保持する</td></tr><tr><td>.jar</td><td>クラスファイルやリソースなどをまとめたアーカイブ</td></tr><tr><td>.war</td><td>Webアプリケーション用のアーカイブ</td></tr><tr><td>.ear</td><td>エンタープライズアプリケーション用のアーカイブ</td></tr></tbody></table></div>
+<ul><li><p>JARはJava Archiveの略称</p></li><li><p>実行可能なJARであれば、以下のように起動できる</p><div class="code-block"><div class="code-language">bash</div><pre><code>java -jar sample.jar</code></pre></div>
+</li><li><p>WARはTomcatなどの対応するサーバー環境へ配置して使用されることがある</p></li><li><p>Spring Bootなどでは、Webサーバーを組み込んだ実行可能JARとして配布する構成も多い</p></li></ul>`,
+      },
+      {
+        Title: "Mavenとは",
+        Html: `<ul><li><p>Javaなどのプロジェクトにおける依存関係の管理やビルドなどを行うためのツール</p></li><li><p>pom.xmlというファイルによってプロジェクトの設定などを管理する</p></li><li><p>主な用途</p><ul><li><p>外部ライブラリの取得</p></li><li><p>コンパイル</p></li><li><p>テスト</p></li><li><p>JARやWARの生成</p></li><li><p>ビルド処理の管理</p></li></ul>
+</li><li><p>pom.xmlに記述される主な情報</p><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">項目</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>groupId</td><td>プロジェクトやライブラリの所属など</td></tr><tr><td>artifactId</td><td>プロジェクトやライブラリの名称</td></tr><tr><td>version</td><td>バージョン</td></tr><tr><td>dependencies</td><td>使用するライブラリなど</td></tr><tr><td>build</td><td>ビルドに関する設定</td></tr></tbody></table></div>
+</li><li><p>主なコマンド</p><div class="code-block"><div class="code-language">bash</div><pre><code>mvn clean
+mvn compile
+mvn test
+mvn package
+mvn install</code></pre></div>
+</li><li><p>mvn installは、ビルドした成果物をローカルMavenリポジトリへ登録する処理などを行う</p></li><li><p>npm installとまったく同じ意味ではない</p></li></ul>`,
+      },
+      {
+        Title: "Gradleとは",
+        Html: `<ul><li><p>Mavenと同様に依存関係の管理やビルドなどに使用されるツール</p></li><li><p>GroovyやKotlinによるDSLなどを使用してビルド設定を記述する</p></li><li><p>主な設定ファイル</p><ul><li><p>build.gradle</p></li><li><p>build.gradle.kts</p></li><li><p>settings.gradle</p></li><li><p>settings.gradle.kts</p></li></ul>
+</li><li><p>Gradle Wrapperを使用したビルド例</p><div class="code-block"><div class="code-language">bash</div><pre><code>./gradlew build</code></pre></div>
+</li><li><p>Windowsの場合</p><div class="code-block"><div class="code-language">bat</div><pre><code>gradlew.bat build</code></pre></div>
+</li><li><p>Wrapperを使用することで、プロジェクトに指定されたGradleのバージョンを利用しやすくなる</p></li><li><p>MavenにもMaven Wrapperが存在する</p></li></ul>`,
+      },
+      {
+        Title: "SpringとSpring Bootについて",
+        Html: `<h4>Spring Frameworkとは</h4>
+<ul><li><p>Javaを使用した業務システムなどの開発用フレームワーク</p></li><li><p>依存性注入やトランザクション管理などの機能を提供する</p></li></ul>
+<h4>Spring Bootとは</h4>
+<ul><li><p>Springを使用したアプリケーションを構築しやすくするための仕組み</p></li><li><p>自動設定や組み込みWebサーバーなどを利用できる</p></li><li><p>Spring BootのWeb APIの例</p><div class="code-block"><div class="code-language">java</div><pre><code>@RestController
+@RequestMapping(&quot;/api/customers&quot;)
+public class CustomerController {
+
+    @GetMapping
+    public String getCustomers() {
+
+        return &quot;Customer List&quot;;
+
+    }
+
+}</code></pre></div>
+</li><li><p>/api/customersに対するGETリクエストを処理する</p></li></ul>
+<h4>Springでよく見かけるアノテーション</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">アノテーション</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>@SpringBootApplication</td><td>Spring Bootの主要な設定をまとめて指定する</td></tr><tr><td>@Controller</td><td>Controllerとして登録する</td></tr><tr><td>@RestController</td><td>REST API向けのControllerとして扱う</td></tr><tr><td>@RequestMapping</td><td>リクエストの対応関係などを定義する</td></tr><tr><td>@GetMapping</td><td>GETリクエストの処理を定義する</td></tr><tr><td>@PostMapping</td><td>POSTリクエストの処理を定義する</td></tr><tr><td>@Service</td><td>Serviceとして登録する</td></tr><tr><td>@Repository</td><td>データアクセス層のコンポーネントなどを登録する</td></tr><tr><td>@Component</td><td>Springの管理対象となるコンポーネントを定義する</td></tr><tr><td>@Autowired</td><td>依存関係の注入などを指定する</td></tr><tr><td>@Transactional</td><td>トランザクション管理などを指定する</td></tr><tr><td>@Configuration</td><td>設定用クラスを定義する</td></tr><tr><td>@Bean</td><td>Springによる管理対象オブジェクトを定義する</td></tr></tbody></table></div>
+<ul><li><p>@Transactionalを付ければ、どのような呼び出し方でも必ずトランザクションが有効になるわけではない</p></li><li><p>プロキシによる処理や呼び出し方法、例外の種類などに注意する</p></li></ul>`,
+      },
+      {
+        Title: "Servlet・JSP・Tomcatについて",
+        Html: `<ul><li><p>古いJavaのWebシステムを解析する際に見かけることがある</p></li></ul>
+<h4>Servlet</h4>
+<ul><li><p>Javaを使用してHTTPリクエストやレスポンスなどを処理するための技術</p></li><li><p>代表的な処理</p><ul><li><p>doGet</p></li><li><p>doPost</p></li><li><p>init</p></li><li><p>destroy</p></li></ul>
+</li></ul>
+<h4>JSP</h4>
+<ul><li><p>JavaServer Pagesの略称として知られる</p></li><li><p>現在の仕様名称はJakarta Pages</p></li><li><p>HTMLなどを動的に生成するための技術</p></li><li><p>.jspファイルとして記述される</p></li><li><p>古いシステムではJSP内にJavaコードが直接記述されている場合もある</p></li></ul>
+<h4>Tomcat</h4>
+<ul><li><p>Apache Tomcatと呼ばれる</p></li><li><p>ServletやJSPなどを実行するためのサーバーソフトウェア</p></li><li><p>Servletコンテナと呼ばれる</p></li><li><p>TomcatとApache HTTP Serverは別のソフトウェア</p></li></ul>
+<h4>javaxとjakartaについて</h4>
+<ul><li><p>古いJavaのソースコードでは以下のような記述を見かけることがある</p><div class="code-block"><div class="code-language">java</div><pre><code>import javax.servlet.http.HttpServlet;</code></pre></div>
+</li><li><p>新しいJakarta EE系の環境では以下のような記述が使用される場合がある</p><div class="code-block"><div class="code-language">java</div><pre><code>import jakarta.servlet.http.HttpServlet;</code></pre></div>
+</li><li><p>Java EEからJakarta EEへの移行に伴う名前空間の変更などが関係している</p></li><li><p>すべてのjavaxパッケージがjakartaに変更されたわけではない</p></li><li><p>ライブラリやアプリケーションサーバーの対応バージョンを確認すること</p></li></ul>`,
+      },
+      {
+        Title: "Javaの一般的なプロジェクト構成",
+        Html: `<div class="code-block"><div class="code-language">text</div><pre><code>sample-project/
+    pom.xml
+    src/
+        main/
+            java/
+                com/example/
+                    Application.java
+                    controller/
+                    service/
+                    repository/
+            resources/
+                application.properties
+        test/
+            java/
+    target/</code></pre></div>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">ディレクトリ・ファイル</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>src/main/java</td><td>Javaのソースコード</td></tr><tr><td>src/main/resources</td><td>設定ファイルやSQLなど</td></tr><tr><td>src/test/java</td><td>テストコード</td></tr><tr><td>pom.xml</td><td>Mavenの設定ファイル</td></tr><tr><td>build.gradle</td><td>Gradleの設定ファイル</td></tr><tr><td>target</td><td>Mavenのビルド成果物など</td></tr><tr><td>build</td><td>Gradleのビルド成果物など</td></tr><tr><td>application.properties</td><td>Spring Bootなどの設定</td></tr><tr><td>application.yml</td><td>YAML形式の設定</td></tr><tr><td>web.xml</td><td>従来のJava Webアプリケーションなどの設定</td></tr></tbody></table></div>
+<ul><li><p>プロジェクトによって構成は異なる</p></li></ul>`,
+      },
+      {
+        Title: "JAVA_HOMEとは",
+        Html: `<ul><li><p>Javaのインストール先などを指定するために使用される環境変数</p><div class="code-block"><div class="code-language">bash</div><pre><code>export JAVA_HOME=/path/to/jdk
+
+export PATH=&quot;$JAVA_HOME/bin:$PATH&quot;</code></pre></div>
+</li><li><p>MavenやGradleなどが使用するJavaの実行環境に関係する場合がある</p></li><li><p>使用中のJavaのバージョンを確認する</p><div class="code-block"><div class="code-language">bash</div><pre><code>java -version
+javac -version</code></pre></div>
+</li><li><p>複数のJavaがインストールされている場合、JAVA_HOMEとPATHが異なるJDKを参照している可能性もある</p></li></ul>`,
+      },
+      {
+        Title: "Javaを実際に動かしてみる",
+        Html: `<ul><li><p>Ubuntuなどでは、学習用にJDKを導入できる</p><div class="code-block"><div class="code-language">bash</div><pre><code>sudo apt update
+sudo apt install default-jdk</code></pre></div>
+</li><li><p>バージョンを確認する</p><div class="code-block"><div class="code-language">bash</div><pre><code>java -version
+javac -version</code></pre></div>
+</li><li><p>default-jdkによってインストールされるJDKのバージョンはOSによって異なる</p></li><li><p>業務プロジェクトでは指定されたバージョンのJDKを使用すること</p></li></ul>`,
+      },
+      {
+        Title: "Javaのソースコードを解析する際のポイント",
+        Html: `<ul><li><p>1. 使用しているJavaのバージョンを確認する</p></li><li><p>2. pom.xmlやbuild.gradleを確認する</p></li><li><p>3. 使用しているフレームワークを確認する</p></li><li><p>4. ServletやControllerなど、処理の開始地点を特定する</p></li><li><p>5. ServiceやRepositoryなどを追っていく</p></li><li><p>6. SQL文やMyBatisのXMLファイルなどを確認する</p></li><li><p>7. application.propertiesやweb.xmlなどを確認する</p></li><li><p>8. equalsと==による比較の違いに注意する</p></li><li><p>9. 金額計算のBigDecimalや丸め処理を確認する</p></li><li><p>10. 例外処理やトランザクションの範囲を確認する</p></li><li><p>11. アノテーションによって追加される処理を確認する</p></li><li><p>12. 使用しているAPサーバーなどを確認する</p></li><li><p>古いJavaのシステムではXMLによる設定が多い場合もある</p></li><li><p>ソースコードだけでは処理の関連性が分からない場合は、設定ファイルやフレームワークの機能についても調査すること</p></li></ul>`,
+      },
+      {
+        Title: "まとめ",
+        Html: `<ul><li><p>Javaは業務システムなどで広く使用されてきたプログラミング言語</p></li><li><p>JVMを使用してプログラムを実行する</p></li><li><p>JDKはJavaの開発環境</p></li><li><p>C#とは基本文法が似ている</p></li><li><p>文字列比較やプリミティブ型、例外処理などに違いが存在する</p></li><li><p>MavenやGradleを使用して依存関係の管理やビルドなどを行う</p></li><li><p>Web開発ではSpring BootやServlet、JSPなどを見かけることがある</p></li><li><p>現行解析ではJavaのソースコード以外に、XMLや設定ファイルなども確認することが重要</p></li><li><p>新規で書く機会はあまりないと思う</p></li></ul>`,
+      },
+      {
+        Title: "参考サイト",
+        Html: `<ul><li><p><a href="https://qiita.com/tags/java" target="_blank" rel="noopener noreferrer">https://qiita.com/tags/java</a></p></li><li><p><a href="https://qiita.com/automation2025/items/bac9c319b8c98d91d9ea" target="_blank" rel="noopener noreferrer">https://qiita.com/automation2025/items/bac9c319b8c98d91d9ea</a></p></li><li><p><a href="https://qiita.com/kitune_programer/items/b9d0d19dcfb9d201008c" target="_blank" rel="noopener noreferrer">https://qiita.com/kitune_programer/items/b9d0d19dcfb9d201008c</a></p></li></ul>`,
+      },
+    ],
+  },
+  {
+    Id: "note-perl-basics",
+    Title: "Perlの基本について",
+    CategoryId: "language",
+    IntroHtml: `<ul><li><p>2ちゃんねるはPerlで作られていたらしい</p></li><li><p>今後書く機会はマジでないと思う</p></li></ul>`,
+    Sections: [
+      {
+        Title: "Perlとは",
+        Html: `<ul><li><p>Perlとは</p><ul><li><p>1987年に最初のバージョンが公開された</p></li><li><p>文字列の加工やテキスト処理などを得意とする</p></li><li><p>正規表現を使用した処理を比較的簡潔に記述できる</p></li><li><p>動的型付け言語であり、変数の型などを柔軟に扱うことができる</p></li><li><p>LinuxやWindows、macOSなどで動作する</p></li></ul>
+</li><li><p>主な用途</p><ul><li><p>テキストファイルの加工</p></li><li><p>ログファイルの解析</p></li><li><p>データ変換処理</p></li><li><p>バッチ処理</p></li><li><p>サーバーの運用管理</p></li><li><p>Webアプリケーション</p></li><li><p>CGIを使用した掲示板や問い合わせフォーム</p></li><li><p>システム管理用のスクリプト</p></li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "Perlの特徴",
+        Html: `<ul><li><p>文字列処理を簡潔に記述できる</p></li><li><p>正規表現が言語の機能として組み込まれている</p></li><li><p>ファイル操作やOS関連の処理などを行いやすい</p></li><li><p>UNIX系OSとの相性が良い</p></li><li><p>同じ処理を様々な方法で記述できる</p></li><li><p>Perlには以下のような思想が存在する</p><p>There's more than one way to do it.</p>
+</li><li><p>TMTOWTDIと略されることもある</p></li><li><p>要は、同じ目的を達成するための方法は1つではないという考え方</p></li><li><p>柔軟な記述ができる反面、開発者によってコードの書き方が大きく異なる場合がある</p></li><li><p>極端に短く記述されたコードなどは、現行解析時に理解しづらい場合もある</p></li></ul>`,
+      },
+      {
+        Title: "PerlとRakuについて",
+        Html: `<ul><li><p>Perl 6という名称の言語が開発されていた</p></li><li><p>Perl 6は後にRakuという名称へ変更された</p></li><li><p>RakuとPerl 5は異なる言語として開発されている</p></li><li><p>単純にPerl 5のコードをRakuで実行できるわけではない</p></li><li><p>今回の資料では一般的なPerl 5を対象とする</p></li></ul>`,
+      },
+      {
+        Title: "Perlの実行方法",
+        Html: `<h4>Ejima The World</h4>
+<ul><li><p>sample.plというファイルを作成する</p><div class="code-block"><div class="code-language">perl</div><pre><code>use strict;
+use warnings;
+
+print &quot;Ejima The World!\\n&quot;;</code></pre></div>
+</li><li><p>ターミナル上で以下のコマンドを実行する</p><div class="code-block"><div class="code-language">bash</div><pre><code>perl sample.pl</code></pre></div>
+</li><li><p>Perlは一般的にソースコードをPerlの実行環境へ渡して実行する</p></li><li><p>C#やJavaのように、開発者が事前に実行ファイルなどを生成する操作は通常必要ない</p></li><li><p>ただし、Perlの内部では実行前にソースコードの解析・コンパイルなどが行われている</p></li></ul>
+<h4>シバンとは（VIVANT）</h4>
+<ul><li><p>Shebangと記述する</p></li><li><p>Linuxなどのスクリプトファイルの先頭に記述される#!から始まる行</p><div class="code-block"><div class="code-language">perl</div><pre><code>#!/usr/bin/env perl
+
+use strict;
+use warnings;
+
+print &quot;Hello Ejima!\\n&quot;;</code></pre></div>
+</li><li><p>どのプログラムを使用してスクリプトを実行するのか指定している</p></li><li><p>実行権限を付与する</p><div class="code-block"><div class="code-language">bash</div><pre><code>chmod +x sample.pl</code></pre></div>
+</li><li><p>スクリプトを実行する</p><div class="code-block"><div class="code-language">bash</div><pre><code>./sample.pl</code></pre></div>
+</li><li><p>古いCGIでは以下のような記述を見かけることもある</p><div class="code-block"><div class="code-language">perl</div><pre><code>#!/usr/local/bin/perl</code></pre></div>
+</li><li><p>Perlのインストール先を固定して指定している</p></li><li><p>サーバーを移行する際は、指定されたパスにPerlが存在するか確認すること</p></li></ul>`,
+      },
+      {
+        Title: "use strictとuse warningsについて",
+        Html: `<div class="code-block"><div class="code-language">perl</div><pre><code>use strict;
+use warnings;</code></pre></div>
+<ul><li><p>Perlのプログラムを記述する際には、基本的に指定しておくことが望ましい</p></li></ul>
+<h4>use strict</h4>
+<ul><li><p>曖昧な記述などに対して制約を設ける</p></li><li><p>未宣言の変数などを使用してしまう問題を検出しやすくなる</p></li></ul>
+<h4>use warnings</h4>
+<ul><li><p>問題が発生する可能性のある記述などについて警告を表示する</p></li><li><p>未初期化の値の使用などを検出できる場合がある</p></li><li><p>古いPerlのソースコードでは、これらが指定されていない場合もある</p></li><li><p>変数がどこで定義されているのか分かりづらい場合などがあるため注意する</p></li></ul>`,
+      },
+      {
+        Title: "Perlの変数について",
+        Html: `<ul><li><p>Perlでは変数名の先頭に特殊な記号を付けて記述する</p></li><li><p>このような記号をシジル（Sigil）と呼ぶことがある</p></li></ul>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">記号</th><th scope="col">主な種類</th></tr></thead><tbody><tr><td>$</td><td>スカラー</td></tr><tr><td>@</td><td>配列</td></tr><tr><td>%</td><td>ハッシュ</td></tr><tr><td>&amp;</td><td>サブルーチンなど</td></tr><tr><td>*</td><td>型グロブなど</td></tr></tbody></table></div>
+<ul><li><p>最初は$・@・%の3種類を理解しておけば良い</p></li></ul>
+<h4>スカラー変数</h4>
+<ul><li><p>1つの値を保持する変数</p><div class="code-block"><div class="code-language">perl</div><pre><code>my $name = &quot;Ejima&quot;;
+
+my $age = 25;
+
+my $price = 1000.50;</code></pre></div>
+</li><li><p>C#などとは異なり、intやstringといった型を明示的に指定していない</p></li><li><p>使用される演算子や処理内容によって数値や文字列として扱われる場合がある</p></li></ul>
+<h4>my・our・localの違い</h4>
+<ul><li><p>my</p><ul><li><p>レキシカルスコープを持つ変数を定義する</p></li></ul>
+</li><li><p>our</p><ul><li><p>パッケージ変数を指定したスコープ内から参照できるようにする</p></li></ul>
+</li><li><p>local</p><ul><li><p>パッケージ変数などの値を動的なスコープ内で一時的に変更する</p></li></ul>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $name = &quot;Ejima&quot;;</code></pre></div>
+</li><li><p>通常のローカル変数を定義する場合はmyを使用することが多い</p></li><li><p>localという名前だが、C#における一般的なローカル変数の宣言と同じではない</p></li></ul>`,
+      },
+      {
+        Title: "配列について",
+        Html: `<div class="code-block"><div class="code-language">perl</div><pre><code>my @names = (
+    &quot;Ejima&quot;,
+    &quot;Ejimaru&quot;,
+    &quot;Ejiko&quot;
+);</code></pre></div>
+<ul><li><p>@から始まる変数は配列</p></li><li><p>配列の要素を取得する</p><div class="code-block"><div class="code-language">perl</div><pre><code>print $names[0];</code></pre></div>
+</li><li><p>配列そのものを表す際には@</p></li><li><p>配列内の1つの要素を取得する際には$</p></li><li><p>要素単体はスカラーとして扱われるため</p></li><li><p>配列の添字は0から始まる</p></li></ul>
+<h4>配列の追加・削除</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my @numbers = (1, 2, 3);
+
+push @numbers, 4;
+
+my $last = pop @numbers;</code></pre></div>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">関数</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>push</td><td>配列の末尾へ要素を追加する</td></tr><tr><td>pop</td><td>配列の末尾から要素を取り出す</td></tr><tr><td>unshift</td><td>配列の先頭へ要素を追加する</td></tr><tr><td>shift</td><td>配列の先頭から要素を取り出す</td></tr><tr><td>splice</td><td>配列の一部を取り出す・置き換える</td></tr></tbody></table></div>
+<h4>配列の件数を取得する</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my @numbers = (10, 20, 30);
+
+my $count = scalar @numbers;
+
+print $count; # 3</code></pre></div>
+<ul><li><p>最後の添字を取得する</p><div class="code-block"><div class="code-language">perl</div><pre><code>print $#numbers; # 2</code></pre></div>
+</li><li><p>配列の件数と最後の添字は異なる</p></li></ul>`,
+      },
+      {
+        Title: "ハッシュについて",
+        Html: `<ul><li><p>キーと値の組み合わせでデータを管理する仕組み</p></li><li><p>C#のDictionaryやJavaのMapなどに近いもの</p><div class="code-block"><div class="code-language">perl</div><pre><code>my %departments = (
+    1 =&gt; &quot;営業部&quot;,
+    2 =&gt; &quot;開発部&quot;,
+    3 =&gt; &quot;総務部&quot;
+);</code></pre></div>
+</li><li><p>値を取得する</p><div class="code-block"><div class="code-language">perl</div><pre><code>print $departments{2};</code></pre></div>
+</li><li><p>新しい値を登録する</p><div class="code-block"><div class="code-language">perl</div><pre><code>$departments{4} = &quot;人事部&quot;;</code></pre></div>
+</li><li><p>キーが存在するか判定する</p><div class="code-block"><div class="code-language">perl</div><pre><code>if (exists $departments{2}) {
+    print &quot;存在します\\n&quot;;
+}</code></pre></div>
+</li><li><p>キーを削除する</p><div class="code-block"><div class="code-language">perl</div><pre><code>delete $departments{2};</code></pre></div>
+</li></ul>
+<h4>ハッシュの繰り返し処理</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>foreach my $key (keys %departments) {
+
+    print &quot;$key : $departments{$key}\\n&quot;;
+
+}</code></pre></div>
+<ul><li><p>ハッシュのキーが登録した順番で取得されるとは限らない</p></li><li><p>順番が必要な場合はsortなどを使用する</p><div class="code-block"><div class="code-language">perl</div><pre><code>foreach my $key (
+    sort { $a &lt;=&gt; $b } keys %departments
+) {
+
+    print &quot;$key : $departments{$key}\\n&quot;;
+
+}</code></pre></div>
+</li></ul>`,
+      },
+      {
+        Title: "リファレンスについて",
+        Html: `<ul><li><p>配列やハッシュなどを参照するための仕組み</p></li><li><p>複雑なデータ構造を作成する際などに使用される</p></li></ul>
+<h4>配列リファレンス</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $numbers = [10, 20, 30];
+
+print $numbers-&gt;[0];</code></pre></div>
+<ul><li><p>[]を使用して無名配列のリファレンスを作成している</p></li></ul>
+<h4>ハッシュリファレンス</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $customer = {
+    id   =&gt; 1001,
+    name =&gt; &quot;Ejima&quot;
+};
+
+print $customer-&gt;{name};</code></pre></div>
+<ul><li><p>{}を使用して無名ハッシュのリファレンスを作成している</p></li><li><p>-&gt;を使用して参照先の要素などにアクセスする</p></li></ul>
+<h4>複数のデータ構造を組み合わせる</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $customers = [
+    {
+        id   =&gt; 1,
+        name =&gt; &quot;Ejima&quot;
+    },
+    {
+        id   =&gt; 2,
+        name =&gt; &quot;Ejimaru&quot;
+    }
+];
+
+print $customers-&gt;[0]-&gt;{name};</code></pre></div>
+<ul><li><p>ハッシュリファレンスを要素として持つ配列リファレンスを定義している</p></li><li><p>JSONなどのデータ構造に近い感覚で読むことができる</p></li></ul>`,
+      },
+      {
+        Title: "スカラーコンテキストとリストコンテキスト",
+        Html: `<ul><li><p>Perlのソースコードを読む際に重要となる概念</p></li><li><p>Perlでは同じ変数や関数であっても、使用される文脈によって戻り値などが異なる場合がある</p><div class="code-block"><div class="code-language">perl</div><pre><code>my @numbers = (10, 20, 30);
+
+my $count = @numbers;
+
+my @copied = @numbers;</code></pre></div>
+</li><li><p>$count</p><ul><li><p>スカラーコンテキスト</p></li><li><p>配列の要素数である3が設定される</p></li></ul>
+</li><li><p>@copied</p><ul><li><p>リストコンテキスト</p></li><li><p>配列の要素が代入される</p></li></ul>
+</li><li><p>C#やJavaなどではあまり見かけない考え方</p></li><li><p>Perlの短いコードを解析する際に注意すること</p></li></ul>`,
+      },
+      {
+        Title: "文字列について",
+        Html: `<h4>ダブルクォーテーション</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $name = &quot;Ejima&quot;;
+
+print &quot;Hello $name\\n&quot;;</code></pre></div>
+<ul><li><p>文字列内の変数が展開される</p></li></ul>
+<h4>シングルクォーテーション</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $name = &quot;Ejima&quot;;
+
+print 'Hello $name';</code></pre></div>
+<ul><li><p>基本的に変数の展開は行われない</p></li><li><p>$nameという文字列がそのまま出力される</p></li><li><p>ダブルクォーテーションとシングルクォーテーションでは、エスケープシーケンスの扱いなども異なる</p></li></ul>
+<h4>文字列の結合</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $message = &quot;氏名：&quot; . $name;</code></pre></div>
+<ul><li><p>Perlではピリオド（.）を使用して文字列を結合する</p></li><li><p>PHPの文字列結合と似ている</p></li></ul>
+<h4>文字列の繰り返し</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $line = &quot;-&quot; x 30;
+
+print &quot;$line\\n&quot;;</code></pre></div>
+<ul><li><p>x演算子を使用することで文字列などを繰り返すことができる</p></li><li><p>上記ではハイフンが30個生成される</p></li></ul>`,
+      },
+      {
+        Title: "Perlの比較演算子について",
+        Html: `<ul><li><p>Perlでは数値を比較する演算子と、文字列を比較する演算子が異なる</p></li></ul>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">数値比較</th><th scope="col">文字列比較</th><th scope="col">意味</th></tr></thead><tbody><tr><td>==</td><td>eq</td><td>等しい</td></tr><tr><td>!=</td><td>ne</td><td>等しくない</td></tr><tr><td>&gt;</td><td>gt</td><td>より大きい</td></tr><tr><td>&lt;</td><td>lt</td><td>より小さい</td></tr><tr><td>&gt;=</td><td>ge</td><td>以上</td></tr><tr><td>&lt;=</td><td>le</td><td>以下</td></tr><tr><td>&lt;=&gt;</td><td>cmp</td><td>大小関係を比較する</td></tr></tbody></table></div>
+<h4>数値として比較する</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>if ($age == 25) {
+
+    print &quot;一致\\n&quot;;
+
+}</code></pre></div>
+<h4>文字列として比較する</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>if ($name eq &quot;Ejima&quot;) {
+
+    print &quot;一致\\n&quot;;
+
+}</code></pre></div>
+<ul><li><p>文字列の比較に==を使用すると、数値へ変換して比較される場合がある</p></li><li><p>意図しない結果になる可能性があるため注意すること</p></li><li><p>例えば以下のような比較</p><div class="code-block"><div class="code-language">perl</div><pre><code>&quot;001&quot; == &quot;1&quot;</code></pre></div>
+</li><li><p>数値として比較しているため等しいと判定される</p><div class="code-block"><div class="code-language">perl</div><pre><code>&quot;001&quot; eq &quot;1&quot;</code></pre></div>
+</li><li><p>文字列として比較しているため等しくないと判定される</p></li><li><p>先頭に0を持つコードなどを使用する業務システムでは特に注意すること</p></li></ul>`,
+      },
+      {
+        Title: "undefと真偽値について",
+        Html: `<ul><li><p>undef</p><ul><li><p>値が定義されていない状態を表す</p></li></ul>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $name;
+
+if (!defined $name) {
+
+    print &quot;未設定\\n&quot;;
+
+}</code></pre></div>
+</li><li><p>definedを使用することで値が定義されているか確認できる</p></li><li><p>Perlでは以下のような値が偽として扱われる</p><ul><li><p>undef</p></li><li><p>数値の0</p></li><li><p>空文字</p></li><li><p>文字列の&quot;0&quot;</p></li></ul>
+</li><li><p>例えば以下のような処理</p><div class="code-block"><div class="code-language">perl</div><pre><code>if (!$value) {
+
+    print &quot;値が存在しない可能性があります\\n&quot;;
+
+}</code></pre></div>
+</li><li><p>$valueが0であっても条件が成立する</p></li><li><p>未設定と0を区別したい場合はdefinedなどを使用する</p></li></ul>
+<h4>//演算子について</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $name = $customer_name // &quot;未設定&quot;;</code></pre></div>
+<ul><li><p>左側の値がundefの場合に右側の値を使用する</p></li><li><p>C#の??に近い仕組み</p></li><li><p>||との違い</p><div class="code-block"><div class="code-language">perl</div><pre><code>my $count = 0;
+
+my $a = $count || 100;
+my $b = $count // 100;</code></pre></div>
+</li><li><p>$aは100</p></li><li><p>$bは0</p></li><li><p>||では真偽値として評価する</p></li><li><p>//では定義済みであるかを評価する</p></li></ul>`,
+      },
+      {
+        Title: "条件分岐",
+        Html: `<h4>if文</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>if ($score &gt;= 80) {
+
+    print &quot;A\\n&quot;;
+
+} elsif ($score &gt;= 60) {
+
+    print &quot;B\\n&quot;;
+
+} else {
+
+    print &quot;C\\n&quot;;
+
+}</code></pre></div>
+<ul><li><p>else ifではなくelsifと記述する</p></li></ul>
+<h4>unless文</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>unless ($is_active) {
+
+    print &quot;無効\\n&quot;;
+
+}</code></pre></div>
+<ul><li><p>条件が偽である場合に処理を実行する</p></li></ul>
+<h4>後置if</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>print &quot;有効\\n&quot; if $is_active;</code></pre></div>
+<ul><li><p>処理の後ろに条件式を記述することができる</p></li><li><p>後置unlessも使用できる</p><div class="code-block"><div class="code-language">perl</div><pre><code>print &quot;無効\\n&quot; unless $is_active;</code></pre></div>
+</li><li><p>古いPerlのコードではこのような簡潔な書き方を見かける場合がある</p></li></ul>`,
+      },
+      {
+        Title: "繰り返し処理",
+        Html: `<h4>for文</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>for (my $i = 0; $i &lt; 10; $i++) {
+
+    print &quot;$i\\n&quot;;
+
+}</code></pre></div>
+<h4>foreach文</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my @names = (&quot;Ejima&quot;, &quot;Ejimaru&quot;);
+
+foreach my $name (@names) {
+
+    print &quot;$name\\n&quot;;
+
+}</code></pre></div>
+<ul><li><p>Perlのforとforeachは基本的に同じキーワードとして使用できる</p></li></ul>
+<h4>範囲演算子</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>foreach my $i (1 .. 10) {
+
+    print &quot;$i\\n&quot;;
+
+}</code></pre></div>
+<ul><li><p>..を使用して1から10までの範囲などを表現できる</p></li></ul>
+<h4>while文</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>while ($count &lt; 10) {
+
+    $count++;
+
+}</code></pre></div>
+<h4>until文</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>until ($count &gt;= 10) {
+
+    $count++;
+
+}</code></pre></div>
+<ul><li><p>条件が成立するまで処理を繰り返す</p></li></ul>
+<h4>繰り返し処理の制御</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">Perl</th><th scope="col">C#などでのイメージ</th></tr></thead><tbody><tr><td>last</td><td>break</td></tr><tr><td>next</td><td>continue</td></tr><tr><td>redo</td><td>条件判定などを行わず現在の繰り返しをやり直す</td></tr></tbody></table></div>`,
+      },
+      {
+        Title: "サブルーチンについて",
+        Html: `<ul><li><p>Perlではsubを使用して処理を定義する</p></li><li><p>関数やメソッドに近いもの</p><div class="code-block"><div class="code-language">perl</div><pre><code>sub calculate_total {
+
+    my ($price, $quantity) = @_;
+
+    return $price * $quantity;
+
+}</code></pre></div>
+</li><li><p>呼び出す</p><div class="code-block"><div class="code-language">perl</div><pre><code>my $total = calculate_total(1000, 3);
+
+print &quot;$total\\n&quot;;</code></pre></div>
+</li><li><p>@_には呼び出し時に渡された引数が格納される</p></li><li><p>古いコードでは以下のような記述も見かける</p><div class="code-block"><div class="code-language">perl</div><pre><code>sub calculate_total {
+
+    my $price = shift;
+    my $quantity = shift;
+
+    return $price * $quantity;
+
+}</code></pre></div>
+</li><li><p>サブルーチン内でshiftの対象を省略した場合、通常は引数の配列である@_から値を取得する</p></li><li><p>@_の要素は呼び出し元の引数への別名として扱われる場合がある</p></li><li><p>@_の要素を直接変更しているコードでは、呼び出し元への影響についても確認すること</p></li></ul>`,
+      },
+      {
+        Title: "Perlの特殊変数について",
+        Html: `<ul><li><p>Perlには特殊な意味を持つ変数が多数存在する</p></li><li><p>古いPerlのソースコードを読む際に困惑しやすい部分</p></li></ul>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">特殊変数</th><th scope="col">主な意味</th></tr></thead><tbody><tr><td>$_</td><td>デフォルトの変数</td></tr><tr><td>@_</td><td>サブルーチンの引数</td></tr><tr><td>@ARGV</td><td>コマンドライン引数など</td></tr><tr><td>$0</td><td>実行中のプログラム名など</td></tr><tr><td>$1・$2</td><td>正規表現で取得した文字列など</td></tr><tr><td>$!</td><td>OS関連のエラー情報など</td></tr><tr><td>$@</td><td>evalなどで捕捉したエラー情報</td></tr><tr><td>$?</td><td>外部プロセスなどの終了状態</td></tr><tr><td>$.</td><td>最後に読み取ったファイルハンドルの行番号など</td></tr><tr><td>$$</td><td>現在のプロセスID</td></tr><tr><td>$a・$b</td><td>sortの比較処理などで使用される変数</td></tr></tbody></table></div>
+<h4>$_とは</h4>
+<ul><li><p>Perlで頻繁に使用されるデフォルトの変数</p><div class="code-block"><div class="code-language">perl</div><pre><code>my @names = (&quot;Ejima&quot;, &quot;Ejimaru&quot;);
+
+foreach (@names) {
+
+    print &quot;$_\\n&quot;;
+
+}</code></pre></div>
+</li><li><p>foreachで変数名を省略している</p></li><li><p>それぞれの要素は$_を使用して参照できる</p></li><li><p>正規表現やchompなどでも対象の変数を省略すると$_が使用される場合がある</p><div class="code-block"><div class="code-language">perl</div><pre><code>chomp;</code></pre></div>
+</li><li><p>上記では$_の末尾にある入力レコード区切り文字などを除去する</p></li><li><p>Perlのソースコードを読む際に変数が指定されていない処理を見かけた場合は、$_に対する操作ではないか確認すること</p></li></ul>`,
+      },
+      {
+        Title: "正規表現について",
+        Html: `<ul><li><p>Regular Expressionと記述する</p></li><li><p>特定の文字列のパターンなどを表現するための仕組み</p></li><li><p>Perlは正規表現による処理を得意としている</p></li></ul>
+<h4>正規表現による検索</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $text = &quot;ERROR: Connection failed&quot;;
+
+if ($text =~ /ERROR/) {
+
+    print &quot;エラーが存在します\\n&quot;;
+
+}</code></pre></div>
+<ul><li><p>=~は正規表現などによる処理を対象の変数へ関連付ける演算子</p></li><li><p>一致しないことを判定する場合</p><div class="code-block"><div class="code-language">perl</div><pre><code>if ($text !~ /ERROR/) {
+
+    print &quot;エラーなし\\n&quot;;
+
+}</code></pre></div>
+</li></ul>
+<h4>主な正規表現</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">記号</th><th scope="col">主な意味</th></tr></thead><tbody><tr><td>.</td><td>通常、改行以外の任意の1文字</td></tr><tr><td>^</td><td>文字列や行の先頭など</td></tr><tr><td>$</td><td>文字列や行の末尾など</td></tr><tr><td>\\d</td><td>数字</td></tr><tr><td>\\w</td><td>単語を構成する文字</td></tr><tr><td>\\s</td><td>空白文字</td></tr><tr><td>*</td><td>直前の要素の0回以上の繰り返し</td></tr><tr><td>+</td><td>直前の要素の1回以上の繰り返し</td></tr><tr><td>?</td><td>直前の要素の0回または1回</td></tr><tr><td>{n}</td><td>指定回数の繰り返し</td></tr><tr><td>[]</td><td>指定した文字の集合など</td></tr><tr><td>()</td><td>グループ化・キャプチャ</td></tr><tr><td>|</td><td>OR条件</td></tr><tr><td>\\A</td><td>文字列の先頭</td></tr><tr><td>\\z</td><td>文字列の厳密な末尾</td></tr></tbody></table></div>
+<ul><li><p>\\dや\\wなどが対象とする文字は、Unicodeや文字コード関連の設定などによって異なる場合がある</p></li></ul>
+<h4>数値のみで構成されているか確認する</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>if ($value =~ /\\A[0-9]+\\z/) {
+
+    print &quot;半角数字のみ\\n&quot;;
+
+}</code></pre></div>
+<ul><li><p>先頭から末尾まで半角数字のみで構成されているか確認している</p></li><li><p>業務システムにおいて半角数字を要求する場合は、\\dよりも[0-9]の方が意図を明確にできる場合がある</p></li></ul>
+<h4>文字列を置き換える</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $text = &quot;Ejima The World&quot;;
+
+$text =~ s/World/Perl/;
+
+print &quot;$text\\n&quot;;</code></pre></div>
+<ul><li><p>Hello Perlとなる</p></li><li><p>sは置換処理</p></li><li><p>すべての一致箇所を置き換える場合はgを指定する</p><div class="code-block"><div class="code-language">perl</div><pre><code>$text =~ s/ /_/g;</code></pre></div>
+</li></ul>
+<h4>正規表現の主なオプション</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">オプション</th><th scope="col">主な意味</th></tr></thead><tbody><tr><td>i</td><td>大文字・小文字を区別しない</td></tr><tr><td>g</td><td>繰り返し検索や全置換など</td></tr><tr><td>m</td><td>^と$を行単位などで扱う</td></tr><tr><td>s</td><td>.が改行にも一致する</td></tr><tr><td>x</td><td>正規表現内の空白やコメントなどを利用しやすくする</td></tr></tbody></table></div>
+<h4>キャプチャについて</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $date = &quot;2026-12-01&quot;;
+
+if ($date =~ /\\A([0-9]{4})-([0-9]{2})-([0-9]{2})\\z/) {
+
+    my $year = $1;
+    my $month = $2;
+    my $day = $3;
+
+    print &quot;$year $month $day\\n&quot;;
+
+}</code></pre></div>
+<ul><li><p>()で囲んだ部分に一致する文字列を取得できる</p></li><li><p>$1、$2、$3などを使用して参照する</p></li><li><p>上記では年月日らしい形式であることを確認している</p></li><li><p>実在する日付であることまでは保証されない</p></li><li><p>2026-99-99などにも一致するため、日付の妥当性は別途確認する必要がある</p></li></ul>`,
+      },
+      {
+        Title: "ファイル操作について",
+        Html: `<h4>ファイルの読み込み</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>open my $fh, &quot;&lt;&quot;, &quot;sample.txt&quot;
+    or die &quot;ファイルを開けません: $!&quot;;
+
+while (my $line = &lt;$fh&gt;) {
+
+    print $line;
+
+}
+
+close $fh;</code></pre></div>
+<ul><li><p>open</p><ul><li><p>ファイルを開く</p></li></ul>
+</li><li><p>&lt;</p><ul><li><p>読み取り用</p></li></ul>
+</li><li><p>$fh</p><ul><li><p>ファイルハンドル</p></li></ul>
+</li><li><p>&lt;$fh&gt;</p><ul><li><p>ファイルからデータを取得するための記述</p></li></ul>
+</li><li><p>close</p><ul><li><p>ファイルを閉じる</p></li></ul>
+</li></ul>
+<h4>ファイルへの書き込み</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>open my $fh, &quot;&gt;&quot;, &quot;sample.txt&quot;
+    or die &quot;ファイルを開けません: $!&quot;;
+
+print {$fh} &quot;Hello Perl!\\n&quot;;
+
+close $fh
+    or die &quot;ファイルの書き込みに失敗しました: $!&quot;;</code></pre></div>
+<ul><li><p>&gt;を指定するとファイルを上書きする</p></li><li><p>既存の内容を消してしまう可能性があるので注意</p></li></ul>
+<h4>ファイルへの追記</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>open my $fh, &quot;&gt;&gt;&quot;, &quot;sample.txt&quot;
+    or die &quot;ファイルを開けません: $!&quot;;
+
+print {$fh} &quot;追加データ\\n&quot;;
+
+close $fh;</code></pre></div>
+<ul><li><p>&gt;&gt;を指定するとファイルの末尾へ追記する</p></li></ul>
+<h4>主なファイル操作モード</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">指定</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>&lt;</td><td>読み取り</td></tr><tr><td>&gt;</td><td>書き込み・既存内容の切り詰め</td></tr><tr><td>&gt;&gt;</td><td>追記</td></tr><tr><td>+&lt;</td><td>読み書き</td></tr></tbody></table></div>
+<h4>古いopenの記述方法について</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>open(FH, &quot;&lt;sample.txt&quot;);</code></pre></div>
+<ul><li><p>古いPerlのプログラムでは、このような2引数形式やグローバルなファイルハンドルを見かける場合がある</p></li><li><p>現在の新規実装では、ファイル名と操作モードを分離した3引数形式などを使用することが望ましい</p></li><li><p>外部入力をファイル名として取り扱う際の意図しない動作などを防ぎやすくなる</p></li></ul>`,
+      },
+      {
+        Title: "chompとchopについて",
+        Html: `<ul><li><p>chomp</p><ul><li><p>文字列末尾の入力レコード区切り文字などを除去する</p></li></ul>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $text = &quot;Hello\\n&quot;;
+
+chomp $text;</code></pre></div>
+</li><li><p>chop</p><ul><li><p>文字列末尾の1文字を除去する</p></li></ul>
+<div class="code-block"><div class="code-language">perl</div><pre><code>my $text = &quot;Hello&quot;;
+
+chop $text;</code></pre></div>
+</li><li><p>上記ではHellとなる</p></li><li><p>chompとchopは別の処理</p></li></ul>`,
+      },
+      {
+        Title: "splitとjoinについて",
+        Html: `<h4>split</h4>
+<ul><li><p>文字列を分割する</p><div class="code-block"><div class="code-language">perl</div><pre><code>my $text = &quot;1001,Ejima,25&quot;;
+
+my @values = split /,/, $text;
+
+print $values[1];</code></pre></div>
+</li><li><p>Ejimaが出力される</p></li><li><p>注意点</p><ul><li><p>実際のCSVファイルには、引用符で囲まれたカンマや改行などが含まれる場合がある</p></li><li><p>CSVを単純にカンマでsplitすると、正常に解析できない場合がある</p></li><li><p>Text::CSVなどのCSV処理用モジュールを使用することも検討する</p></li></ul>
+</li></ul>
+<h4>join</h4>
+<ul><li><p>複数の文字列などを指定した区切り文字で連結する</p><div class="code-block"><div class="code-language">perl</div><pre><code>my @values = (1001, &quot;Ejima&quot;, 25);
+
+my $text = join &quot;,&quot;, @values;
+
+print &quot;$text\\n&quot;;</code></pre></div>
+</li><li><p>1001,Ejima,25という文字列が生成される</p></li><li><p>こちらについても正式なCSVファイルを生成する場合は、引用符などの処理に注意すること</p></li></ul>`,
+      },
+      {
+        Title: "map・grep・sortについて",
+        Html: `<h4>grep</h4>
+<ul><li><p>条件に一致する要素を抽出する</p><div class="code-block"><div class="code-language">perl</div><pre><code>my @numbers = (1, 2, 3, 4, 5);
+
+my @result = grep { $_ &gt;= 3 } @numbers;</code></pre></div>
+</li><li><p>C#のLINQにおけるWhereに近い</p></li></ul>
+<h4>map</h4>
+<ul><li><p>各要素に処理を行い、変換されたデータなどを取得する</p><div class="code-block"><div class="code-language">perl</div><pre><code>my @numbers = (1, 2, 3);
+
+my @result = map { $_ * 10 } @numbers;</code></pre></div>
+</li><li><p>10、20、30が取得される</p></li><li><p>C#のLINQにおけるSelectに近い</p></li></ul>
+<h4>sort</h4>
+<ul><li><p>データを並び替える</p><div class="code-block"><div class="code-language">perl</div><pre><code>my @numbers = (100, 2, 30);
+
+my @result = sort @numbers;</code></pre></div>
+</li><li><p>デフォルトでは文字列としての比較が行われる</p></li><li><p>上記の場合は100、2、30の順番となる</p></li><li><p>数値として昇順に並び替える場合</p><div class="code-block"><div class="code-language">perl</div><pre><code>my @result = sort { $a &lt;=&gt; $b } @numbers;</code></pre></div>
+</li><li><p>数値として降順に並び替える場合</p><div class="code-block"><div class="code-language">perl</div><pre><code>my @result = sort { $b &lt;=&gt; $a } @numbers;</code></pre></div>
+</li><li><p>Perlでsortを見かけた際には、文字列として比較しているのか、数値として比較しているのか確認すること</p></li></ul>`,
+      },
+      {
+        Title: "エラー処理について",
+        Html: `<h4>die</h4>
+<ul><li><p>エラーメッセージなどを出力し、処理を中断するために使用される</p><div class="code-block"><div class="code-language">perl</div><pre><code>open my $fh, &quot;&lt;&quot;, &quot;sample.txt&quot;
+    or die &quot;ファイルを開けません: $!&quot;;</code></pre></div>
+</li><li><p>openに失敗した場合にdieが実行される</p></li><li><p>evalなどによって捕捉されていない場合は、通常プログラムが異常終了する</p></li></ul>
+<h4>warn</h4>
+<ul><li><p>警告などを出力するために使用される</p><div class="code-block"><div class="code-language">perl</div><pre><code>warn &quot;データが存在しません\\n&quot;;</code></pre></div>
+</li><li><p>通常は処理を終了しない</p></li></ul>
+<h4>eval</h4>
+<ul><li><p>例外などを捕捉するためにも使用できる</p><div class="code-block"><div class="code-language">perl</div><pre><code>eval {
+
+    die &quot;エラーが発生しました&quot;;
+
+};
+
+if ($@) {
+
+    print &quot;エラー: $@\\n&quot;;
+
+}</code></pre></div>
+</li><li><p>$@にエラー情報などが格納される</p></li><li><p>evalには文字列をPerlコードとして実行する形式も存在する</p></li><li><p>外部から受け取った文字列を安易にevalで実行しないこと</p></li></ul>`,
+      },
+      {
+        Title: "モジュールについて",
+        Html: `<ul><li><p>Perlでは外部の機能などをモジュールとして利用できる</p><div class="code-block"><div class="code-language">perl</div><pre><code>use JSON::PP;
+
+my $customer = {
+    id   =&gt; 1,
+    name =&gt; &quot;Ejima&quot;
+};
+
+my $json = encode_json($customer);
+
+print &quot;$json\\n&quot;;</code></pre></div>
+</li><li><p>JSON::PPというモジュールを使用してJSON形式への変換を行っている</p></li><li><p>Perlでは.pmという拡張子のファイルとしてモジュールが提供されることが多い</p></li></ul>
+<h4>CPANとは</h4>
+<ul><li><p>Comprehensive Perl Archive Networkの略称</p></li><li><p>Perlのモジュールなどを公開・配布するための仕組み</p></li><li><p>JavaScriptにおけるnpmのレジストリや、.NETにおけるNuGetのパッケージ配布サイトに近い役割を持つ</p></li><li><p>モジュールを取得するための代表的なツール</p><ul><li><p>cpan</p></li><li><p>cpanm</p></li></ul>
+</li><li><p>モジュールのインストール例</p><div class="code-block"><div class="code-language">bash</div><pre><code>cpan JSON::MaybeXS</code></pre></div>
+</li><li><p>cpanmを使用する場合</p><div class="code-block"><div class="code-language">bash</div><pre><code>cpanm JSON::MaybeXS</code></pre></div>
+</li><li><p>業務環境ではOSのパッケージ管理やプロジェクトの依存関係管理方法などを確認すること</p></li><li><p>システム全体へ無条件にモジュールをインストールしないこと</p></li></ul>
+<h4>よく見かけるモジュール</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">モジュール</th><th scope="col">主な用途</th></tr></thead><tbody><tr><td>DBI</td><td>DBアクセス</td></tr><tr><td>DBD::mysql</td><td>MySQL向けのDBドライバ</td></tr><tr><td>DBD::Pg</td><td>PostgreSQL向けのDBドライバ</td></tr><tr><td>JSON::PP</td><td>JSONの変換</td></tr><tr><td>Text::CSV</td><td>CSVの解析・生成</td></tr><tr><td>Encode</td><td>文字コードの変換</td></tr><tr><td>File::Path</td><td>ディレクトリの操作など</td></tr><tr><td>File::Copy</td><td>ファイルのコピー・移動</td></tr><tr><td>Getopt::Long</td><td>コマンドライン引数の解析</td></tr><tr><td>CGI</td><td>CGIの処理を補助するモジュール</td></tr></tbody></table></div>
+<ul><li><p>CGIモジュールは古いPerlでは標準で提供されていた</p></li><li><p>利用する場合は環境によって別途インストールが必要となる</p></li></ul>`,
+      },
+      {
+        Title: "Perlのオブジェクト指向について",
+        Html: `<ul><li><p>Perlでもオブジェクト指向プログラミングを行うことができる</p></li><li><p>従来のPerlではpackageやblessなどを使用した記述を見かけることが多い</p></li></ul>
+<h4>クラスの定義例</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>package Customer;
+
+use strict;
+use warnings;
+
+sub new {
+
+    my ($class, $id, $name) = @_;
+
+    my $self = {
+        id   =&gt; $id,
+        name =&gt; $name
+    };
+
+    return bless $self, $class;
+
+}
+
+sub get_name {
+
+    my ($self) = @_;
+
+    return $self-&gt;{name};
+
+}
+
+1;</code></pre></div>
+<ul><li><p>Customer.pmというファイルとして保存する</p></li><li><p>呼び出し側</p><div class="code-block"><div class="code-language">perl</div><pre><code>use strict;
+use warnings;
+use lib &quot;.&quot;;
+use Customer;
+
+my $customer =
+    Customer-&gt;new(1, &quot;Ejima&quot;);
+
+print $customer-&gt;get_name();</code></pre></div>
+</li><li><p>package</p><ul><li><p>名前空間などを定義する</p></li></ul>
+</li><li><p>bless</p><ul><li><p>リファレンスをクラスなどに関連付ける</p></li></ul>
+</li><li><p>$self</p><ul><li><p>現在のオブジェクトを参照するために慣習的に使用される変数名</p></li><li><p>C#のthisに近い役割</p></li></ul>
+</li><li><p>モジュールの末尾に1;が記述されていることがある</p><ul><li><p>モジュールの読み込みが成功したことを示す真の値を返すため</p></li></ul>
+</li><li><p>新しいPerlにはクラス構文なども存在するが、既存システムではpackageやblessを使用したコードを読む機会も多い</p></li></ul>`,
+      },
+      {
+        Title: "PerlからDBへ接続する方法",
+        Html: `<ul><li><p>PerlではDBIというモジュールを使用してDBを操作することができる</p></li><li><p>DBMSに対応するDBDモジュールなども必要となる</p><div class="code-block"><div class="code-language">perl</div><pre><code>use strict;
+use warnings;
+use DBI;
+
+my $dbh = DBI-&gt;connect(
+    &quot;DBI:mysql:database=sample_db;host=localhost&quot;,
+    $username,
+    $password,
+    {
+        RaiseError =&gt; 1,
+        PrintError =&gt; 0
+    }
+);
+
+my $sql = &quot;
+    SELECT
+        CustomerName
+    FROM
+        Customers
+    WHERE
+        CustomerId = ?
+&quot;;
+
+my $sth = $dbh-&gt;prepare($sql);
+
+$sth-&gt;execute(1001);
+
+while (my $row = $sth-&gt;fetchrow_hashref()) {
+
+    print &quot;$row-&gt;{CustomerName}\\n&quot;;
+
+}
+
+$sth-&gt;finish();
+
+$dbh-&gt;disconnect();</code></pre></div>
+</li><li><p>DBI</p><ul><li><p>データベースへの共通インターフェースなどを提供する</p></li></ul>
+</li><li><p>$dbh</p><ul><li><p>Database Handle</p></li><li><p>DB接続などを管理する変数名として使用されることが多い</p></li></ul>
+</li><li><p>$sth</p><ul><li><p>Statement Handle</p></li><li><p>SQL文の実行や取得結果などを管理する変数名として使用されることが多い</p></li></ul>
+</li><li><p>prepare</p><ul><li><p>SQL文を準備する</p></li></ul>
+</li><li><p>execute</p><ul><li><p>SQL文を実行する</p></li></ul>
+</li><li><p>fetchrow_hashref</p><ul><li><p>取得結果をハッシュリファレンスとして1件ずつ取得する</p></li></ul>
+</li><li><p>パラメータを使用してSQL文を実行すること</p></li><li><p>外部入力を文字列結合によってSQL文へ組み込まないこと</p></li><li><p>上記は接続情報の定義などを省略した説明用のコード</p></li><li><p>実際に使用する場合は対応するDBドライバなどが必要となる</p></li></ul>`,
+      },
+      {
+        Title: "CGIとは",
+        Html: `<ul><li><p>Common Gateway Interfaceの略称</p></li><li><p>Webサーバーと外部プログラムの間でリクエストやレスポンスなどを受け渡すための仕組み</p></li><li><p>昔のWebサイトでは、CGIを使用して動的な処理を実装することが多かった</p></li><li><p>CGIを使用した機能の例</p><ul><li><p>電子掲示板</p></li><li><p>アクセスカウンター</p></li><li><p>問い合わせフォーム</p></li><li><p>ゲストブック</p></li><li><p>チャット</p></li><li><p>簡単な検索機能</p></li></ul>
+</li><li><p>PerlはCGIを実装するための言語として使用されることが多かった</p></li><li><p>CGIとPerlは別物</p><ul><li><p>CGIはWebサーバーと外部プログラムの間の仕組み</p></li><li><p>Perlはプログラミング言語</p></li></ul>
+</li><li><p>CGIはPerl以外の言語でも実装できる</p></li><li><p>.cgiという拡張子のファイルだからといって、必ずPerlで記述されているとは限らない</p></li></ul>
+<h4>CGIの処理の流れ</h4>
+<ul><li><p>1. ブラウザからWebサーバーへリクエストが送信される</p></li><li><p>2. Webサーバーが対応するCGIプログラムを実行する</p></li><li><p>3. CGIプログラムがリクエスト情報を取得する</p></li><li><p>4. 必要に応じてファイルやDBなどを操作する</p></li><li><p>5. CGIプログラムがレスポンスとなる内容などを標準出力へ書き込む</p></li><li><p>6. Webサーバーがその内容をブラウザへ返却する</p></li></ul>
+<h4>CGIのサンプル</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>#!/usr/bin/env perl
+
+use strict;
+use warnings;
+
+print &quot;Content-Type: text/html; charset=UTF-8\\r\\n&quot;;
+print &quot;\\r\\n&quot;;
+
+print &quot;&lt;html&gt;&quot;;
+print &quot;&lt;body&gt;&quot;;
+print &quot;&lt;h1&gt;Hello CGI!&lt;/h1&gt;&quot;;
+print &quot;&lt;/body&gt;&quot;;
+print &quot;&lt;/html&gt;&quot;;</code></pre></div>
+<ul><li><p>Content-Typeを標準出力へ書き込んでいる</p></li><li><p>空行によってヘッダー部分と本文部分を区切っている</p></li><li><p>その後、HTMLを出力している</p></li><li><p>CGIプログラムを実行するには、Webサーバー側でCGIを実行できるように設定する必要がある</p></li><li><p>.cgiファイルをWebサーバーへ配置しただけで必ず実行されるわけではない</p></li></ul>
+<h4>CGIにおける環境変数</h4>
+<ul><li><p>CGIではHTTPリクエストに関する情報などが環境変数を通じて渡される場合がある</p></li></ul>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">環境変数</th><th scope="col">主な意味</th></tr></thead><tbody><tr><td>REQUEST_METHOD</td><td>HTTPメソッド</td></tr><tr><td>QUERY_STRING</td><td>URLのクエリ文字列</td></tr><tr><td>CONTENT_TYPE</td><td>リクエスト本文の形式</td></tr><tr><td>CONTENT_LENGTH</td><td>リクエスト本文の長さ</td></tr><tr><td>REMOTE_ADDR</td><td>接続元のIPアドレスなど</td></tr><tr><td>HTTP_USER_AGENT</td><td>User-Agentヘッダー</td></tr><tr><td>HTTP_COOKIE</td><td>Cookieヘッダー</td></tr><tr><td>SCRIPT_NAME</td><td>CGIスクリプトのパスなど</td></tr></tbody></table></div>
+<ul><li><p>Perlでは%ENVという特殊なハッシュなどを使用して環境変数を参照できる</p><div class="code-block"><div class="code-language">perl</div><pre><code>my $method = $ENV{&quot;REQUEST_METHOD&quot;};
+
+my $query = $ENV{&quot;QUERY_STRING&quot;};</code></pre></div>
+</li><li><p>ASP.NET CoreのHttpContext.Requestなどに近い用途の情報を取得している</p></li><li><p>ただし、フレームワークによって整理されたオブジェクトとして渡されるわけではない</p></li><li><p>POSTされた本文については標準入力などを使用して取得する場合がある</p></li></ul>
+<h4>CGIと現在のWebアプリケーションの違い</h4>
+<ul><li><p>従来のCGIでは、リクエストごとに外部プログラムを起動する構成が一般的</p></li><li><p>リクエストのたびにプログラムの起動などが必要となるため、大量のアクセスが発生した場合に負荷が高くなる可能性がある</p></li><li><p>これに対して、以下のような仕組みも存在する</p><ul><li><p>FastCGI</p></li><li><p>mod_perl</p></li><li><p>PSGI・Plack</p></li><li><p>常駐型のアプリケーションサーバー</p></li></ul>
+</li><li><p>FastCGIなどでは、プログラムを継続的に稼働させながら複数のリクエストを処理できる</p></li><li><p>毎回プログラムを起動するための負荷を削減できる場合がある</p></li><li><p>現在のWebフレームワークなどでは、アプリケーションを継続的に稼働させ、複数のリクエストを処理する方式が多く利用されている</p></li></ul>
+<h4>当時のWeb掲示板について</h4>
+<ul><li><p>当時の掲示板などでは、投稿内容をテキストファイルに保存する構成も広く使用されていた</p></li><li><p>例えば以下のような構成を取ることができる</p><ul><li><p>投稿フォームからデータを受け取る</p></li><li><p>CGIプログラムで入力内容を確認する</p></li><li><p>投稿内容をファイルなどへ保存する</p></li><li><p>保存されたデータを読み込む</p></li><li><p>HTMLとして表示する</p></li></ul>
+</li><li><p>必ずしも大規模なDBMSを使用しなければ掲示板を作れないというわけではない</p></li><li><p>ただし、ファイルを使用したデータ管理には以下のような問題も存在する</p><ul><li><p>複数人による同時書き込み</p></li><li><p>ファイルロック</p></li><li><p>データの検索効率</p></li><li><p>障害時の復旧</p></li><li><p>データ量の増加</p></li><li><p>バックアップや整合性の管理</p></li></ul>
+</li><li><p>現在のWebアプリケーションでも、用途によってはファイルを使用したデータ管理が行われることがある</p></li></ul>
+<h4>ファイルロックについて</h4>
+<ul><li><p>複数のプロセスから同じファイルに書き込みを行うと、データが破損する場合がある</p></li><li><p>Perlではflockなどを使用してファイルに対する排他制御を行うことができる</p><div class="code-block"><div class="code-language">perl</div><pre><code>use Fcntl qw(:flock);
+
+open my $fh, &quot;&gt;&gt;&quot;, &quot;sample.log&quot;
+    or die $!;
+
+flock($fh, LOCK_EX)
+    or die $!;
+
+print {$fh} &quot;sample\\n&quot;;
+
+close $fh
+    or die $!;</code></pre></div>
+</li><li><p>LOCK_EXによって排他的なロックを要求している</p></li><li><p>closeによってファイルが閉じられる際などにロックが解放される</p></li><li><p>flockによる排他制御は、他のプログラムも対応するロックの仕組みを利用していることなどが前提となる</p></li><li><p>ファイルシステムやOSによって動作に違いが存在する場合もある</p></li><li><p>上記は一般的なファイル排他制御の例</p></li></ul>`,
+      },
+      {
+        Title: "Perlにおける文字コードについて",
+        Html: `<ul><li><p>古いPerlのWebアプリケーションなどでは、文字コードの変換処理を見かけることが多い</p></li><li><p>主な文字コード</p><ul><li><p>Shift_JIS</p></li><li><p>CP932</p></li><li><p>EUC-JP</p></li><li><p>ISO-2022-JP</p></li><li><p>UTF-8</p></li></ul>
+</li><li><p>昔の日本語Webサイトでは、異なる文字コードの環境が混在していた</p></li><li><p>文字コードを正しく変換できなければ文字化けが発生する可能性がある</p></li></ul>
+<h4>use utf8について</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>use utf8;
+
+print &quot;日本語&quot;;</code></pre></div>
+<ul><li><p>use utf8は、ソースコード内にUTF-8で記述された文字などを扱うための指定</p></li><li><p>ファイルや標準出力の文字コードまで自動的にUTF-8へ統一するわけではない</p></li><li><p>標準出力もUTF-8に設定する例</p><div class="code-block"><div class="code-language">perl</div><pre><code>use strict;
+use warnings;
+use utf8;
+
+binmode STDOUT, &quot;:encoding(UTF-8)&quot;;
+
+print &quot;日本語\\n&quot;;</code></pre></div>
+</li></ul>
+<h4>Encodeモジュール</h4>
+<div class="code-block"><div class="code-language">perl</div><pre><code>use Encode;
+
+my $text = decode(&quot;cp932&quot;, $raw_data);
+
+my $output = encode(&quot;UTF-8&quot;, $text);</code></pre></div>
+<ul><li><p>decode</p><ul><li><p>指定された文字コードのバイト列を文字列へ変換する</p></li></ul>
+</li><li><p>encode</p><ul><li><p>文字列を指定した文字コードのバイト列へ変換する</p></li></ul>
+</li><li><p>ファイルを読み込む際に文字コードを指定することもできる</p><div class="code-block"><div class="code-language">perl</div><pre><code>open my $fh, &quot;&lt;:encoding(UTF-8)&quot;, &quot;sample.txt&quot;
+    or die $!;</code></pre></div>
+</li><li><p>古いシステムを移行する際は、ソースコードの文字コードだけでなく、入出力ファイルやHTTPレスポンスなどの文字コードも確認すること</p></li></ul>`,
+      },
+      {
+        Title: "PerlのWebフレームワークについて",
+        Html: `<ul><li><p>PerlはCGI以外にも、Webアプリケーション開発用のフレームワークなどを使用できる</p></li></ul>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">技術</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>Mojolicious</td><td>Webアプリケーション開発用フレームワーク</td></tr><tr><td>Catalyst</td><td>Webアプリケーション開発用フレームワーク</td></tr><tr><td>Dancer2</td><td>Webアプリケーション開発用フレームワーク</td></tr><tr><td>PSGI</td><td>WebサーバーとPerlアプリケーション間のインターフェース仕様</td></tr><tr><td>Plack</td><td>PSGIに対応したツール群など</td></tr></tbody></table></div>
+<ul><li><p>Perlだから必ず従来のCGI形式で開発するというわけではない</p></li></ul>`,
+      },
+      {
+        Title: "Perlのコマンドライン操作について",
+        Html: `<ul><li><p>Perlは短い処理をコマンドライン上で直接実行することもできる</p></li></ul>
+<h4>文字列を出力する</h4>
+<div class="code-block"><div class="code-language">bash</div><pre><code>perl -e 'print &quot;Hello Perl\\n&quot;;'</code></pre></div>
+<h4>ファイルの内容を検索する</h4>
+<div class="code-block"><div class="code-language">bash</div><pre><code>perl -ne 'print if /ERROR/' sample.log</code></pre></div>
+<ul><li><p>ERRORを含む行を出力する</p></li><li><p>ログファイルの解析などにも使用できる</p></li></ul>
+<h4>文字列を置き換えて出力する</h4>
+<div class="code-block"><div class="code-language">bash</div><pre><code>perl -pe 's/localhost/example.com/g' config.txt</code></pre></div>
+<ul><li><p>config.txt内のlocalhostをexample.comへ置き換えた内容を標準出力へ表示する</p></li><li><p>このコマンドだけでは元のファイルは変更されない</p></li></ul>
+<h4>主なコマンドラインオプション</h4>
+<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">オプション</th><th scope="col">主な意味</th></tr></thead><tbody><tr><td>-e</td><td>コードを直接指定して実行する</td></tr><tr><td>-n</td><td>入力を繰り返し読み込んで処理する</td></tr><tr><td>-p</td><td>入力を繰り返し読み込み、処理結果を出力する</td></tr><tr><td>-c</td><td>構文チェックを行う</td></tr><tr><td>-w</td><td>警告を有効にする</td></tr><tr><td>-i</td><td>入力ファイルを直接編集する</td></tr></tbody></table></div>
+<ul><li><p>-iを使用する場合は元のファイルが変更されるため注意</p></li><li><p>本番環境などで使用する場合は必ず事前にバックアップを取得すること</p></li><li><p>なお、perl -cによる構文チェックでもBEGINブロックなどのコンパイル時処理が実行される場合がある</p></li><li><p>出所の分からないスクリプトを安全に確認するための機能ではない</p></li></ul>`,
+      },
+      {
+        Title: "Perlのファイル・ディレクトリ構成",
+        Html: `<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">拡張子・名称</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>.pl</td><td>Perlのスクリプト</td></tr><tr><td>.pm</td><td>Perlのモジュール</td></tr><tr><td>.cgi</td><td>CGIプログラムなど</td></tr><tr><td>.t</td><td>テストコードなど</td></tr><tr><td>Makefile.PL</td><td>ビルドやインストールに関する設定など</td></tr><tr><td>Build.PL</td><td>モジュールのビルドに関する設定など</td></tr><tr><td>cpanfile</td><td>依存モジュールの定義など</td></tr><tr><td>lib/</td><td>モジュールの配置先など</td></tr><tr><td>t/</td><td>テストコードの配置先など</td></tr></tbody></table></div>
+<ul><li><p>プロジェクトによって構成は異なる</p></li></ul>`,
+      },
+      {
+        Title: "Perlを実際に動かしてみる",
+        Html: `<ul><li><p>LinuxやWSLなどで以下のコマンドを実行する</p><div class="code-block"><div class="code-language">bash</div><pre><code>perl -v</code></pre></div>
+</li><li><p>既にPerlがインストールされている場合はバージョン情報が表示される</p></li><li><p>Ubuntuなどでインストールする場合</p><div class="code-block"><div class="code-language">bash</div><pre><code>sudo apt update
+sudo apt install perl</code></pre></div>
+</li><li><p>簡単なプログラムを作成する</p><div class="code-block"><div class="code-language">perl</div><pre><code>use strict;
+use warnings;
+
+my $price = 1200;
+my $quantity = 3;
+
+my $subtotal = $price * $quantity;
+
+print &quot;小計: $subtotal\\n&quot;;</code></pre></div>
+</li><li><p>日本語を使用する場合は、前述したuse utf8や標準出力の文字コード設定なども必要に応じて行うこと</p></li><li><p>実行する</p><div class="code-block"><div class="code-language">bash</div><pre><code>perl sample.pl</code></pre></div>
+</li></ul>`,
+      },
+      {
+        Title: "Perlのソースコードを解析する際のポイント",
+        Html: `<ul><li><p>1. シバンを確認する</p><ul><li><p>どのPerlの実行環境を使用しているのか確認する</p></li></ul>
+</li><li><p>2. useやrequireを確認する</p><ul><li><p>外部モジュールや他のソースコードへの依存関係を確認する</p></li></ul>
+</li><li><p>3. my・our・localを確認する</p><ul><li><p>変数のスコープなどを把握する</p></li></ul>
+</li><li><p>4. $・@・%を確認する</p><ul><li><p>データの構造を理解する</p></li></ul>
+</li><li><p>5. $_や@_などの特殊変数を確認する</p><ul><li><p>明示的に指定されていない処理対象などを把握する</p></li></ul>
+</li><li><p>6. 正規表現を確認する</p><ul><li><p>=~やs///などによって、どのような検索・置換が行われているのか確認する</p></li></ul>
+</li><li><p>7. 比較演算子を確認する</p><ul><li><p>eqと==などの違いに注意する</p></li></ul>
+</li><li><p>8. ファイル操作を確認する</p><ul><li><p>openやprintなどを検索する</p></li><li><p>どのファイルを読み込み、どのファイルへ書き込んでいるのか確認する</p></li></ul>
+</li><li><p>9. 文字コードの変換処理を確認する</p><ul><li><p>Encodeなどによる変換処理を確認する</p></li></ul>
+</li><li><p>10. CGIの場合はHTTPリクエストの取得方法を確認する</p><ul><li><p>%ENV</p></li><li><p>標準入力</p></li><li><p>CGIモジュール</p></li><li><p>などを確認する</p></li></ul>
+</li><li><p>11. エラー処理を確認する</p><ul><li><p>die</p></li><li><p>warn</p></li><li><p>eval</p></li><li><p>などを確認する</p></li></ul>
+</li><li><p>12. 外部コマンドの実行箇所を確認する</p><ul><li><p>system</p></li><li><p>exec</p></li><li><p>バッククォート</p></li><li><p>などを使用している箇所を確認する</p></li></ul>
+</li><li><p>外部入力をそのまま外部コマンドやevalなどに渡している場合は、セキュリティ上の問題が存在する可能性がある</p></li></ul>`,
+      },
+      {
+        Title: "まとめ",
+        Html: `<ul><li><p>Perlはテキスト処理や正規表現などを得意とするプログラミング言語</p></li><li><p>スカラー・配列・ハッシュなどの変数を使用する</p></li><li><p>$・@・%などの記号によって変数などの種類を識別する</p></li><li><p>数値比較と文字列比較で異なる演算子を使用する</p></li><li><p>スカラーコンテキストとリストコンテキストという考え方が存在する</p></li><li><p>$_や@_などの特殊変数を理解することが重要</p></li><li><p>CGIによるWebアプリケーションの開発などでも広く使用されてきた</p></li><li><p>初期の2ちゃんねるにもPerlが使用されていたらしい</p></li><li><p>遅いし古いしで、使い道はよくわからない</p></li></ul>`,
+      },
+      {
+        Title: "参考サイト",
+        Html: `<ul><li><p><a href="https://www.tohoho-web.com/perl5/index.html" target="_blank" rel="noopener noreferrer">https://www.tohoho-web.com/perl5/index.html</a></p></li><li><p><a href="https://qiita.com/arashida/items/f28035d81f98985fcf2b" target="_blank" rel="noopener noreferrer">https://qiita.com/arashida/items/f28035d81f98985fcf2b</a></p></li><li><p><a href="https://perldoc.perl.org/" target="_blank" rel="noopener noreferrer">https://perldoc.perl.org/</a></p></li><li><p><a href="https://perldoc.perl.org/perlre" target="_blank" rel="noopener noreferrer">https://perldoc.perl.org/perlre</a></p></li><li><p><a href="https://logmi.jp/main/technology/331422" target="_blank" rel="noopener noreferrer">https://logmi.jp/main/technology/331422</a></p></li><li><p><a href="https://logmi.jp/main/technology/328633" target="_blank" rel="noopener noreferrer">https://logmi.jp/main/technology/328633</a></p></li></ul>`,
+      },
+    ],
+  },
+  {
+    Id: "note-c-drive-performance",
+    Title: "「PCの動作が遅いのはCドライブの容量が少なくなったからでしょ？」➝ わかりません！",
+    CategoryId: "computer",
+    IntroHtml: `<ul><li><p>理解したふりをしてやり過ごすことが多かったのでおさらい</p></li></ul>`,
+    Sections: [
+      {
+        Title: "実際のところCドライブの空き容量が少なくなるとPCの動作は遅くなるのか",
+        Html: `<ul><li><p>遅くなる場合はあるが、Cドライブの空き容量が少なくなったからといって必ずPCの動作速度が低下するというわけではないらしい</p></li><li><p>PCの動作速度には主に以下のような要素が関係している</p><ul><li><p>CPUの性能・使用率</p></li><li><p>メモリの容量・使用率</p></li><li><p>ストレージの読み書き速度</p></li><li><p>ストレージの空き容量</p></li><li><p>GPUの性能・使用率</p></li><li><p>ネットワークの通信速度</p></li><li><p>バックグラウンドで動作しているプログラム</p></li><li><p>PC内部の温度</p></li><li><p>OSやアプリケーションの不具合</p></li><li><p>ハードウェアの劣化・故障</p></li></ul>
+</li><li><p>まずはどのリソースが不足しているのか確認することが重要</p></li></ul>`,
+      },
+      {
+        Title: "そもそもCドライブとは",
+        Html: `<ul><li><p>Windowsにおいて、一般的にOSなどがインストールされているドライブ</p></li><li><p>以下のようなデータが保存されていることが多い</p><ul><li><p>Windowsのシステムファイル</p></li><li><p>インストールしたアプリケーション</p></li><li><p>ユーザーのファイル</p></li><li><p>一時ファイル</p></li><li><p>キャッシュファイル</p></li><li><p>Windows Update関連のファイル</p></li><li><p>ページファイル</p></li><li><p>アプリケーションの設定ファイル</p></li><li><p>ログファイル</p></li></ul>
+</li><li><p>Cドライブという物理的な部品が存在するわけではない</p></li><li><p>Windowsがストレージ上のボリュームなどに対してC:というドライブ文字を割り当てている</p></li><li><p>例えば、1台のSSDを複数の領域に分割し、以下のように使用することもできる</p><ul><li><p>Cドライブ：OS・アプリケーション</p></li><li><p>Dドライブ：ユーザーのデータ</p></li></ul>
+</li><li><p>CドライブとDドライブが存在するからといって、必ず2台のストレージが搭載されているわけではない</p></li></ul>`,
+      },
+      {
+        Title: "CPU・メモリ・ストレージの違い",
+        Html: `<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">ハードウェア</th><th scope="col">主な役割</th></tr></thead><tbody><tr><td>CPU</td><td>プログラムの命令を実行する</td></tr><tr><td>メモリ（RAM）</td><td>実行中のプログラムやデータなどを一時的に保持する</td></tr><tr><td>ストレージ（SSD・HDD）</td><td>ファイルやプログラムなどを長期的に保存する</td></tr><tr><td>GPU</td><td>画像処理や並列計算などを行う</td></tr></tbody></table></div>
+<ul><li><p>よく使用される例え</p><ul><li><p>CPU：作業を行う人</p></li><li><p>メモリ：作業机</p></li><li><p>ストレージ：資料を保管する棚</p></li></ul>
+</li><li><p>ハードには詳しくないが、要はストレージ容量を増やすこととPCの処理能力を向上させることは別の話になるらしい</p></li></ul>`,
+      },
+      {
+        Title: "Cドライブの空き容量不足によって動作が遅くなる理由",
+        Html: `<h4>1. ページファイルの拡張などに影響する</h4>
+<ul><li><p>Windowsには仮想メモリという仕組みが存在する</p></li><li><p>仮想メモリとは</p><ul><li><p>プログラムに対して仮想的なメモリアドレス空間を提供する仕組み</p></li><li><p>OSによって仮想アドレスと物理メモリなどの対応関係が管理されている</p></li><li><p>必要に応じてストレージ上のページファイルなども利用する</p></li></ul>
+</li><li><p>ページファイルとは</p><ul><li><p>Windowsがメモリ管理などに使用するストレージ上のファイル</p></li><li><p>一般的にはpagefile.sysという名称で管理されている</p></li><li><p>メモリ上の一部のデータをストレージへ退避するためなどに使用される</p></li><li><p>システムが確保できるコミット済みメモリの上限を拡張する役割も持つ</p></li></ul>
+</li><li><p>メモリが不足している場合、メモリ上のデータをストレージへ退避したり、ストレージから読み戻したりする処理が頻繁に発生することがある</p></li><li><p>一般的にストレージへのアクセスはRAMへのアクセスよりも遅い</p></li><li><p>そのため、頻繁にページングが発生するとPCの動作速度が低下する可能性がある</p></li><li><p>ページファイルが自動管理されている場合、必要に応じてファイルサイズが拡張されることがある</p></li><li><p>Cドライブの空き容量が不足していると、必要な拡張が行えなくなる場合がある</p></li><li><p>その結果、以下のような問題が発生する可能性がある</p><ul><li><p>アプリケーションが正常に動作しない</p></li><li><p>メモリ不足のエラーが発生する</p></li><li><p>アプリケーションが異常終了する</p></li><li><p>システムが不安定になる</p></li></ul>
+</li><li><p>ただし、ページファイルは必ずCドライブに存在するというわけではない</p></li><li><p>また、メモリが完全に不足した場合にのみ使用されるものでもない</p></li><li><p>Windowsの設定やメモリ管理の状況によって動作が異なる</p></li></ul>
+<h4>仮想メモリとページファイルは同じものなのか</h4>
+<ul><li><p>厳密には別物</p></li><li><p>仮想メモリ</p><ul><li><p>OSが提供するメモリ管理の仕組み</p></li></ul>
+</li><li><p>ページファイル</p><ul><li><p>仮想メモリの管理などに使用されるストレージ上のファイル</p></li></ul>
+</li><li><p>「ストレージの一部をメモリの代わりとして使用する」という説明は、ページファイルの役割を理解するための簡略化された説明</p></li><li><p>ページファイルの容量を増やしたからといって、物理メモリを増設した場合と同等の性能が得られるわけではない</p></li></ul>
+<h4>2. 一時ファイルを作成できなくなる</h4>
+<ul><li><p>Windowsやアプリケーションは、処理の途中で一時的なファイルを作成することがある</p></li><li><p>例えば以下のような処理</p><ul><li><p>ZIPファイルの展開</p></li><li><p>ソフトウェアのインストール</p></li><li><p>Excelファイルの編集</p></li><li><p>画像や動画の編集</p></li><li><p>Webブラウザのキャッシュ</p></li><li><p>プログラムのコンパイル</p></li><li><p>Windows Update</p></li></ul>
+</li><li><p>これらの処理では、最終的に保存するファイルの容量とは別に、一時的な作業領域が必要となる場合がある</p></li><li><p>例えば、10GBの圧縮ファイルを展開する際に、10GBの空き容量があれば必ず展開できるというわけではない</p></li><li><p>展開後のファイルサイズや、一時ファイルの作成なども考慮する必要がある</p></li><li><p>空き容量が不足していると、一時ファイルの作成などに失敗する可能性がある</p></li><li><p>結果として処理が中断されたり、アプリケーションが正常に動作しなくなったりする場合がある</p></li></ul>
+<h4>3. Windows Updateなどが正常に行えなくなる</h4>
+<ul><li><p>Windows Updateでは更新ファイルのダウンロードや展開、インストールなどを行う</p></li><li><p>更新処理には一定の空き容量が必要となる</p></li><li><p>空き容量が不足していると、以下のような問題が発生する可能性がある</p><ul><li><p>更新プログラムのダウンロードに失敗する</p></li><li><p>更新プログラムのインストールに失敗する</p></li><li><p>OSのアップグレードが行えない</p></li></ul>
+</li><li><p>更新処理の失敗や再試行などが繰り返される場合には、バックグラウンド処理によってCPUやストレージに負荷がかかる可能性もある</p></li><li><p>セキュリティ更新を正常に適用できなくなるという点でも問題となる</p></li></ul>
+<h4>4. SSDの書き込み性能が低下する場合がある</h4>
+<ul><li><p>SSDとは</p><ul><li><p>Solid State Driveの略称</p></li><li><p>NAND型フラッシュメモリなどを使用してデータを保存するストレージ</p></li><li><p>HDDのような機械的に回転するディスクを使用しない</p></li><li><p>一般的にHDDよりも高速なデータアクセスが可能</p></li></ul>
+</li><li><p>SSDでは、既にデータが書き込まれている領域へ新しいデータを保存する際に、内部的なデータの移動や消去などが必要になる場合がある</p></li><li><p>SSDに十分な空き領域が存在する場合</p><ul><li><p>新しいデータを書き込むための領域を確保しやすい</p></li></ul>
+</li><li><p>SSDの使用容量が増加している場合</p><ul><li><p>内部的なデータの整理や消去処理などが増加する可能性がある</p></li><li><p>特に連続した書き込み処理などで性能が低下する場合がある</p></li></ul>
+</li><li><p>SSDの種類やコントローラー、キャッシュ方式、使用状況などによって影響の程度は異なる</p></li><li><p>空き容量が少なくなったからといって、すべての読み込み処理まで同じように遅くなるわけではない</p></li></ul>
+<h4>ガベージコレクションとは</h4>
+<ul><li><p>SSD内部で不要となったデータ領域などを整理する仕組み</p></li><li><p>有効なデータを別の領域へ移動し、不要な領域を消去して再利用できる状態にするなどの処理が行われる</p></li><li><p>C#やJavaなどにおけるガベージコレクションとは別の仕組み</p></li><li><p>名称は同じだが、管理する対象が異なる</p></li></ul>
+<h4>TRIMとは</h4>
+<ul><li><p>OSからSSDに対して、使用されなくなったデータ領域などを通知するための仕組み</p></li><li><p>SSDが不要となった領域を把握できるようになる</p></li><li><p>SSD内部の領域管理を効率化することにつながる</p></li><li><p>ファイルを削除した瞬間に、必ずSSD内部のデータが物理的に消去されるというわけではない</p></li></ul>
+<h4>オーバープロビジョニングとは</h4>
+<ul><li><p>SSDが内部管理などに使用するための予備領域を確保する仕組み</p></li><li><p>データの書き込みやガベージコレクション、書き込み寿命の管理などに利用される</p></li><li><p>SSDの性能や耐久性の維持に関係する</p></li><li><p>OS上から確認できるCドライブの空き容量と、SSD内部の予備領域は同じものではない</p></li></ul>
+<h4>5. HDDではファイルの断片化などが影響する場合がある</h4>
+<ul><li><p>HDDとは</p><ul><li><p>Hard Disk Driveの略称</p></li><li><p>磁気ディスクを回転させ、ヘッドを使用してデータを読み書きするストレージ</p></li></ul>
+</li><li><p>HDDではファイルが連続した領域に保存されず、複数の領域に分散して保存される場合がある</p></li><li><p>これをファイルの断片化（フラグメンテーション）と呼ぶ</p></li><li><p>断片化が発生すると、ファイルを読み込む際に物理的なヘッドの移動などが増え、処理速度が低下する場合がある</p></li><li><p>空き容量が少なくなると、連続した空き領域を確保しづらくなる場合もある</p></li><li><p>デフラグとは</p><ul><li><p>分散して保存されているファイルの配置などを整理する処理</p></li><li><p>HDDにおけるアクセス効率の改善などを目的として行われる</p></li></ul>
+</li><li><p>SSDはHDDと異なり、物理的にヘッドを移動させる必要がない</p></li><li><p>HDDと同じ感覚でSSDに対して手動でデフラグを繰り返す必要はない</p></li><li><p>基本的にはWindowsが提供するドライブの最適化機能などを使用すること</p></li></ul>`,
+      },
+      {
+        Title: "PCの動作速度が低下する主な原因",
+        Html: `<h4>1. CPUの使用率が高い</h4>
+<ul><li><p>CPUが処理を行うための能力を使い切っている状態</p></li><li><p>新しい処理を実行するために、既存の処理の完了などを待つ必要が生じる場合がある</p></li><li><p>CPUへの負荷が高くなる処理の例</p><ul><li><p>プログラムのコンパイル</p></li><li><p>動画のエンコード</p></li><li><p>大量のデータの集計</p></li><li><p>ファイルの圧縮・展開</p></li><li><p>ウイルススキャン</p></li><li><p>複雑な計算処理</p></li></ul>
+</li><li><p>CPU全体の使用率が低くても、特定のCPUコアだけが高負荷になっている場合がある</p></li><li><p>シングルスレッドで実行される処理などでは、CPU全体の使用率だけではボトルネックを判断できない場合がある</p></li><li><p>Cドライブの不要なファイルを削除しても、CPUの処理能力そのものが向上するわけではない</p></li></ul>
+<h4>2. メモリが不足している</h4>
+<ul><li><p>同時に多数のアプリケーションを起動している場合などは、メモリの使用量が増加する</p></li><li><p>開発者の場合、以下のようなソフトウェアを同時に使用することも多い</p><ul><li><p>Visual Studio</p></li><li><p>VS Code</p></li><li><p>Webブラウザ</p></li><li><p>SQL Server</p></li><li><p>WSL2</p></li><li><p>Docker</p></li><li><p>Teams</p></li><li><p>Excel</p></li><li><p>Node.jsの開発サーバー</p></li></ul>
+</li><li><p>メモリが不足すると、OSによるメモリ管理の負荷が増加したり、ストレージへのアクセスが頻繁に発生したりする場合がある</p></li><li><p>対策</p><ul><li><p>使用していないアプリケーションを終了する</p></li><li><p>不要な仮想マシンやコンテナを停止する</p></li><li><p>アプリケーションのメモリ使用量を確認する</p></li><li><p>必要に応じて物理メモリを増設する</p></li></ul>
+</li><li><p>メモリの使用率が高いこと自体が必ず問題というわけではない</p></li><li><p>OSは余っているメモリをキャッシュなどとして有効活用する場合がある</p></li><li><p>利用可能なメモリ容量やページングの状況なども確認すること</p></li></ul>
+<h4>3. ストレージの読み書きがボトルネックになっている</h4>
+<ul><li><p>ストレージに対する読み書きが集中していると、他の処理が完了するまで待つ必要が生じる場合がある</p></li><li><p>ストレージへの負荷が高くなる処理の例</p><ul><li><p>Windows Update</p></li><li><p>ウイルススキャン</p></li><li><p>大量のファイルのコピー</p></li><li><p>データベースの操作</p></li><li><p>npm install</p></li><li><p>composer install</p></li><li><p>Gitの操作</p></li><li><p>プログラムのビルド</p></li><li><p>クラウドストレージとの同期</p></li></ul>
+</li><li><p>空き容量が十分に存在していたとしても、読み書きの処理が集中すれば動作が遅くなる場合がある</p></li></ul>
+<h4>ストレージの使用容量とディスク使用率は別物</h4>
+<ul><li><p>ストレージの使用容量</p><ul><li><p>ファイルなどによって、どの程度の保存領域が使用されているかを表す</p></li></ul>
+</li><li><p>タスクマネージャーに表示されるディスク使用率（アクティブな時間）</p><ul><li><p>ストレージが読み書きなどの処理を行っている時間の割合を表す</p></li></ul>
+</li><li><p>例えば以下のような状態もあり得る</p><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">項目</th><th scope="col">状態</th></tr></thead><tbody><tr><td>SSDの全容量</td><td>500GB</td></tr><tr><td>SSDの使用容量</td><td>100GB</td></tr><tr><td>SSDの空き容量</td><td>400GB</td></tr><tr><td>ディスクのアクティブな時間</td><td>100%</td></tr></tbody></table></div>
+</li><li><p>空き容量は十分に存在しているが、ストレージの読み書きが集中している状態</p></li><li><p>逆に、SSDの容量をほとんど使用していたとしても、読み書きの処理が発生していなければディスクのアクティブな時間は低くなる場合がある</p></li><li><p>ディスク使用率100%という表示は、ストレージの空き容量が0になったという意味ではない</p></li></ul>
+<h4>4. バックグラウンドで多数の処理が動作している</h4>
+<ul><li><p>ユーザーが直接操作していなくても、PC上では様々な処理が実行されている</p></li><li><p>例えば以下のような処理</p><ul><li><p>Windows Update</p></li><li><p>ウイルス対策ソフトによるスキャン</p></li><li><p>OneDriveなどによるファイル同期</p></li><li><p>Windows Searchによる検索インデックスの作成</p></li><li><p>アプリケーションの自動更新</p></li><li><p>バックアップ処理</p></li><li><p>常駐アプリケーション</p></li></ul>
+</li><li><p>これらの処理によってCPUやメモリ、ストレージなどが使用される</p></li><li><p>PCを起動した直後だけ動作が遅い場合などは、スタートアップアプリやバックグラウンド処理が関係している可能性がある</p></li></ul>
+<h4>5. PC内部の温度が高くなっている</h4>
+<ul><li><p>CPUやGPUは処理を行う際に発熱する</p></li><li><p>温度が高くなりすぎると、ハードウェアを保護するために動作周波数などを抑えることがある</p></li><li><p>これをサーマルスロットリングと呼ぶ</p></li><li><p>主な原因</p><ul><li><p>冷却ファンに埃が溜まっている</p></li><li><p>排熱口が塞がれている</p></li><li><p>冷却性能が不足している</p></li><li><p>室温が高い</p></li><li><p>長時間にわたって高負荷の処理を行っている</p></li></ul>
+</li><li><p>Cドライブのファイルを削除しても、冷却性能が改善するわけではない</p></li></ul>
+<h4>6. 電源設定によって性能が制限されている</h4>
+<ul><li><p>Windowsには消費電力と処理性能のバランスを調整する設定が存在する</p></li><li><p>ノートPCでは、バッテリー駆動時などに性能が制限される場合がある</p></li><li><p>電源設定の例</p><ul><li><p>電力効率を優先する設定</p></li><li><p>バランスを重視する設定</p></li><li><p>パフォーマンスを優先する設定</p></li></ul>
+</li><li><p>電源設定を変更することで性能が改善する場合もある</p></li><li><p>ただし、消費電力や発熱量が増加する可能性もある</p></li></ul>
+<h4>7. ネットワークの通信速度が遅い</h4>
+<ul><li><p>Webシステムなどの動作が遅い場合、PCそのものの処理能力が原因ではない可能性もある</p></li><li><p>例えば以下のような原因</p><ul><li><p>Wi-Fiの通信状態が悪い</p></li><li><p>VPNを経由した通信が遅い</p></li><li><p>プロキシサーバーに負荷がかかっている</p></li><li><p>DNSの名前解決に時間がかかっている</p></li><li><p>接続先のWebサーバーに負荷がかかっている</p></li><li><p>DBサーバーの処理が遅い</p></li><li><p>外部APIの応答が遅い</p></li></ul>
+</li><li><p>Webブラウザ上の特定のシステムだけ動作が遅い場合は、クライアント側だけでなくサーバー側についても確認する必要がある</p></li></ul>
+<h4>8. ハードウェアの故障・劣化</h4>
+<ul><li><p>SSDやHDDなどに問題が発生している場合、読み書き処理が遅くなることがある</p></li><li><p>データの読み込みエラーや、処理の再試行などが発生している可能性がある</p></li><li><p>特に以下のような症状が発生している場合は注意する</p><ul><li><p>ファイルの読み込みに頻繁に失敗する</p></li><li><p>ストレージが突然認識されなくなる</p></li><li><p>PCが頻繁にフリーズする</p></li><li><p>ディスク関連のエラーが記録されている</p></li><li><p>HDDから異常な音が発生する</p></li></ul>
+</li><li><p>ストレージの故障が疑われる場合は、無理に負荷をかけ続けず、重要なデータのバックアップを優先すること</p></li></ul>`,
+      },
+      {
+        Title: "実際にPCの動作が遅い場合、何を確認すれば良いのか",
+        Html: `<h4>1. タスクマネージャーを起動する</h4>
+<ul><li><p>以下のショートカットキーを使用する</p><p>Ctrl + Shift + Esc</p>
+</li><li><p>タスクマネージャーでは以下のような情報を確認できる</p><ul><li><p>CPU使用率</p></li><li><p>メモリ使用量</p></li><li><p>ディスクのアクティブな時間</p></li><li><p>ネットワーク使用状況</p></li><li><p>GPU使用率</p></li><li><p>実行中のプロセス</p></li><li><p>スタートアップアプリ</p></li></ul>
+</li><li><p>PCの動作が遅くなっているタイミングで確認することが重要</p></li><li><p>動作が正常なタイミングで確認しても、原因を特定できない場合がある</p></li></ul>
+<h4>2. CPU使用率を確認する</h4>
+<ul><li><p>プロセスをCPU使用率の高い順に並び替える</p></li><li><p>どのプログラムがCPUを多く使用しているのか確認する</p></li><li><p>CPU使用率が継続的に高い場合</p><ul><li><p>CPUへの負荷が原因となっている可能性がある</p></li></ul>
+</li><li><p>一時的にCPU使用率が100%になること自体は異常とは限らない</p></li><li><p>コンパイルなどの重い処理を実行している場合は正常な動作である可能性もある</p></li></ul>
+<h4>3. メモリの使用状況を確認する</h4>
+<ul><li><p>メモリ使用量の多いプロセスを確認する</p></li><li><p>パフォーマンスタブなどから以下の情報も確認する</p><ul><li><p>使用中のメモリ</p></li><li><p>利用可能なメモリ</p></li><li><p>コミット済みメモリ</p></li><li><p>キャッシュ済みメモリ</p></li></ul>
+</li><li><p>コミット済みメモリが上限に近づいている場合などは、メモリの確保に問題が発生する可能性がある</p></li><li><p>WSL2やDockerなどを使用している場合は、VmmemWSLなどのプロセスが多くのメモリを使用していることもある</p></li></ul>
+<h4>4. ディスクの使用状況を確認する</h4>
+<ul><li><p>ディスクのアクティブな時間を確認する</p></li><li><p>読み込み・書き込み速度を確認する</p></li><li><p>応答時間を確認する</p></li><li><p>どのプロセスがディスクへアクセスしているのか確認する</p></li><li><p>ディスクのアクティブな時間が継続的に100%となっている場合、ストレージが処理のボトルネックとなっている可能性がある</p></li><li><p>読み書き速度が低いにもかかわらず、アクティブな時間が100%となることもある</p></li><li><p>細かいファイルへの大量のアクセスや、ストレージの応答時間などが影響している可能性がある</p></li></ul>
+<h4>5. Cドライブの空き容量を確認する</h4>
+<ul><li><p>エクスプローラーから「PC」を表示する</p></li><li><p>Cドライブの空き容量を確認する</p></li><li><p>PowerShellを使用して確認することもできる</p><div class="code-block"><div class="code-language">powershell</div><pre><code>Get-PSDrive -Name C</code></pre></div>
+</li><li><p>各ボリュームの情報を確認する場合</p><div class="code-block"><div class="code-language">powershell</div><pre><code>Get-Volume</code></pre></div>
+</li><li><p>空き容量が著しく少ない場合は、一時ファイルなどの削除を検討する</p></li></ul>
+<h4>6. リソースモニターを使用する</h4>
+<ul><li><p>タスクマネージャーよりも詳細なリソースの使用状況を確認できる</p></li><li><p>Windowsの検索欄などからリソースモニターを起動する</p></li><li><p>または以下のコマンドを実行する</p><div class="code-block"><div class="code-language">powershell</div><pre><code>resmon</code></pre></div>
+</li><li><p>主な確認項目</p><ul><li><p>CPUを使用しているプロセス</p></li><li><p>メモリの使用状況</p></li><li><p>ハードフォールトの発生状況</p></li><li><p>アクセスしているファイル</p></li><li><p>ディスクの応答時間</p></li><li><p>ネットワーク通信を行っているプロセス</p></li></ul>
+</li><li><p>ハードフォールトとは</p><ul><li><p>必要なメモリページが物理メモリ上に存在せず、ストレージなどから取得する必要が生じた状態</p></li><li><p>ハードウェアの故障を意味するものではない</p></li><li><p>ページファイルだけでなく、実行ファイルやメモリマップトファイルなどからの読み込みによっても発生する</p></li></ul>
+</li><li><p>ハードフォールトが発生しているという事実だけで、メモリ不足と断定することはできない</p></li></ul>`,
+      },
+      {
+        Title: "ボトルネックとは",
+        Html: `<ul><li><p>システム全体の処理性能を制限している箇所のこと</p></li><li><p>例えば以下のようなPC</p><div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">ハードウェア</th><th scope="col">状態</th></tr></thead><tbody><tr><td>CPU</td><td>高性能</td></tr><tr><td>メモリ</td><td>十分な容量</td></tr><tr><td>SSD</td><td>処理能力の限界に達している</td></tr></tbody></table></div>
+</li><li><p>CPUやメモリに余裕があっても、SSDからデータを読み込む処理に時間がかかっていれば、システム全体の処理速度が制限される</p></li><li><p>この場合、CPUをより高性能なものへ交換しても、大きな改善が得られない可能性がある</p></li><li><p>要は、どの部分が処理の足を引っ張っているのかを特定することが重要</p></li></ul>`,
+      },
+      {
+        Title: "症状ごとに考えられる原因",
+        Html: `<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">症状</th><th scope="col">原因として考えられるもの</th></tr></thead><tbody><tr><td>PC全体の動作が遅い</td><td>CPU・メモリ・ストレージなどの高負荷</td></tr><tr><td>アプリケーションの起動が遅い</td><td>ストレージの性能・バックグラウンド処理</td></tr><tr><td>複数のアプリを起動すると遅くなる</td><td>メモリ不足</td></tr><tr><td>PC起動直後だけ遅い</td><td>スタートアップ・自動更新・同期処理</td></tr><tr><td>ビルド処理が遅い</td><td>CPU・ストレージ・メモリ・ビルド構成</td></tr><tr><td>npm installが遅い</td><td>ネットワーク・ストレージ・依存関係</td></tr><tr><td>SQL文の実行が遅い</td><td>DBサーバー・実行計画・ロック・インデックス</td></tr><tr><td>Webサイトの表示だけ遅い</td><td>ネットワーク・ブラウザ・サーバー</td></tr><tr><td>長時間使用すると遅くなる</td><td>発熱・メモリリークなど</td></tr><tr><td>ファイルのコピーが遅い</td><td>ストレージ・USB規格・ネットワーク</td></tr><tr><td>Windows Updateが失敗する</td><td>空き容量不足・通信障害・更新処理の不具合</td></tr><tr><td>ファイルを保存できない</td><td>空き容量不足・権限・ストレージの故障</td></tr></tbody></table></div>
+<ul><li><p>上記はあくまで原因として考えられるもの</p></li><li><p>実際の原因については、リソースの使用状況やログなどから判断すること</p></li></ul>`,
+      },
+      {
+        Title: "Cドライブにはどの程度の空き容量を残しておけば良いの？",
+        Html: `<ul><li><p>一概に何GB、何%残しておけば良いとは言えない</p></li><li><p>必要となる空き容量は以下のような条件によって異なる</p><ul><li><p>ストレージの全容量</p></li><li><p>SSDやHDDの種類</p></li><li><p>Windows Updateの内容</p></li><li><p>使用しているアプリケーション</p></li><li><p>ページファイルの設定</p></li><li><p>一時ファイルの使用量</p></li><li><p>PCの用途</p></li></ul>
+</li><li><p>一般的な運用上の目安として、ストレージの10～20%程度を空き容量として確保しておくという考え方もある</p></li><li><p>ただし、これはすべてのPCに適用される公式な性能保証基準ではない</p></li><li><p>例えば、容量が大きいストレージでは10%でも十分に大きな空き容量となる</p></li><li><p>逆に、容量が小さいストレージでは10%の空き容量があっても、大規模な更新処理などには不足する場合がある</p></li><li><p>割合だけでなく、実際に残っている容量と今後必要となる作業領域を考慮すること</p></li></ul>`,
+      },
+      {
+        Title: "Cドライブの空き容量を増やす方法",
+        Html: `<h4>1. Windowsのストレージ設定を使用する</h4>
+<ul><li><p>Windowsの設定から以下の項目を開く</p><p>設定 → システム → ストレージ</p>
+</li><li><p>主な確認内容</p><ul><li><p>インストールされているアプリケーション</p></li><li><p>一時ファイル</p></li><li><p>ドキュメント</p></li><li><p>その他のファイル</p></li><li><p>ストレージの使用状況</p></li></ul>
+</li><li><p>不要な一時ファイルなどを削除できる場合がある</p></li><li><p>ダウンロードフォルダなど、必要なファイルまで削除対象となっていないか確認すること</p></li></ul>
+<h4>2. ストレージセンサーを使用する</h4>
+<ul><li><p>Windowsに用意されているストレージ管理機能</p></li><li><p>不要な一時ファイルや、ごみ箱内のファイルなどを設定に応じて自動的に削除することができる</p></li><li><p>削除される対象や保存期間などについては設定内容を確認すること</p></li></ul>
+<h4>3. 不要なアプリケーションをアンインストールする</h4>
+<ul><li><p>使用していないアプリケーションを削除することで空き容量を増やすことができる</p></li><li><p>Program Files配下のフォルダを直接削除するのではなく、Windowsのアンインストール機能などを使用すること</p></li></ul>
+<h4>4. 不要な開発用データを整理する</h4>
+<ul><li><p>開発者のPCでは以下のようなデータが大量に保存されている場合がある</p><ul><li><p>古いプロジェクト</p></li><li><p>ビルド成果物</p></li><li><p>使用していない依存パッケージ</p></li><li><p>古いDBバックアップ</p></li><li><p>WSLのバックアップファイル</p></li><li><p>Dockerイメージ</p></li><li><p>ログファイル</p></li><li><p>一時的に作成したCSVファイル</p></li><li><p>仮想マシンのディスクファイル</p></li></ul>
+</li><li><p>復元可能であることや、業務上不要であることを確認したうえで削除すること</p></li><li><p>DBバックアップや顧客データなどは、社内の管理ルールに従って取り扱う</p></li></ul>
+<h4>5. データを別のストレージへ移動する</h4>
+<ul><li><p>動画や画像、バックアップファイルなどの大容量データを別のストレージへ移動することで、Cドライブの空き容量を確保できる場合がある</p></li><li><p>注意点</p><ul><li><p>アプリケーションのインストール先を無理に移動しない</p></li><li><p>Windowsのシステムファイルを移動しない</p></li><li><p>プロジェクト内のファイルパスなどに影響しないか確認する</p></li><li><p>移動先のデータについてもバックアップを考慮する</p></li></ul>
+</li></ul>`,
+      },
+      {
+        Title: "Cドライブの容量を増やすためにやってはいけないこと",
+        Html: `<ul><li><p>Windowsフォルダ内のファイルを適当に削除する</p></li><li><p>System32配下のファイルを削除する</p></li><li><p>WinSxS配下のファイルを手動で削除する</p></li><li><p>pagefile.sysを直接削除する</p></li><li><p>用途の分からないシステムファイルを削除する</p></li><li><p>AppData配下のファイルを無条件に削除する</p></li><li><p>WSLの仮想ディスクファイルを直接削除する</p></li><li><p>Dockerのデータディレクトリを直接削除する</p></li><li><p>稼働中のDBのデータファイルやログファイルを削除する</p></li><li><p>必要なバックアップファイルを削除する</p></li><li><p>出所の分からないPC高速化ソフトを導入する</p></li><li><p>特にシステムファイルやDBのログファイルなどには、OSやアプリケーションの動作に必要なものが含まれている</p></li><li><p>ファイルサイズが大きいという理由だけで削除しないこと</p></li></ul>`,
+      },
+      {
+        Title: "よくあるPCの動作速度に関する誤解",
+        Html: `<h4>1. デスクトップにファイルを大量に置くとPCが遅くなる</h4>
+<ul><li><p>デスクトップにファイルが存在するだけで、必ずPC全体の動作速度が低下するというわけではない</p></li><li><p>ただし、以下のような影響が発生する場合はある</p><ul><li><p>Cドライブの空き容量を消費する</p></li><li><p>大量のアイコンやサムネイルの表示処理が発生する</p></li><li><p>OneDriveなどの同期処理が発生する</p></li></ul>
+</li><li><p>デスクトップ上にファイルを置くこと自体よりも、それによってどのような処理が発生しているのかが重要</p></li></ul>
+<h4>2. ファイルを削除すればCPUの処理速度が上がる</h4>
+<ul><li><p>基本的に別の話</p></li><li><p>ファイルを削除して空き容量を増やしても、CPUの性能そのものが向上するわけではない</p></li><li><p>空き容量不足が原因となっていた問題が解消されることはある</p></li></ul>
+<h4>3. メモリの使用率が高いのは必ず異常</h4>
+<ul><li><p>必ずしも異常ではない</p></li><li><p>OSは余っているメモリをキャッシュなどとして利用する</p></li><li><p>必要に応じて再利用できるメモリも存在する</p></li><li><p>メモリの使用率だけでなく、利用可能なメモリやページング、アプリケーションの動作状況なども確認すること</p></li></ul>
+<h4>4. ページファイルを無効にすればPCが速くなる</h4>
+<ul><li><p>必ずしも速くなるわけではない</p></li><li><p>ページファイルを無効にすると、システムが確保できるコミット済みメモリの上限などに影響する</p></li><li><p>アプリケーションの異常終了やメモリ不足などにつながる可能性がある</p></li><li><p>特別な理由がない限り、Windowsによる自動管理を使用する方が適切な場合が多い</p></li></ul>
+<h4>5. SSDの容量を増やせば必ずPCが速くなる</h4>
+<ul><li><p>SSDの容量と性能は別の要素</p></li><li><p>容量が大きいSSDの方が書き込み性能などに優れている製品も存在する</p></li><li><p>ただし、容量が大きいという理由だけで必ず高速になるわけではない</p></li><li><p>SSDの性能には以下のような内容も関係する</p><ul><li><p>接続インターフェース</p></li><li><p>コントローラー</p></li><li><p>NANDフラッシュメモリの種類</p></li><li><p>キャッシュ</p></li><li><p>内部の並列処理</p></li><li><p>ファームウェア</p></li><li><p>温度</p></li></ul>
+</li></ul>
+<h4>6. 再起動すればPCが速くなる</h4>
+<ul><li><p>再起動によって一時的に改善する場合はある</p></li><li><p>例えば以下のような問題</p><ul><li><p>メモリリーク</p></li><li><p>不要なプロセスの残存</p></li><li><p>アプリケーションの一時的な不具合</p></li><li><p>ドライバの一時的な不具合</p></li><li><p>リソースが適切に解放されていない</p></li></ul>
+</li><li><p>再起動によってこれらの状態がリセットされる場合がある</p></li><li><p>ただし、ストレージの容量不足やハードウェアの故障、アプリケーションの根本的な不具合などが解消されるとは限らない</p></li><li><p>詳細については「再起動すれば直るぞオジサン」の項目を参照</p></li></ul>`,
+      },
+      {
+        Title: "PCの動作が遅い場合の調査手順",
+        Html: `<ul><li><p>1. 何の動作が遅いのか確認する</p><ul><li><p>PC全体なのか</p></li><li><p>特定のアプリケーションなのか</p></li><li><p>特定のWebシステムなのか</p></li></ul>
+</li><li><p>2. いつから動作が遅くなったのか確認する</p><ul><li><p>PC起動直後からなのか</p></li><li><p>特定のアプリケーションを起動した後なのか</p></li><li><p>ソフトウェアの更新後なのか</p></li><li><p>長時間使用した後なのか</p></li></ul>
+</li><li><p>3. タスクマネージャーを確認する</p><ul><li><p>CPU</p></li><li><p>メモリ</p></li><li><p>ディスク</p></li><li><p>GPU</p></li><li><p>ネットワーク</p></li></ul>
+</li><li><p>4. 負荷の高いプロセスを特定する</p></li><li><p>5. Cドライブの空き容量を確認する</p></li><li><p>6. 必要に応じてリソースモニターなどで詳細を確認する</p></li><li><p>7. アプリケーションやOSのログなどを確認する</p></li><li><p>8. 原因として考えられる内容を整理する</p></li><li><p>9. 原因に応じた対策を行う</p></li><li><p>10. 対策前後の動作速度を比較する</p></li><li><p>何となく不要なファイルを削除したり、ソフトウェアを終了したりするのではなく、原因を特定してから対策を行うことが望ましい</p></li></ul>`,
+      },
+      {
+        Title: "状況に応じた対策",
+        Html: `<div class="table-scroll" role="region" aria-label="比較表" tabindex="0"><table><thead><tr><th scope="col">確認された問題</th><th scope="col">対策の例</th></tr></thead><tbody><tr><td>CPUの処理能力が不足している</td><td>高負荷な処理の削減・CPUの性能向上</td></tr><tr><td>メモリが不足している</td><td>不要なプロセスの停止・メモリの増設</td></tr><tr><td>ストレージの空き容量が不足している</td><td>不要なファイルの整理・ストレージの増設</td></tr><tr><td>ストレージの読み書きが遅い</td><td>I/O処理の見直し・SSDへの交換など</td></tr><tr><td>ネットワークが遅い</td><td>通信経路・回線・Wi-Fiなどの確認</td></tr><tr><td>CPUやGPUの温度が高い</td><td>冷却環境の改善</td></tr><tr><td>バックグラウンド処理が多い</td><td>不要な常駐ソフトなどの見直し</td></tr><tr><td>アプリケーションに不具合がある</td><td>不具合の調査・修正・更新</td></tr><tr><td>ハードウェアが故障している</td><td>データのバックアップ・修理・交換</td></tr></tbody></table></div>
+<ul><li><p>問題に対して適切な対策を行うこと</p></li><li><p>CPUが原因となっているにもかかわらずストレージを増設しても、期待する改善が得られない可能性がある</p></li></ul>`,
+      },
+      {
+        Title: "結局のところ、Cドライブの容量不足が原因なのか",
+        Html: `<ul><li><p>原因となる場合はあるが、Cドライブの空き容量を確認しただけでは原因を特定できない</p></li><li><p>Cドライブの容量不足によって処理速度の低下が発生しているケースが多いので、大抵は「Cドライブの容量不足」として片づけられるだけで、確定的な原因とは限らない</p></li></ul>`,
+      },
+      {
+        Title: "まとめ",
+        Html: `<ul><li><p>Cドライブの空き容量不足によってPCの動作が遅くなる場合はある</p></li><li><p>ページファイルの拡張や一時ファイルの作成などに影響する場合がある</p></li><li><p>SSDでは空き領域の減少によって書き込み性能が低下する場合がある</p></li><li><p>HDDではファイルの断片化などが影響する場合がある</p></li><li><p>ストレージの使用容量とディスクのアクティブな時間は別のもの</p></li><li><p>CPU・メモリ・ストレージ・ネットワークなど、様々な要素がPCの動作速度に関係する</p></li><li><p>タスクマネージャーなどを使用して、ボトルネックを特定することが重要</p></li></ul>`,
+      },
+    ],
+  },
+  {
     Id: "note-1",
     Title: "再起動すれば直るぞオジサン「再起動すれば直るぞ」",
     CategoryId: "computer",
